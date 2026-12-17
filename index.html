@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Turant</title>
+<meta name="claude:search" content="Turant is a customer app for an express alteration and ironing service with pickup and return in 45 minutes. Pick items from a rate card, see the total and ready by time, choose a saved Home or Work address with society, tower and flat, and send the order on WhatsApp. White and orange, installs to the iPhone Home Screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#FF5A1F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Turant">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16120E;--or:#FF5A1F;--dor:#D63D08;--tint:#FFEDE3;--wash:#FAF6F1;--line:#E9E2D9;--mut:#645D54;--ok:#1E8E5A;--bad:#C0392B;--r:18px;
+--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Instrument Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--wash);color:var(--ink);font:400 16px/1.45 var(--b)}
+body{max-width:520px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 0px) 0 calc(86px + env(safe-area-inset-bottom));position:relative}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<!-- garment icons: 100x100, fill from --g -->
+<symbol id="g-shirt" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M33 14 L16 24 L6 50 L20 57 L28 47 V88 H72 V47 L80 57 L94 50 L84 24 L67 14 Q50 30 33 14 Z" style="fill:var(--g,#9DB7CC)"/>
+    <path d="M33 14 L50 36 L67 14" fill="#fff"/>
+    <path d="M50 36 V88" fill="none"/>
+  </g>
+  <g fill="#16120E"><circle cx="50" cy="50" r="1.9"/><circle cx="50" cy="64" r="1.9"/><circle cx="50" cy="78" r="1.9"/></g>
+</symbol>
+<symbol id="g-blouse" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 16 Q40 38 50 38 Q60 38 70 16 L87 27 L81 49 L71 45 L73 84 Q50 90 27 84 L29 45 L19 49 L13 27 Z" style="fill:var(--g,#FF5A1F)"/>
+    <path d="M37 58 L43 68 M63 58 L57 68" fill="none"/>
+    <path d="M28 76 Q50 82 72 76" fill="none" stroke="#FFD27A" stroke-width="4"/>
+  </g>
+</symbol>
+<symbol id="g-blazer" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34 12 L16 22 L8 62 L22 64 L24 92 H76 L78 64 L92 62 L84 22 L66 12 L50 46 Z" style="fill:var(--g,#3A332D)"/>
+    <path d="M34 12 L50 46 L40 58 L28 40 Z M66 12 L50 46 L60 58 L72 40 Z" fill="#F6EFE6"/>
+    <path d="M50 46 V92" fill="none" stroke="#F6EFE6" stroke-width="2"/>
+  </g>
+  <g fill="#F6EFE6" stroke="#16120E" stroke-width="1.5"><circle cx="47" cy="68" r="2.6"/><circle cx="47" cy="80" r="2.6"/></g>
+</symbol>
+<symbol id="g-kurta" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34 10 Q50 26 66 10 L84 22 L80 46 L71 42 L75 94 H25 L29 42 L20 46 L16 22 Z" style="fill:var(--g,#F6EFE6)"/>
+    <path d="M50 26 V58" fill="none"/>
+    <path d="M25 94 V78 M75 94 V78" fill="none"/>
+    <path d="M30 70 H70" fill="none" stroke="#FF5A1F" stroke-width="5"/>
+  </g>
+</symbol>
+<symbol id="g-trouser" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 8 H70 L77 92 H54 L50 42 L46 92 H23 Z" style="fill:var(--g,#3C3A38)"/>
+    <path d="M30 18 H70" fill="none" stroke="#F6EFE6" stroke-width="2.5"/>
+    <path d="M50 18 V42" fill="none" stroke="#F6EFE6" stroke-width="2"/>
+  </g>
+</symbol>
+<symbol id="g-saree" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 10 H80 V84 Q72 95 64 84 Q56 95 48 84 Q40 95 32 84 Q26 90 20 84 Z" style="fill:var(--g,#D63D08)"/>
+    <path d="M20 68 H80" fill="none" stroke="#FFD27A" stroke-width="7"/>
+    <path d="M36 14 V62 M50 14 V62 M64 14 V62" fill="none" stroke-width="2" opacity=".45"/>
+  </g>
+</symbol>
+
+<!-- scene: tailor at a sewing machine -->
+<symbol id="sc-tailor" viewBox="0 0 400 300">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="200" cy="292" rx="184" ry="6" fill="#16120E" opacity=".1" stroke="none"/>
+    <!-- dress form -->
+    <path d="M70 150 V276" stroke-width="5" fill="none"/>
+    <ellipse cx="70" cy="284" rx="26" ry="6" fill="#16120E"/>
+    <rect x="65" y="56" width="10" height="18" rx="4" fill="#C98B63"/>
+    <path d="M50 90 Q70 78 90 90 Q98 108 92 128 Q88 142 80 152 H60 Q52 142 48 128 Q42 108 50 90 Z" fill="#F6EFE6"/>
+    <path d="M55 92 L62 146 M86 92 L80 144" stroke="#FFD27A" stroke-width="3" fill="none"/>
+    <!-- chair back, legs -->
+    <rect x="100" y="150" width="9" height="84" rx="3" fill="#D63D08"/>
+    <rect x="148" y="214" width="24" height="62" rx="8" fill="#3C3A38"/>
+    <ellipse cx="172" cy="280" rx="22" ry="7" fill="#16120E"/>
+    <!-- tailor -->
+    <path d="M122 134 Q156 120 190 134 L198 214 H114 Z" fill="#FF5A1F"/>
+    <path d="M134 160 H180 L184 214 H130 Z" fill="#16120E"/>
+    <rect x="150" y="112" width="14" height="14" fill="#C98B63"/>
+    <circle cx="158" cy="96" r="22" fill="#C98B63"/>
+    <path d="M135 94 Q134 70 158 72 Q182 72 180 96 Q172 82 158 84 Q144 84 135 94 Z" fill="#16120E"/>
+    <circle cx="170" cy="101" r="6" fill="#fff" stroke-width="2"/>
+    <circle cx="172" cy="101" r="1.6" fill="#16120E" stroke="none"/>
+    <path d="M144 124 Q158 142 172 124" stroke="#FFD27A" stroke-width="6" fill="none"/>
+    <path d="M152 134 V160" stroke="#FFD27A" stroke-width="6" fill="none"/>
+    <!-- table -->
+    <rect x="96" y="196" width="296" height="12" rx="3" fill="#8A5A3C"/>
+    <rect x="106" y="208" width="276" height="10" fill="#6B4B35"/>
+    <rect x="114" y="218" width="10" height="70" fill="#6B4B35"/>
+    <rect x="368" y="218" width="10" height="70" fill="#6B4B35"/>
+    <rect x="236" y="274" width="54" height="9" rx="3" fill="#6B4B35"/>
+    <!-- sewing machine -->
+    <rect x="214" y="172" width="156" height="24" rx="6" fill="#F6EFE6"/>
+    <path d="M236 128 Q236 108 256 108 H350 Q370 108 370 128 V172 H338 V142 H268 V164 H236 Z" fill="#F6EFE6"/>
+    <rect x="276" y="116" width="62" height="10" rx="5" fill="#FF5A1F" stroke="none"/>
+    <g class="needle"><rect x="246" y="146" width="8" height="26" fill="#8D857B" stroke-width="2"/><path d="M250 172 V182" stroke-width="2.5" fill="none"/></g>
+    <g class="wheel"><circle cx="376" cy="124" r="14" fill="#FF5A1F"/><circle cx="376" cy="124" r="3.5" fill="#16120E"/><path d="M376 124 V113" stroke-width="3" fill="none"/></g>
+    <rect x="296" y="94" width="16" height="14" rx="2" fill="#FF5A1F"/>
+    <path d="M304 94 V86 Q276 90 256 112 L252 150" fill="none" stroke-width="1.6"/>
+    <circle cx="354" cy="154" r="6" fill="#fff"/>
+    <!-- fabric -->
+    <path d="M172 198 L206 172 H306 V180 H224 L192 202 Z" fill="#FF5A1F"/>
+    <path d="M214 176 L204 188 M234 176 L224 188" stroke="#FFD27A" stroke-width="2" fill="none"/>
+    <!-- arm and hand -->
+    <path d="M188 140 Q206 152 206 176 L216 184" stroke="#16120E" stroke-width="24" fill="none"/>
+    <path d="M188 140 Q206 152 206 176 L216 184" stroke="#FF5A1F" stroke-width="18" fill="none"/>
+    <circle cx="222" cy="186" r="9" fill="#C98B63"/>
+  </g>
+</symbol>
+
+<!-- scene: ironing a shirt -->
+<symbol id="sc-iron" viewBox="0 0 400 300">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="210" cy="292" rx="170" ry="6" fill="#16120E" opacity=".1" stroke="none"/>
+    <path d="M120 214 L300 286 M300 214 L120 286" stroke-width="6" fill="none"/>
+    <path d="M46 206 H372 V216 H46 Z" fill="#8D857B"/>
+    <path d="M92 168 H310 Q352 168 372 206 H46 Q56 174 92 168 Z" fill="#E7DED3"/>
+    <path d="M150 176 L108 188 L118 200 L150 190 V206 H246 V190 L278 200 L288 188 L246 176 Q198 188 150 176 Z" fill="#9DB7CC"/>
+    <path d="M172 177 L198 192 L224 177" fill="#fff"/>
+    <!-- iron -->
+    <path d="M206 170 Q206 140 236 136 H276 Q290 136 290 152 V170 Z" fill="#D63D08"/>
+    <rect x="198" y="168" width="100" height="10" rx="5" fill="#8D857B"/>
+    <path d="M238 136 Q258 108 280 136" fill="none" stroke-width="7"/>
+    <circle cx="232" cy="154" r="5" fill="#FFD27A"/>
+    <path d="M290 156 Q338 146 350 182 Q352 202 332 208" fill="none"/>
+    <!-- steam -->
+    <g class="steam" fill="#fff" stroke-width="2.5">
+      <circle cx="186" cy="152" r="9"/><circle cx="170" cy="134" r="12"/><circle cx="186" cy="112" r="10"/><circle cx="168" cy="92" r="8"/>
+    </g>
+    <!-- pressed shirt on a hanger -->
+    <path d="M60 8 V44" fill="none"/>
+    <path d="M32 62 L60 44 L88 62 Z" fill="none"/>
+    <use href="#g-shirt" x="20" y="54" width="80" height="80" style="--g:#9DB7CC"/>
+  </g>
+  <g fill="#FF5A1F"><path d="M118 62 L121 70 L129 73 L121 76 L118 84 L115 76 L107 73 L115 70 Z"/><path d="M130 104 L132 109 L137 111 L132 113 L130 118 L128 113 L123 111 L128 109 Z"/></g>
+</symbol>
+
+<!-- scene: delivery rider -->
+<symbol id="sc-rider" viewBox="0 0 320 240">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="160" cy="226" rx="136" ry="7" fill="#16120E" opacity=".1" stroke="none"/>
+    <rect x="22" y="40" width="82" height="62" rx="8" fill="#F6EFE6"/>
+    <rect x="22" y="40" width="82" height="14" rx="6" fill="#FF5A1F"/>
+    <text x="63" y="90" text-anchor="middle" font-size="34" font-weight="800" fill="#D63D08" stroke="none" style="font-family:var(--display)">T</text>
+    <path d="M58 124 Q58 100 98 100 H140 L152 142 H214 L224 192 H92 Q62 192 58 154 Z" fill="#FF5A1F"/>
+    <path d="M212 146 L204 86 H222 Q242 98 248 132 L254 192 H226 Z" fill="#D63D08"/>
+    <circle cx="248" cy="116" r="8" fill="#FFD27A"/>
+    <path d="M214 86 L220 70 H240" fill="none" stroke-width="5"/>
+    <rect x="96" y="92" width="64" height="12" rx="6" fill="#16120E"/>
+    <circle cx="76" cy="196" r="27" fill="#16120E"/><circle cx="76" cy="196" r="10" fill="#F6EFE6"/>
+    <circle cx="246" cy="196" r="27" fill="#16120E"/><circle cx="246" cy="196" r="10" fill="#F6EFE6"/>
+    <path d="M144 100 L192 120 L186 166" stroke="#3C3A38" stroke-width="16" fill="none"/>
+    <ellipse cx="192" cy="170" rx="15" ry="6" fill="#16120E"/>
+    <path d="M130 102 L148 58 Q166 50 178 64 L172 102 Z" fill="#16120E"/>
+    <path d="M152 58 L144 98" stroke="#FF5A1F" stroke-width="6" fill="none"/>
+    <path d="M170 66 L224 74" stroke="#16120E" stroke-width="11" fill="none"/>
+    <circle cx="228" cy="74" r="6" fill="#C98B63"/>
+    <circle cx="178" cy="42" r="18" fill="#C98B63"/>
+    <path d="M160 42 Q160 18 180 18 Q200 18 200 40 H160 Z" fill="#FF5A1F"/>
+    <rect x="182" y="34" width="20" height="6" rx="3" fill="#16120E"/>
+    <path d="M58 100 L58 116" fill="none"/>
+  </g>
+</symbol>
+</defs>
+</svg>
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.92);backdrop-filter:blur(12px);padding:calc(env(safe-area-inset-top) + 12px) 18px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--or)}
+.logo{font:800 24px var(--d);letter-spacing:-.02em}.logo b{color:var(--or)}
+.pill{font:500 11px var(--m);background:var(--tint);color:var(--dor);padding:6px 10px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}
+main{padding:16px 16px 8px}
+.screen{display:none}.screen.on{display:block}
+h1{font:800 30px/1.05 var(--d);letter-spacing:-.025em;margin:6px 0 6px}
+h2{font:800 20px var(--d);margin:22px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 12px}
+.hero{background:var(--dor);color:#fff;border-radius:22px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero h1{color:#fff;margin-top:0}.hero p{margin:0;opacity:.92}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;border:3px dashed rgba(255,255,255,.4)}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;margin:0 0 12px}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:99px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.row .n{flex:1;min-width:0}.row .n b{display:block;font-weight:600;font-size:15px;line-height:1.25}.row .n small{color:var(--mut)}
+.pr{font:500 14px var(--m);min-width:54px;text-align:right}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--wash)}
+.step button{width:36px;height:36px;border:0;background:none;font:600 20px var(--b);color:var(--dor)}
+.step span{min-width:22px;text-align:center;font:500 15px var(--m)}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--dor);color:#fff;font:700 16px var(--b);padding:15px;text-align:center}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{display:inline-block;width:auto;padding:9px 14px;font-size:14px;border-radius:99px}
+.btn:disabled{opacity:.4}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
+.tot b{font:800 28px var(--d)}
+.ready{background:var(--tint);color:var(--dor);border-radius:12px;padding:10px 12px;font-weight:600;margin:8px 0 12px}
+label{display:block;font:500 11px var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:16px}
+textarea{min-height:64px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tag{display:inline-block;font:500 11px var(--m);padding:4px 8px;border-radius:99px;background:var(--tint);color:var(--dor);text-transform:uppercase;letter-spacing:.04em}
+.tag.g{background:#E3F4EB;color:var(--ok)}.tag.k{background:#EEE9E2;color:var(--mut)}.tag.r{background:#FBE5E2;color:var(--bad)}
+.oh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.oh b{font:800 17px var(--d)}
+.meta{color:var(--mut);font-size:14px;margin:4px 0}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font-weight:600;font-size:14px}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.kpi small{font:500 11px var(--m);text-transform:uppercase;color:var(--mut);letter-spacing:.05em}
+.kpi b{display:block;font:800 26px var(--d);margin-top:2px}
+.kpi.hl{background:var(--ink);color:#fff;grid-column:1/-1}.kpi.hl small{color:#cfc7bd}
+.bar{height:12px;border-radius:99px;background:var(--tint);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--or);border-radius:99px;transition:width .4s}
+.gate{display:flex;justify-content:space-between;padding:9px 0;border-top:1px dashed var(--line);font-size:15px}
+.gate:first-of-type{border-top:0}.gate b{white-space:nowrap;margin-left:10px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;border:1.5px dashed var(--line);border-radius:var(--r)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px var(--b);color:var(--mut)}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--dor)}
+nav button .dot{position:absolute;margin:-2px 0 0 14px;min-width:16px;height:16px;border-radius:99px;background:var(--or);color:#fff;font:600 10px/16px var(--m);text-align:center;padding:0 4px}
+nav button .dot:empty{display:none}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(22,18,14,.5);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--wash);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}
+.note{font-size:13px;color:var(--mut);margin:8px 0}
+
+.steam circle{transform-box:fill-box;transform-origin:center;animation:rise 3.4s ease-in-out infinite}
+.steam circle:nth-child(2){animation-delay:.6s}.steam circle:nth-child(3){animation-delay:1.2s}.steam circle:nth-child(4){animation-delay:1.8s}.steam circle:nth-child(5){animation-delay:2.4s}
+@keyframes rise{0%{transform:translateY(10px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-26px) scale(1.2);opacity:0}}
+.wheel{transform-origin:376px 124px;animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.needle{animation:stitch .45s ease-in-out infinite alternate}@keyframes stitch{to{transform:translateY(7px)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.screen.on>*{animation:up .45s both}.screen.on>*:nth-child(2){animation-delay:.06s}.screen.on>*:nth-child(3){animation-delay:.12s}.screen.on>*:nth-child(4){animation-delay:.18s}
+/* visuals */
+.hero{padding:0;background:linear-gradient(160deg,#FF6A2F,#D63D08 70%)}
+.hero:after{display:none}
+.hero .ht{padding:18px 18px 4px;position:relative;z-index:2}.hero .ht h1{padding-right:68px}
+.hero .scene{position:relative;height:175px;margin-top:-14px}
+.hero .scene svg{position:absolute;bottom:0;width:100%;height:100%}
+.hero .badge{position:absolute;right:14px;top:14px;width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:800 20px/1 var(--d);color:var(--dor);box-shadow:0 6px 18px rgba(0,0,0,.2);z-index:3}
+.hero .badge small{display:block;font:500 9px var(--m);text-transform:uppercase;color:var(--mut);margin-top:2px}
+.garm{width:46px;height:46px;border-radius:14px;background:var(--tint);padding:5px;flex:none}
+.garm svg{width:100%;height:100%;display:block}
+.sbanner{border-radius:20px;background:var(--tint);margin:0 0 12px;height:170px;overflow:hidden;position:relative}
+.sbanner svg{width:100%;height:100%;display:block}
+.sbanner span{position:absolute;left:14px;top:12px;font:500 11px var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--dor);background:#fff;padding:5px 9px;border-radius:99px}
+.seg button svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.empty svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto 10px}
+.prog{display:flex;align-items:center;margin:10px 2px 4px}
+.prog i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.prog i.d{background:var(--or)}.prog i.c{box-shadow:0 0 0 4px var(--tint)}
+.prog u{flex:1;height:2px;background:var(--line)}.prog u.d{background:var(--or)}
+.pl{display:flex;justify-content:space-between;font:500 10px var(--m);color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.oc{display:flex;gap:12px}.oc>div:last-child{flex:1;min-width:0}
+.av{width:46px;height:46px;border-radius:50%;background:var(--tint);padding:6px;flex:none}.av svg{width:100%;height:100%;display:block}
+.kpi.hl{background:linear-gradient(135deg,#16120E,#3A2A20)}
+.today-ban{height:130px}
+.three{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px}
+.three input{padding:12px 10px}
+.chips.tagpick button{padding:8px 11px}
+a.btn{display:block}a.btn.sm{display:inline-block}
+.mini{font:500 12px var(--m);color:var(--mut)}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+</style>
+
+<header><div class="logo">turant<b>.</b></div><div class="pill">45 min · Sector 137</div></header>
+<main>
+
+<section class="screen on" id="s-book">
+  <div class="hero"><div class="badge"><div>45<small>minutes</small></div></div><div class="ht"><h1>Outfit emergency? Fixed in 45.</h1><p>We pick up, a partner tailor fixes it first, and we bring it back.</p></div>
+  <div class="scene"><svg viewBox="0 18 480 132" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <use href="#g-shirt" x="150" y="8" width="70" height="70" style="--g:#9DB7CC"/><use href="#g-blouse" x="215" y="0" width="76" height="76" style="--g:#FFF"/><use href="#g-kurta" x="288" y="8" width="70" height="70" style="--g:#F6EFE6"/>
+    <g transform="translate(0 20) scale(.43)"><use href="#sc-tailor" width="400" height="300"/></g><g transform="translate(300 20) scale(.43)"><use href="#sc-iron" width="400" height="300"/></g></svg></div></div>
+  <div class="seg" id="svcSeg"><button data-s="alt" class="on"><svg viewBox="0 0 24 24"><path d="M4 20L18 6M14 4l6 6M6 14l4 4"/></svg>Alteration</button><button data-s="iron"><svg viewBox="0 0 24 24"><path d="M3 17h15a3 3 0 003-3c0-4-3-7-8-7H9a5 5 0 00-5 5zM8 12h6"/></svg>Ironing</button></div>
+  <div class="seg" id="spdSeg" style="display:none"><button data-s="daily" class="on">Daily · 4–5 hrs</button><button data-s="express">Express · 45 min</button></div>
+  <div class="sbanner" id="banner"></div>
+  <div class="card" id="rates"></div>
+  <div class="card">
+    <div class="tot"><span>Items</span><span id="tItems" class="pr">₹0</span></div>
+    <div class="tot"><span>Pickup &amp; return <span class="mini">(free from ₹200)</span></span><span id="tPick" class="pr">₹0</span></div>
+    <div class="tot" style="border-top:1px dashed var(--line);margin-top:6px;padding-top:10px"><span>Total</span><b id="tTot">₹0</b></div>
+    <div class="ready" id="ready">Add items to see your ready-by time</div>
+  </div>
+  <div class="card">
+    <b style="font:800 18px var(--d)">Where should we pick up?</b>
+    <div class="chips" id="addrChips" style="margin-top:10px;padding-bottom:0"></div>
+    <div class="two"><div><label for="cName">Your name</label><input id="cName" autocomplete="name" placeholder="Name"></div>
+    <div><label for="cPhone">Phone</label><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx"></div></div>
+    <div class="three"><div><label for="cSoc">Society</label><input id="cSoc" autocomplete="off" placeholder="Society"></div>
+    <div><label for="cTower">Tower</label><input id="cTower" autocomplete="off" placeholder="B"></div>
+    <div><label for="cFlat">Flat no.</label><input id="cFlat" autocomplete="off" inputmode="text" placeholder="1204"></div></div>
+    <label>Save this address as</label>
+    <div class="chips tagpick" id="tagPick" style="padding-bottom:0"><button data-t="Home" class="on">🏠 Home</button><button data-t="Work">💼 Work</button><button data-t="Other">📍 Other</button><button data-t="">Skip</button></div>
+    <label for="cNote">Note for the tailor (optional)</label><textarea id="cNote" placeholder="e.g. blouse needs 1 inch loose at the sides"></textarea>
+    <div style="height:12px"></div>
+    <button class="btn" id="placeBtn" disabled>Place order</button>
+    <p class="note">Next you'll send the order to Turant on WhatsApp. We confirm your pickup time there.</p>
+  </div>
+</section>
+
+<section class="screen" id="s-orders">
+  <h1>My orders</h1><p class="sub">Your recent orders on this phone.</p>
+  <div id="oList"></div>
+</section>
+
+<section class="screen" id="s-me">
+  <h1>Saved addresses</h1><p class="sub">Pick one when you order and we fill it in for you.</p>
+  <div id="aList"></div>
+  <button class="btn alt" id="newAddrBtn">+ Add an address</button>
+  <h2>About you</h2>
+  <div class="card"><div class="two"><div><label for="mName">Name</label><input id="mName" autocomplete="name"></div><div><label for="mPhone">Phone</label><input id="mPhone" type="tel" inputmode="tel" autocomplete="tel"></div></div></div>
+  <div class="card" id="installTip" style="display:none"><b>Add Turant to your Home Screen</b><p class="meta" style="margin-bottom:0">In Safari tap the Share button, then <b>Add to Home Screen</b>. Turant opens like an app, one tap away.</p></div>
+  <div class="sbanner"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><use href="#sc-rider"/></svg><span>45 min · door to door</span></div>
+</section>
+</main>
+
+<nav id="nav">
+  <button data-t="book" class="on"><svg viewBox="0 0 24 24"><path d="M6 8h12l1.5 12h-15zM9 8a3 3 0 016 0"/></svg>Order</button>
+  <button data-t="orders"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>My orders</button>
+  <button data-t="me"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Addresses</button>
+</nav>
+
+<div class="sheet" id="sheet"><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+/* Turant's WhatsApp number, digits only with country code, e.g. 919876543210 */
+var WA_NUMBER='';
+var KEY='turant.customer.v1',mem=null;
+var RATES={
+ alt:[{k:'hem',n:'Hem and length',p:99,i:'Trouser, kurta, dress'},{k:'waist',n:'Waist and fit',p:129,i:'Take in or let out'},{k:'blouse',n:'Blouse fitting',p:149,i:'Sides, sleeves, back'},{k:'blazer',n:'Blazer and coat',p:249,i:'Sleeves, shoulders, fit'}],
+ iron:[{k:'shirt',n:'Shirt, trouser, kurta, tee',d:14,x:27},{k:'saree',n:'Saree',d:30,x:55},{k:'heavy',n:'Blazer, coat, heavy dress',d:35,x:60}]
+};
+var def={name:'',phone:'',addrs:[],orders:[]};
+var S=load();
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);return Object.assign({},def,d)}}catch(e){}return mem||JSON.parse(JSON.stringify(def))}
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function rs(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
+function fmtT(ts){return new Date(ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}
+function fmtD(ts){var d=new Date(ts),t=new Date();return d.toDateString()===t.toDateString()?'Today':d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+function gi(id,c){return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#'+id+'" style="--g:'+c+'"/></svg>'}
+function scene(id,w,h){return '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+var GI={hem:['g-trouser','#9DB7CC'],waist:['g-shirt','#F6EFE6'],blouse:['g-blouse','#FF5A1F'],blazer:['g-blazer','#3A332D'],shirt:['g-shirt','#9DB7CC'],saree:['g-saree','#D63D08'],heavy:['g-blazer','#3A332D']};
+function gIcon(k){var g=GI[k]||GI.shirt;return gi(g[0],g[1])}
+function sheet(h){$('sheetBody').innerHTML=h;$('sheet').classList.add('on')}
+function closeSheet(){$('sheet').classList.remove('on')}
+$('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSheet()});
+
+var tab='book';
+function go(t){tab=t;['book','orders','me'].forEach(function(x){$('s-'+x).classList.toggle('on',x===t)});
+ document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+ if(t==='orders')renderOrders();if(t==='me')renderAddrs();window.scrollTo(0,0)}
+$('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.t)});
+
+/* ---- order builder ---- */
+var svc='alt',spd='daily',qty={},tag='Home',usingAddr='';
+function banner(){$('banner').innerHTML=(svc==='alt'?scene('sc-tailor',400,300):scene('sc-iron',400,300))+'<span>'+(svc==='alt'?'Tailor on call':(spd==='express'?'Express press · 45 min':'Daily press · 4–5 hrs'))+'</span>'}
+function renderRates(){banner();var h='';RATES[svc].forEach(function(r){var p=svc==='alt'?r.p:(spd==='daily'?r.d:r.x),k=svc==='alt'?'alt|'+r.k:'iron|'+spd+'|'+r.k;
+  h+='<div class="row"><div class="garm">'+gIcon(r.k)+'</div><div class="n"><b>'+r.n+'</b><small>'+(r.i||'per piece')+'</small></div><div class="pr">'+rs(p)+'</div><div class="step"><button data-k="'+k+'" data-d="-1" aria-label="less">−</button><span>'+(qty[k]||0)+'</span><button data-k="'+k+'" data-d="1" aria-label="more">+</button></div></div>'});
+ $('rates').innerHTML=h;calc()}
+function lines(){var out=[];Object.keys(qty).forEach(function(k){var q=qty[k];if(!q)return;var p=k.split('|'),s=p[0],sp=s==='alt'?'daily':p[1],key=p[p.length-1];
+  var r=RATES[s].filter(function(x){return x.k===key})[0];if(!r)return;out.push({s:s,sp:sp,k:key,n:r.n,q:q,p:s==='alt'?r.p:(sp==='express'?r.x:r.d)})});return out}
+function pickup(i){return i<=0?0:(i<200?30:0)}
+function readyBy(ls){var m=0;ls.forEach(function(l){var t=l.s==='alt'?45:(l.sp==='express'?45:270);if(t>m)m=t});return {ts:Date.now()+m*60000,mins:m}}
+function calc(){var ls=lines(),it=ls.reduce(function(a,l){return a+l.q*l.p},0),pk=pickup(it),tot=it+pk;
+ $('tItems').textContent=rs(it);$('tPick').textContent=pk?rs(pk):'Free';$('tTot').textContent=rs(tot);
+ var rb=$('ready');if(!ls.length)rb.textContent='Add items to see your ready-by time';else{var r=readyBy(ls);rb.textContent='Ready by about '+fmtT(r.ts)+(r.mins>60?' (4–5 hrs)':' (45 min door to door)')}
+ var ok=ls.length&&$('cName').value.trim()&&$('cPhone').value.replace(/\D/g,'').length>=10&&$('cSoc').value.trim()&&$('cFlat').value.trim();
+ $('placeBtn').disabled=!ok;return {ls:ls,items:it,pk:pk,tot:tot}}
+$('rates').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k;qty[k]=Math.max(0,Math.min(30,(qty[k]||0)+(+b.dataset.d)));renderRates()});
+$('svcSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;svc=b.dataset.s;[].forEach.call($('svcSeg').children,function(c){c.classList.toggle('on',c===b)});$('spdSeg').style.display=svc==='iron'?'flex':'none';renderRates()});
+$('spdSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;spd=b.dataset.s;[].forEach.call($('spdSeg').children,function(c){c.classList.toggle('on',c===b)});renderRates()});
+['cName','cPhone','cSoc','cTower','cFlat','cNote'].forEach(function(i){$(i).addEventListener('input',calc)});
+$('tagPick').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tag=b.dataset.t;[].forEach.call($('tagPick').children,function(c){c.classList.toggle('on',c===b)})});
+
+/* saved address chips on the order form */
+function addrLine(a){return [a.flat&&('Flat '+a.flat),a.tower&&('Tower '+a.tower),a.soc].filter(Boolean).join(', ')}
+function renderChips(){var h='';S.addrs.forEach(function(a){h+='<button data-id="'+a.id+'" class="'+(usingAddr===a.id?'on':'')+'">'+(a.label==='Home'?'🏠 ':a.label==='Work'?'💼 ':'📍 ')+esc(a.label)+'</button>'});
+ h+='<button data-id="" class="'+(usingAddr===''&&S.addrs.length?'':'')+'">+ New</button>';$('addrChips').innerHTML=S.addrs.length?h:'<span class="mini">Your saved addresses will show up here.</span>'}
+$('addrChips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.dataset.id;usingAddr=id;
+ if(id){var a=S.addrs.filter(function(x){return x.id===id})[0];if(a){$('cSoc').value=a.soc;$('cTower').value=a.tower;$('cFlat').value=a.flat;tag=''; [].forEach.call($('tagPick').children,function(c){c.classList.toggle('on',c.dataset.t==='')})}}
+ else{$('cSoc').value='';$('cTower').value='';$('cFlat').value='';tag='Home';[].forEach.call($('tagPick').children,function(c){c.classList.toggle('on',c.dataset.t==='Home')})}
+ renderChips();calc()});
+
+/* ---- placing the order ---- */
+function rid(){return 'T'+Date.now().toString(36).slice(-4).toUpperCase()+Math.floor(Math.random()*36).toString(36).toUpperCase()}
+function encode(o){var j=JSON.stringify({i:o.id,n:o.name,p:o.phone,a:[o.soc,o.tower,o.flat],l:o.items.map(function(x){return [x.s,x.sp,x.k,x.q]}),t:o.total,k:o.pick,r:o.readyBy,c:o.created,m:o.note});
+ try{return 'TO1.'+btoa(unescape(encodeURIComponent(j)))}catch(e){return ''}}
+function message(o){var t=['*Turant order '+o.id+'*'];o.items.forEach(function(l){t.push(l.q+' x '+l.n+(l.s==='iron'?(l.sp==='express'?' (express)':' (daily)'):'')+' - '+rs(l.q*l.p))});
+ t.push('Pickup & return: '+(o.pick?rs(o.pick):'free'));t.push('*Total: '+rs(o.total)+'*');t.push('Ready by about '+fmtT(o.readyBy));
+ t.push('Name: '+o.name);t.push('Phone: '+o.phone);t.push('Address: '+addrLine(o)+', Sector 137, Noida');if(o.note)t.push('Note: '+o.note);t.push('');t.push('Order code: '+encode(o));return t.join('\n')}
+function waHref(o){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message(o))}
+$('placeBtn').addEventListener('click',function(){var c=calc();if(!c.ls.length)return;
+ var o={id:rid(),created:Date.now(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),soc:$('cSoc').value.trim(),tower:$('cTower').value.trim(),flat:$('cFlat').value.trim(),note:$('cNote').value.trim(),
+  items:c.ls.map(function(l){return {s:l.s,sp:l.sp,k:l.k,n:l.n,q:l.q,p:l.p}}),itemsTotal:c.items,pick:c.pk,total:c.tot,readyBy:readyBy(c.ls).ts};
+ S.name=o.name;S.phone=o.phone;
+ if(tag){var ex=S.addrs.filter(function(a){return a.label===tag&&tag!=='Other'})[0];var same=S.addrs.filter(function(a){return a.soc===o.soc&&a.tower===o.tower&&a.flat===o.flat})[0];
+  if(!same){if(ex){ex.soc=o.soc;ex.tower=o.tower;ex.flat=o.flat}else S.addrs.push({id:'a'+Date.now().toString(36),label:tag,soc:o.soc,tower:o.tower,flat:o.flat})}}
+ S.orders.unshift(o);S.orders=S.orders.slice(0,40);save();qty={};$('cNote').value='';renderRates();renderChips();
+ sheet('<div style="text-align:center">'+scene('sc-rider',320,240).replace('<svg ','<svg style="max-width:220px" ')+'<h2 style="margin:4px 0 6px">Almost done, '+esc(o.name.split(' ')[0])+'!</h2><p class="sub">Order <b>'+o.id+'</b> · '+rs(o.total)+' · ready by about '+fmtT(o.readyBy)+'</p></div>'
+  +'<a class="btn" id="waGo" href="'+waHref(o)+'" target="_blank" rel="noopener" style="text-decoration:none">Send on WhatsApp</a>'
+  +'<p class="note" style="text-align:center">Tap send in WhatsApp so we can confirm your pickup. Not sent yet.</p><button class="btn alt" id="closeS">Close</button>');
+ $('closeS').onclick=closeSheet});
+
+/* ---- my orders ---- */
+function renderOrders(){
+ if(!S.orders.length){$('oList').innerHTML='<div class="empty">'+scene('sc-rider',320,240)+'No orders yet.<br>Your first one is 45 minutes away.</div>';return}
+ $('oList').innerHTML=S.orders.map(function(o){return '<div class="card"><div class="oc"><div class="av">'+gIcon(o.items[0]?o.items[0].k:'shirt')+'</div><div><div class="oh"><div><b>'+o.id+'</b><div class="meta">'+fmtD(o.created)+', '+fmtT(o.created)+'</div></div><b>'+rs(o.total)+'</b></div>'
+  +'<div class="meta">'+o.items.map(function(i){return i.q+'× '+esc(i.n)}).join(', ')+'</div><div class="meta">'+esc(addrLine(o))+'</div>'
+  +'<div class="act"><button class="btn sm" data-a="again" data-id="'+o.id+'">Order again</button><a class="btn sm alt" style="text-decoration:none" href="'+waHref(o)+'" target="_blank" rel="noopener">Send on WhatsApp</a></div></div></div></div>'}).join('')}
+$('oList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.dataset.a!=='again')return;var o=S.orders.filter(function(x){return x.id===b.dataset.id})[0];if(!o)return;
+ qty={};o.items.forEach(function(l){qty[l.s==='alt'?'alt|'+l.k:'iron|'+l.sp+'|'+l.k]=l.q});svc=o.items[0]&&o.items[0].s||'alt';
+ [].forEach.call($('svcSeg').children,function(c){c.classList.toggle('on',c.dataset.s===svc)});$('spdSeg').style.display=svc==='iron'?'flex':'none';
+ $('cSoc').value=o.soc;$('cTower').value=o.tower;$('cFlat').value=o.flat;renderRates();go('book');toast('Items added. Check and place order')});
+
+/* ---- addresses ---- */
+function renderAddrs(){$('mName').value=S.name||'';$('mPhone').value=S.phone||'';
+ $('aList').innerHTML=S.addrs.length?S.addrs.map(function(a){return '<div class="card"><div class="oc"><div class="av" style="display:grid;place-items:center;font-size:22px;padding:0">'+(a.label==='Home'?'🏠':a.label==='Work'?'💼':'📍')+'</div><div><div class="oh"><b>'+esc(a.label)+'</b></div><div class="meta">'+esc(addrLine(a))+', Sector 137</div><div class="act"><button class="btn sm alt" data-a="e" data-id="'+a.id+'">Edit</button><button class="btn sm alt" data-a="d" data-id="'+a.id+'">Delete</button></div></div></div></div>'}).join(''):'<div class="empty">No saved addresses yet.<br>Save one when you place an order, or add it here.</div>'}
+function addrSheet(a){var n=!a;a=a||{id:'a'+Date.now().toString(36),label:'Home',soc:'',tower:'',flat:''};
+ sheet('<h2 style="margin-top:0">'+(n?'Add address':'Edit address')+'</h2><label>Label</label><div class="chips tagpick" id="lp" style="padding-bottom:0"><button data-t="Home" class="'+(a.label==='Home'?'on':'')+'">🏠 Home</button><button data-t="Work" class="'+(a.label==='Work'?'on':'')+'">💼 Work</button><button data-t="Other" class="'+(a.label==='Other'?'on':'')+'">📍 Other</button></div>'
+ +'<div class="three"><div><label for="xS">Society</label><input id="xS" value="'+esc(a.soc)+'"></div><div><label for="xT">Tower</label><input id="xT" value="'+esc(a.tower)+'"></div><div><label for="xF">Flat no.</label><input id="xF" value="'+esc(a.flat)+'"></div></div><div style="height:14px"></div><button class="btn" id="xSave">Save address</button>');
+ var lab=a.label;$('lp').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lab=b.dataset.t;[].forEach.call($('lp').children,function(c){c.classList.toggle('on',c===b)})});
+ $('xSave').onclick=function(){if(!$('xS').value.trim()||!$('xF').value.trim()){toast('Add society and flat number');return}a.label=lab;a.soc=$('xS').value.trim();a.tower=$('xT').value.trim();a.flat=$('xF').value.trim();if(n)S.addrs.push(a);save();closeSheet();renderAddrs();renderChips();toast('Address saved')}}
+$('newAddrBtn').addEventListener('click',function(){addrSheet()});
+$('aList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=S.addrs.filter(function(x){return x.id===b.dataset.id})[0];if(!a)return;
+ if(b.dataset.a==='e')addrSheet(a);if(b.dataset.a==='d'){S.addrs=S.addrs.filter(function(x){return x.id!==a.id});if(usingAddr===a.id)usingAddr='';save();renderAddrs();renderChips()}});
+['mName','mPhone'].forEach(function(i){$(i).addEventListener('input',function(){S.name=$('mName').value;S.phone=$('mPhone').value;save()})});
+
+/* boot */
+$('cName').value=S.name||'';$('cPhone').value=S.phone||'';
+var h=S.addrs.filter(function(a){return a.label==='Home'})[0]||S.addrs[0];if(h){usingAddr=h.id;$('cSoc').value=h.soc;$('cTower').value=h.tower;$('cFlat').value=h.flat;tag=''; [].forEach.call($('tagPick').children,function(c){c.classList.toggle('on',c.dataset.t==='')})}
+renderChips();renderRates();
+try{if(!(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&/iPhone|iPad/.test(navigator.userAgent))$('installTip').style.display='block'}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+setInterval(function(){if(tab==='book')calc()},60000);
+})();
+</script>
+</body>
+</html>
