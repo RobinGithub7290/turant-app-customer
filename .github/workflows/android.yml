@@ -1,0 +1,60 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['index.html','manifest.webmanifest','icon-*.png','assets/**','capacitor.config.json','package.json','.github/workflows/android.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Install
+        run: npm install
+      - name: Collect web files
+        run: |
+          mkdir -p www
+          cp index.html manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png www/
+      - name: Add Android project
+        run: npx cap add android
+      - name: Icons
+        run: npx capacitor-assets generate --android
+      - name: Sync
+        run: npx cap sync android
+      - name: Version
+        run: |
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+      - name: Build release APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+      - name: Restore signing key
+        id: keycache
+        uses: actions/cache@v4
+        with:
+          path: keystore
+          key: turant-signing-key-v1
+      - name: Create signing key (first run only)
+        if: steps.keycache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p keystore
+          openssl rand -hex 16 > keystore/pass.txt
+          keytool -genkeypair -keystore keystore/turant.keystore -alias turant -storepass "$(cat keystore/pass.txt)" -keypass "$(cat keystore/pass.txt)" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Turant, O=Turant, C=IN"
+      - name: Sign APK
+        run: |
+          PW=$(cat keystore/pass.txt)
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk unsigned.apk
+          $BT/zipalign -p -f 4 unsigned.apk aligned.apk
+          $BT/apksigner sign --ks keystore/turant.keystore --ks-key-alias turant --ks-pass pass:$PW --key-pass pass:$PW --out Turant.apk aligned.apk
+          $BT/apksigner verify Turant.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: Turant-apk, path: Turant.apk }
+      - name: Publish release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "apk-${{ github.run_number }}" Turant.apk --title "Turant app ${{ github.run_number }}" --notes "Download Turant.apk on an Android phone, open it and tap Install." --latest
