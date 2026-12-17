@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Turant Founders</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#16120E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Turant Founders">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16120E;--or:#FF5A1F;--dor:#D63D08;--tint:#FFEDE3;--wash:#FAF6F1;--line:#E9E2D9;--mut:#645D54;--ok:#1E8E5A;--bad:#C0392B;--r:18px;
+--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Instrument Sans',system-ui,sans-serif;--m:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--wash);color:var(--ink);font:400 16px/1.45 var(--b)}
+body{max-width:520px;margin:0 auto;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 0px) 0 calc(86px + env(safe-area-inset-bottom));position:relative}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<!-- garment icons: 100x100, fill from --g -->
+<symbol id="g-shirt" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M33 14 L16 24 L6 50 L20 57 L28 47 V88 H72 V47 L80 57 L94 50 L84 24 L67 14 Q50 30 33 14 Z" style="fill:var(--g,#9DB7CC)"/>
+    <path d="M33 14 L50 36 L67 14" fill="#fff"/>
+    <path d="M50 36 V88" fill="none"/>
+  </g>
+  <g fill="#16120E"><circle cx="50" cy="50" r="1.9"/><circle cx="50" cy="64" r="1.9"/><circle cx="50" cy="78" r="1.9"/></g>
+</symbol>
+<symbol id="g-blouse" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 16 Q40 38 50 38 Q60 38 70 16 L87 27 L81 49 L71 45 L73 84 Q50 90 27 84 L29 45 L19 49 L13 27 Z" style="fill:var(--g,#FF5A1F)"/>
+    <path d="M37 58 L43 68 M63 58 L57 68" fill="none"/>
+    <path d="M28 76 Q50 82 72 76" fill="none" stroke="#FFD27A" stroke-width="4"/>
+  </g>
+</symbol>
+<symbol id="g-blazer" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34 12 L16 22 L8 62 L22 64 L24 92 H76 L78 64 L92 62 L84 22 L66 12 L50 46 Z" style="fill:var(--g,#3A332D)"/>
+    <path d="M34 12 L50 46 L40 58 L28 40 Z M66 12 L50 46 L60 58 L72 40 Z" fill="#F6EFE6"/>
+    <path d="M50 46 V92" fill="none" stroke="#F6EFE6" stroke-width="2"/>
+  </g>
+  <g fill="#F6EFE6" stroke="#16120E" stroke-width="1.5"><circle cx="47" cy="68" r="2.6"/><circle cx="47" cy="80" r="2.6"/></g>
+</symbol>
+<symbol id="g-kurta" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34 10 Q50 26 66 10 L84 22 L80 46 L71 42 L75 94 H25 L29 42 L20 46 L16 22 Z" style="fill:var(--g,#F6EFE6)"/>
+    <path d="M50 26 V58" fill="none"/>
+    <path d="M25 94 V78 M75 94 V78" fill="none"/>
+    <path d="M30 70 H70" fill="none" stroke="#FF5A1F" stroke-width="5"/>
+  </g>
+</symbol>
+<symbol id="g-trouser" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 8 H70 L77 92 H54 L50 42 L46 92 H23 Z" style="fill:var(--g,#3C3A38)"/>
+    <path d="M30 18 H70" fill="none" stroke="#F6EFE6" stroke-width="2.5"/>
+    <path d="M50 18 V42" fill="none" stroke="#F6EFE6" stroke-width="2"/>
+  </g>
+</symbol>
+<symbol id="g-saree" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 10 H80 V84 Q72 95 64 84 Q56 95 48 84 Q40 95 32 84 Q26 90 20 84 Z" style="fill:var(--g,#D63D08)"/>
+    <path d="M20 68 H80" fill="none" stroke="#FFD27A" stroke-width="7"/>
+    <path d="M36 14 V62 M50 14 V62 M64 14 V62" fill="none" stroke-width="2" opacity=".45"/>
+  </g>
+</symbol>
+
+<!-- scene: tailor at a sewing machine -->
+<symbol id="sc-tailor" viewBox="0 0 400 300">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="200" cy="292" rx="184" ry="6" fill="#16120E" opacity=".1" stroke="none"/>
+    <!-- dress form -->
+    <path d="M70 150 V276" stroke-width="5" fill="none"/>
+    <ellipse cx="70" cy="284" rx="26" ry="6" fill="#16120E"/>
+    <rect x="65" y="56" width="10" height="18" rx="4" fill="#C98B63"/>
+    <path d="M50 90 Q70 78 90 90 Q98 108 92 128 Q88 142 80 152 H60 Q52 142 48 128 Q42 108 50 90 Z" fill="#F6EFE6"/>
+    <path d="M55 92 L62 146 M86 92 L80 144" stroke="#FFD27A" stroke-width="3" fill="none"/>
+    <!-- chair back, legs -->
+    <rect x="100" y="150" width="9" height="84" rx="3" fill="#D63D08"/>
+    <rect x="148" y="214" width="24" height="62" rx="8" fill="#3C3A38"/>
+    <ellipse cx="172" cy="280" rx="22" ry="7" fill="#16120E"/>
+    <!-- tailor -->
+    <path d="M122 134 Q156 120 190 134 L198 214 H114 Z" fill="#FF5A1F"/>
+    <path d="M134 160 H180 L184 214 H130 Z" fill="#16120E"/>
+    <rect x="150" y="112" width="14" height="14" fill="#C98B63"/>
+    <circle cx="158" cy="96" r="22" fill="#C98B63"/>
+    <path d="M135 94 Q134 70 158 72 Q182 72 180 96 Q172 82 158 84 Q144 84 135 94 Z" fill="#16120E"/>
+    <circle cx="170" cy="101" r="6" fill="#fff" stroke-width="2"/>
+    <circle cx="172" cy="101" r="1.6" fill="#16120E" stroke="none"/>
+    <path d="M144 124 Q158 142 172 124" stroke="#FFD27A" stroke-width="6" fill="none"/>
+    <path d="M152 134 V160" stroke="#FFD27A" stroke-width="6" fill="none"/>
+    <!-- table -->
+    <rect x="96" y="196" width="296" height="12" rx="3" fill="#8A5A3C"/>
+    <rect x="106" y="208" width="276" height="10" fill="#6B4B35"/>
+    <rect x="114" y="218" width="10" height="70" fill="#6B4B35"/>
+    <rect x="368" y="218" width="10" height="70" fill="#6B4B35"/>
+    <rect x="236" y="274" width="54" height="9" rx="3" fill="#6B4B35"/>
+    <!-- sewing machine -->
+    <rect x="214" y="172" width="156" height="24" rx="6" fill="#F6EFE6"/>
+    <path d="M236 128 Q236 108 256 108 H350 Q370 108 370 128 V172 H338 V142 H268 V164 H236 Z" fill="#F6EFE6"/>
+    <rect x="276" y="116" width="62" height="10" rx="5" fill="#FF5A1F" stroke="none"/>
+    <g class="needle"><rect x="246" y="146" width="8" height="26" fill="#8D857B" stroke-width="2"/><path d="M250 172 V182" stroke-width="2.5" fill="none"/></g>
+    <g class="wheel"><circle cx="376" cy="124" r="14" fill="#FF5A1F"/><circle cx="376" cy="124" r="3.5" fill="#16120E"/><path d="M376 124 V113" stroke-width="3" fill="none"/></g>
+    <rect x="296" y="94" width="16" height="14" rx="2" fill="#FF5A1F"/>
+    <path d="M304 94 V86 Q276 90 256 112 L252 150" fill="none" stroke-width="1.6"/>
+    <circle cx="354" cy="154" r="6" fill="#fff"/>
+    <!-- fabric -->
+    <path d="M172 198 L206 172 H306 V180 H224 L192 202 Z" fill="#FF5A1F"/>
+    <path d="M214 176 L204 188 M234 176 L224 188" stroke="#FFD27A" stroke-width="2" fill="none"/>
+    <!-- arm and hand -->
+    <path d="M188 140 Q206 152 206 176 L216 184" stroke="#16120E" stroke-width="24" fill="none"/>
+    <path d="M188 140 Q206 152 206 176 L216 184" stroke="#FF5A1F" stroke-width="18" fill="none"/>
+    <circle cx="222" cy="186" r="9" fill="#C98B63"/>
+  </g>
+</symbol>
+
+<!-- scene: ironing a shirt -->
+<symbol id="sc-iron" viewBox="0 0 400 300">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="210" cy="292" rx="170" ry="6" fill="#16120E" opacity=".1" stroke="none"/>
+    <path d="M120 214 L300 286 M300 214 L120 286" stroke-width="6" fill="none"/>
+    <path d="M46 206 H372 V216 H46 Z" fill="#8D857B"/>
+    <path d="M92 168 H310 Q352 168 372 206 H46 Q56 174 92 168 Z" fill="#E7DED3"/>
+    <path d="M150 176 L108 188 L118 200 L150 190 V206 H246 V190 L278 200 L288 188 L246 176 Q198 188 150 176 Z" fill="#9DB7CC"/>
+    <path d="M172 177 L198 192 L224 177" fill="#fff"/>
+    <!-- iron -->
+    <path d="M206 170 Q206 140 236 136 H276 Q290 136 290 152 V170 Z" fill="#D63D08"/>
+    <rect x="198" y="168" width="100" height="10" rx="5" fill="#8D857B"/>
+    <path d="M238 136 Q258 108 280 136" fill="none" stroke-width="7"/>
+    <circle cx="232" cy="154" r="5" fill="#FFD27A"/>
+    <path d="M290 156 Q338 146 350 182 Q352 202 332 208" fill="none"/>
+    <!-- steam -->
+    <g class="steam" fill="#fff" stroke-width="2.5">
+      <circle cx="186" cy="152" r="9"/><circle cx="170" cy="134" r="12"/><circle cx="186" cy="112" r="10"/><circle cx="168" cy="92" r="8"/>
+    </g>
+    <!-- pressed shirt on a hanger -->
+    <path d="M60 8 V44" fill="none"/>
+    <path d="M32 62 L60 44 L88 62 Z" fill="none"/>
+    <use href="#g-shirt" x="20" y="54" width="80" height="80" style="--g:#9DB7CC"/>
+  </g>
+  <g fill="#FF5A1F"><path d="M118 62 L121 70 L129 73 L121 76 L118 84 L115 76 L107 73 L115 70 Z"/><path d="M130 104 L132 109 L137 111 L132 113 L130 118 L128 113 L123 111 L128 109 Z"/></g>
+</symbol>
+
+<!-- scene: delivery rider -->
+<symbol id="sc-rider" viewBox="0 0 320 240">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="160" cy="226" rx="136" ry="7" fill="#16120E" opacity=".1" stroke="none"/>
+    <rect x="22" y="40" width="82" height="62" rx="8" fill="#F6EFE6"/>
+    <rect x="22" y="40" width="82" height="14" rx="6" fill="#FF5A1F"/>
+    <text x="63" y="90" text-anchor="middle" font-size="34" font-weight="800" fill="#D63D08" stroke="none" style="font-family:var(--display)">T</text>
+    <path d="M58 124 Q58 100 98 100 H140 L152 142 H214 L224 192 H92 Q62 192 58 154 Z" fill="#FF5A1F"/>
+    <path d="M212 146 L204 86 H222 Q242 98 248 132 L254 192 H226 Z" fill="#D63D08"/>
+    <circle cx="248" cy="116" r="8" fill="#FFD27A"/>
+    <path d="M214 86 L220 70 H240" fill="none" stroke-width="5"/>
+    <rect x="96" y="92" width="64" height="12" rx="6" fill="#16120E"/>
+    <circle cx="76" cy="196" r="27" fill="#16120E"/><circle cx="76" cy="196" r="10" fill="#F6EFE6"/>
+    <circle cx="246" cy="196" r="27" fill="#16120E"/><circle cx="246" cy="196" r="10" fill="#F6EFE6"/>
+    <path d="M144 100 L192 120 L186 166" stroke="#3C3A38" stroke-width="16" fill="none"/>
+    <ellipse cx="192" cy="170" rx="15" ry="6" fill="#16120E"/>
+    <path d="M130 102 L148 58 Q166 50 178 64 L172 102 Z" fill="#16120E"/>
+    <path d="M152 58 L144 98" stroke="#FF5A1F" stroke-width="6" fill="none"/>
+    <path d="M170 66 L224 74" stroke="#16120E" stroke-width="11" fill="none"/>
+    <circle cx="228" cy="74" r="6" fill="#C98B63"/>
+    <circle cx="178" cy="42" r="18" fill="#C98B63"/>
+    <path d="M160 42 Q160 18 180 18 Q200 18 200 40 H160 Z" fill="#FF5A1F"/>
+    <rect x="182" y="34" width="20" height="6" rx="3" fill="#16120E"/>
+    <path d="M58 100 L58 116" fill="none"/>
+  </g>
+</symbol>
+</defs>
+</svg>
+<style>
+header{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.92);backdrop-filter:blur(12px);padding:calc(env(safe-area-inset-top) + 12px) 18px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--or)}
+.logo{font:800 24px var(--d);letter-spacing:-.02em}.logo b{color:var(--or)}
+.pill{font:500 11px var(--m);background:var(--tint);color:var(--dor);padding:6px 10px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}
+main{padding:16px 16px 8px}
+.screen{display:none}.screen.on{display:block}
+h1{font:800 30px/1.05 var(--d);letter-spacing:-.025em;margin:6px 0 6px}
+h2{font:800 20px var(--d);margin:22px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 12px}
+.hero{background:var(--dor);color:#fff;border-radius:22px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero h1{color:#fff;margin-top:0}.hero p{margin:0;opacity:.92}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;border:3px dashed rgba(255,255,255,.4)}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;margin:0 0 12px}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:99px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.row .n{flex:1;min-width:0}.row .n b{display:block;font-weight:600;font-size:15px;line-height:1.25}.row .n small{color:var(--mut)}
+.pr{font:500 14px var(--m);min-width:54px;text-align:right}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--wash)}
+.step button{width:36px;height:36px;border:0;background:none;font:600 20px var(--b);color:var(--dor)}
+.step span{min-width:22px;text-align:center;font:500 15px var(--m)}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--dor);color:#fff;font:700 16px var(--b);padding:15px;text-align:center}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{display:inline-block;width:auto;padding:9px 14px;font-size:14px;border-radius:99px}
+.btn:disabled{opacity:.4}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
+.tot b{font:800 28px var(--d)}
+.ready{background:var(--tint);color:var(--dor);border-radius:12px;padding:10px 12px;font-weight:600;margin:8px 0 12px}
+label{display:block;font:500 11px var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:16px}
+textarea{min-height:64px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tag{display:inline-block;font:500 11px var(--m);padding:4px 8px;border-radius:99px;background:var(--tint);color:var(--dor);text-transform:uppercase;letter-spacing:.04em}
+.tag.g{background:#E3F4EB;color:var(--ok)}.tag.k{background:#EEE9E2;color:var(--mut)}.tag.r{background:#FBE5E2;color:var(--bad)}
+.oh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.oh b{font:800 17px var(--d)}
+.meta{color:var(--mut);font-size:14px;margin:4px 0}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font-weight:600;font-size:14px}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.kpi small{font:500 11px var(--m);text-transform:uppercase;color:var(--mut);letter-spacing:.05em}
+.kpi b{display:block;font:800 26px var(--d);margin-top:2px}
+.kpi.hl{background:var(--ink);color:#fff;grid-column:1/-1}.kpi.hl small{color:#cfc7bd}
+.bar{height:12px;border-radius:99px;background:var(--tint);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--or);border-radius:99px;transition:width .4s}
+.gate{display:flex;justify-content:space-between;padding:9px 0;border-top:1px dashed var(--line);font-size:15px}
+.gate:first-of-type{border-top:0}.gate b{white-space:nowrap;margin-left:10px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px;border:1.5px dashed var(--line);border-radius:var(--r)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px var(--b);color:var(--mut)}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--dor)}
+nav button .dot{position:absolute;margin:-2px 0 0 14px;min-width:16px;height:16px;border-radius:99px;background:var(--or);color:#fff;font:600 10px/16px var(--m);text-align:center;padding:0 4px}
+nav button .dot:empty{display:none}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:rgba(22,18,14,.5);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--wash);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto}
+.note{font-size:13px;color:var(--mut);margin:8px 0}
+
+.steam circle{transform-box:fill-box;transform-origin:center;animation:rise 3.4s ease-in-out infinite}
+.steam circle:nth-child(2){animation-delay:.6s}.steam circle:nth-child(3){animation-delay:1.2s}.steam circle:nth-child(4){animation-delay:1.8s}.steam circle:nth-child(5){animation-delay:2.4s}
+@keyframes rise{0%{transform:translateY(10px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-26px) scale(1.2);opacity:0}}
+.wheel{transform-origin:376px 124px;animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.needle{animation:stitch .45s ease-in-out infinite alternate}@keyframes stitch{to{transform:translateY(7px)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.screen.on>*{animation:up .45s both}.screen.on>*:nth-child(2){animation-delay:.06s}.screen.on>*:nth-child(3){animation-delay:.12s}.screen.on>*:nth-child(4){animation-delay:.18s}
+/* visuals */
+.hero{padding:0;background:linear-gradient(160deg,#FF6A2F,#D63D08 70%)}
+.hero:after{display:none}
+.hero .ht{padding:18px 18px 4px;position:relative;z-index:2}
+.hero .scene{position:relative;height:175px;margin-top:-14px}
+.hero .scene svg{position:absolute;bottom:0;width:100%;height:100%}
+.hero .badge{position:absolute;right:14px;top:14px;width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font:800 20px/1 var(--d);color:var(--dor);box-shadow:0 6px 18px rgba(0,0,0,.2);z-index:3}
+.hero .badge small{display:block;font:500 9px var(--m);text-transform:uppercase;color:var(--mut);margin-top:2px}
+.garm{width:46px;height:46px;border-radius:14px;background:var(--tint);padding:5px;flex:none}
+.garm svg{width:100%;height:100%;display:block}
+.sbanner{border-radius:20px;background:var(--tint);margin:0 0 12px;height:170px;overflow:hidden;position:relative}
+.sbanner svg{width:100%;height:100%;display:block}
+.sbanner span{position:absolute;left:14px;top:12px;font:500 11px var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--dor);background:#fff;padding:5px 9px;border-radius:99px}
+.seg button svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.empty svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto 10px}
+.prog{display:flex;align-items:center;margin:10px 2px 4px}
+.prog i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.prog i.d{background:var(--or)}.prog i.c{box-shadow:0 0 0 4px var(--tint)}
+.prog u{flex:1;height:2px;background:var(--line)}.prog u.d{background:var(--or)}
+.pl{display:flex;justify-content:space-between;font:500 10px var(--m);color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.oc{display:flex;gap:12px}.oc>div:last-child{flex:1;min-width:0}
+.av{width:46px;height:46px;border-radius:50%;background:var(--tint);padding:6px;flex:none}.av svg{width:100%;height:100%;display:block}
+.kpi.hl{background:linear-gradient(135deg,#16120E,#3A2A20)}
+.today-ban{height:130px}
+.lock{position:fixed;inset:0;z-index:50;background:var(--wash);display:none;align-items:center;justify-content:center;padding:24px}
+.lock.on{display:flex}.lk{width:100%;max-width:320px;text-align:center}
+.dots{display:flex;gap:14px;justify-content:center;margin:14px 0 22px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--or);transition:.15s}.dots i.f{background:var(--or)}
+.dots.shake{animation:sh .4s}@keyframes sh{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;justify-items:center}
+.pad button{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:#fff;font:700 26px var(--d)}
+.pad button:active{background:var(--tint)}
+body.islocked main,body.islocked nav,body.islocked header{visibility:hidden}
+.mini{font:500 12px var(--m);color:var(--mut)}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+</style>
+
+<header><div class="logo" style="font-size:20px">Founders Dashboard</div><div style="display:flex;gap:8px;align-items:center"><span class="pill" id="sync">Connecting</span><button class="pill" id="lockBtn" style="border:0">Lock</button></div></header>
+<main>
+<section class="screen on" id="s-orders">
+  <div class="sbanner" style="height:120px"><svg viewBox="0 0 320 240" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><use href="#sc-rider"/></svg><span id="who">Founder of Turant</span></div>
+  <h1>Orders</h1><p class="sub">Move each order along as it happens.</p>
+  <div class="act" style="margin:0 0 12px"><button class="btn sm" id="importBtn">Paste order from WhatsApp</button><button class="btn sm alt" id="addOrderBtn">+ Add by hand</button></div>
+  <div class="chips" id="fChips"></div>
+  <div id="oList"></div>
+</section>
+<section class="screen" id="s-partners">
+  <h1>Partners</h1><p class="sub">Tailors and steam-press shops who take Turant jobs first.</p>
+  <div id="pList"></div>
+  <button class="btn alt" id="addPartnerBtn">+ Add a partner</button>
+  <h2>Pilot settings</h2>
+  <div class="card">
+    <div class="two"><div><label for="setBonus">Default bonus per job ₹</label><input id="setBonus" type="number" inputmode="numeric" min="0"></div>
+    <div><label for="setShare">Partner share of job %</label><input id="setShare" type="number" inputmode="numeric" min="0" max="100"></div></div>
+    <div class="two"><div><label for="setPool">Bonus pool ₹</label><input id="setPool" type="number" inputmode="numeric" min="0"></div>
+    <div><label for="setTarget">Target orders / day</label><input id="setTarget" type="number" inputmode="numeric" min="1"></div></div>
+    <label for="setCost">Monthly running cost ₹</label><input id="setCost" type="number" inputmode="numeric" min="0">
+    <p class="note">Partner share sets the suggested pay when you assign a job. Pool, target and cost power the Today tab. Everything here syncs between both phones.</p>
+  </div>
+  <button class="btn alt" id="pinBtn">Change PIN</button>
+  <div style="height:8px"></div><button class="btn alt" id="outBtn">Sign out</button>
+</section>
+<section class="screen" id="s-today">
+  <h1>Today</h1><p class="sub" id="todaySub"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><b>Orders vs target</b><div class="bar"><i id="tBar" style="width:0"></i></div><span class="mini" id="tBarTxt"></span></div>
+  <div class="card"><b>Pilot go / stop gates</b><div id="gates" style="margin-top:6px"></div></div>
+  <div class="card"><b>Bonus pool</b><div class="bar"><i id="pBar" style="width:0"></i></div><span class="mini" id="pBarTxt"></span></div>
+  <div class="card"><b>Break-even check</b><p class="meta" id="beTxt" style="margin-bottom:0"></p></div>
+  <button class="btn alt" id="clearBtn" style="color:var(--bad)">Clear all orders</button>
+</section>
+</main>
+<nav id="nav">
+  <button data-t="orders" class="on"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Orders<span class="dot" id="dot"></span></button>
+  <button data-t="partners"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.2a3 3 0 010 5.6M18 14.5c1.9.8 3 2.7 3 5.5"/></svg>Partners</button>
+  <button data-t="today"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Today</button>
+</nav>
+
+<div class="lock" id="lock"><div class="lk">
+  <div class="logo" style="font-size:34px">turant<b>.</b></div>
+  <p id="lkMsg" class="sub" style="margin:6px 0 4px">Connecting…</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <form id="login" style="display:none;text-align:left" autocomplete="on"><label for="lgE">Email</label><input id="lgE" type="email" autocomplete="username" inputmode="email" autocapitalize="none"><label for="lgP">Password</label><input id="lgP" type="password" autocomplete="current-password"><div style="height:14px"></div><button class="btn" id="lgGo" type="submit">Sign in</button></form>
+  <div class="pad" id="pad"></div>
+  <button class="btn alt" id="lkRetry" style="display:none;margin-top:14px">Try again</button>
+</div></div>
+<div class="sheet" id="sheet"><div id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc as fdoc,collection as fcoll,setDoc,deleteDoc,onSnapshot as fsnap} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyAaL2i9vuDrb9h4RcyY0i1Ui46s97K6cDg",authDomain:"turant-d3098.firebaseapp.com",projectId:"turant-d3098",storageBucket:"turant-d3098.firebasestorage.app",messagingSenderId:"896620233528",appId:"1:896620233528:web:210cc329ade8f3491637cd"};
+const fbApp=initializeApp(cfg),fbAuth=getAuth(fbApp);
+let fs;try{fs=initializeFirestore(fbApp,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){fs=initializeFirestore(fbApp,{})}
+const fdb={
+ doc:function(path){var r=fdoc(fs,path);return {set:function(v){return setDoc(r,v)},delete:function(){return deleteDoc(r)},onSnapshot:function(cb,err){return fsnap(r,function(sn){cb({exists:sn.exists(),data:function(){return sn.data()},metadata:sn.metadata})},err)}}},
+ collection:function(name){var r=fcoll(fs,name);return {onSnapshot:function(cb,err){return fsnap(r,function(sn){cb({docs:sn.docs.map(function(d){return {id:d.id,data:function(){return d.data()}}}),metadata:sn.metadata})},err)}}}
+};
+(function(){
+'use strict';
+/* Only these two accounts may open the founder app. Everyone else is shown a locked screen. */
+var ALLOWED=['swatikakaria01@gmail.com','robbin.tyagii@gmail.com'];
+var SALT='turant-founders-v1',LKEY='turant.founder.cache',SKEY='turant.founder.unlock';
+var RATES={
+ alt:[{k:'hem',n:'Hem and length',p:99},{k:'waist',n:'Waist and fit',p:129},{k:'blouse',n:'Blouse fitting',p:149},{k:'blazer',n:'Blazer and coat',p:249}],
+ iron:[{k:'shirt',n:'Shirt, trouser, kurta, tee',d:14,x:27},{k:'saree',n:'Saree',d:30,x:55},{k:'heavy',n:'Blazer, coat, heavy dress',d:35,x:60}]
+};
+var STAT=['new','picked','tailor','ready','delivered'];
+var STATL={new:'New',picked:'Picked up',tailor:'With partner',ready:'Ready',delivered:'Delivered'};
+var NEXT={new:'Mark picked up',picked:'Sent to partner',tailor:'Mark ready',ready:'Mark delivered'};
+var defSet={bonus:20,share:62,pool:8000,target:8,cost:30000,pinHash:''};
+var S={orders:[],partners:[],set:Object.assign({},defSet)};
+var db=null,synced=false,sent={o:{},p:{},s:''};
+var $=function(i){return document.getElementById(i)};
+function rs(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2200)}
+function fmtT(ts){return new Date(ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}
+function fmtD(ts){var d=new Date(ts),t=new Date();return d.toDateString()===t.toDateString()?'Today':d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}
+function dayKey(ts){var d=new Date(ts);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()}
+function gi(id,c){return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#'+id+'" style="--g:'+c+'"/></svg>'}
+function scene(id,w,h){return '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><use href="#'+id+'"/></svg>'}
+var GI={hem:['g-trouser','#9DB7CC'],waist:['g-shirt','#F6EFE6'],blouse:['g-blouse','#FF5A1F'],blazer:['g-blazer','#3A332D'],shirt:['g-shirt','#9DB7CC'],saree:['g-saree','#D63D08'],heavy:['g-blazer','#3A332D']};
+function gIcon(k){var g=GI[k]||GI.shirt;return gi(g[0],g[1])}
+function prog(st){var i=STAT.indexOf(st),h='';STAT.forEach(function(s,j){h+=(j?'<u class="'+(j<=i?'d':'')+'"></u>':'')+'<i class="'+(j<=i?'d':'')+(j===i?' c':'')+'"></i>'});
+ return '<div class="prog">'+h+'</div><div class="pl"><span>New</span><span>Picked</span><span>Partner</span><span>Ready</span><span>Done</span></div>'}
+function addrLine(o){return [o.flat&&('Flat '+o.flat),o.tower&&('Tower '+o.tower),o.soc].filter(Boolean).join(', ')}
+
+/* ---------- storage + sync ---------- */
+function cacheWrite(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
+function cacheRead(){try{var r=localStorage.getItem(LKEY);if(r){var d=JSON.parse(r);S.orders=d.orders||[];S.partners=d.partners||[];S.set=Object.assign({},defSet,d.set||{})}}catch(e){}}
+function plain(x){return JSON.parse(JSON.stringify(x))}
+var pending=null;
+function save(){cacheWrite();if(!db||!synced)return;
+ S.orders.forEach(function(o){var j=JSON.stringify(o);if(sent.o[o.id]!==j){sent.o[o.id]=j;db.doc('orders/'+o.id).set(plain(o)).catch(fail)}});
+ Object.keys(sent.o).forEach(function(id){if(!S.orders.some(function(o){return o.id===id})){delete sent.o[id];db.doc('orders/'+id).delete().catch(fail)}});
+ S.partners.forEach(function(p){var j=JSON.stringify(p);if(sent.p[p.id]!==j){sent.p[p.id]=j;db.doc('partners/'+p.id).set(plain(p)).catch(fail)}});
+ Object.keys(sent.p).forEach(function(id){if(!S.partners.some(function(p){return p.id===id})){delete sent.p[id];db.doc('partners/'+id).delete().catch(fail)}});
+ var sj=JSON.stringify(S.set);if(sent.s!==sj){sent.s=sj;db.doc('settings/main').set(plain(S.set)).catch(fail)}}
+function fail(e){setSync('Not saved',true);toast('Could not sync. Check your connection')}
+function setSync(t,bad){var e=$('sync');e.textContent=t;e.style.background=bad?'#FBE5E2':'';e.style.color=bad?'var(--bad)':''}
+function busyTyping(){var a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('s-partners').contains(a)}
+function refresh(){if(locked())return;updDot();if(tab==='orders')renderOrders();if(tab==='partners'&&!busyTyping())renderPartners();if(tab==='today')renderToday()}
+function rowsOf(snap){return snap.docs.map(function(d){return d.data()}).filter(Boolean)}
+function connect(done){
+ var got={o:false,p:false,s:false},fin=false;
+ function chk(){if(!fin&&got.o&&got.p&&got.s){fin=true;synced=true;setSync('Synced');done(true)}}
+ db.doc('settings/main').onSnapshot(function(sn){if(sn.metadata&&sn.metadata.fromCache&&!sn.exists&&!got.s)return;
+   if(sn.exists){var d=sn.data();S.set=Object.assign({},defSet,plain(d));sent.s=JSON.stringify(S.set)}got.s=true;cacheWrite();chk();refresh()},function(){});
+ db.collection('orders').onSnapshot(function(sn){if(sn.metadata&&sn.metadata.fromCache&&!got.o&&!sn.docs.length)return;var _n=rowsOf(sn).map(plain).sort(function(a,b){return b.created-a.created});if(knownIds){var fresh=_n.filter(function(o){return !knownIds[o.id]&&o.status==='new'});if(fresh.length&&unlocked){toast('New order from '+(fresh[0].name||'a customer'));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}}knownIds={};_n.forEach(function(o){knownIds[o.id]=1});S.orders=_n;sent.o={};S.orders.forEach(function(o){sent.o[o.id]=JSON.stringify(o)});got.o=true;cacheWrite();chk();refresh()},function(){});
+ db.collection('partners').onSnapshot(function(sn){if(sn.metadata&&sn.metadata.fromCache&&!got.p&&!sn.docs.length)return;S.partners=rowsOf(sn).map(plain);sent.p={};S.partners.forEach(function(p){sent.p[p.id]=JSON.stringify(p)});got.p=true;cacheWrite();chk();refresh()},function(){});
+ setTimeout(function(){if(!fin)done(false)},12000)}
+
+/* ---------- PIN + access ---------- */
+var unlocked=false,pin='',mode='enter',first='',hiddenAt=0;
+function locked(){return !unlocked}
+function hash(p){var t=SALT+':'+p;try{var enc=new TextEncoder().encode(t);return crypto.subtle.digest('SHA-256',enc).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}catch(e){}
+ var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return Promise.resolve('x'+h)}
+function drawPad(){var h='';[1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(function(k){h+=k===''?'<span></span>':'<button data-k="'+k+'">'+k+'</button>'});$('pad').innerHTML=h;$('pad').style.display='grid';$('dots').style.display='flex'}
+function drawDots(){[].forEach.call($('dots').children,function(d,i){d.className=i<pin.length?'f':''})}
+function lkMsg(t,bad){var e=$('lkMsg');e.textContent=t;e.style.color=bad?'var(--bad)':''}
+function showLock(){$('lock').classList.add('on');document.body.classList.add('islocked')}
+function hideLock(){$('lock').classList.remove('on');document.body.classList.remove('islocked')}
+function askPin(){pin='';drawDots();drawPad();$('lkRetry').style.display='none';
+ if(!S.set.pinHash){mode='new';lkMsg('Create a 4-digit PIN. Both of you will use it.')}else{mode='enter';lkMsg('Enter your PIN')}showLock()}
+$('pad').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k;
+ if(k==='⌫'){pin=pin.slice(0,-1);drawDots();return}if(pin.length>=4)return;pin+=k;drawDots();if(pin.length<4)return;
+ var p=pin;setTimeout(function(){
+  if(mode==='new'){first=p;pin='';drawDots();mode='confirm';lkMsg('Enter it once more to confirm');return}
+  if(mode==='confirm'){if(p!==first){pin='';drawDots();mode='new';lkMsg('Those did not match. Try again',true);return}
+   hash(p).then(function(h){S.set.pinHash=h;save();open_();toast('PIN set')});return}
+  if(mode==='change'){hash(p).then(function(h){S.set.pinHash=h;save();closeSheetLock();toast('PIN changed')});return}
+  hash(p).then(function(h){if(h===S.set.pinHash)open_();else{pin='';drawDots();lkMsg('Wrong PIN. Try again',true);var d=$('dots');d.classList.add('shake');setTimeout(function(){d.classList.remove('shake')},400)}})},120)});
+function open_(){unlocked=true;try{sessionStorage.setItem(SKEY,S.set.pinHash)}catch(e){}hideLock();go(tab)}
+function closeSheetLock(){hideLock()}
+function relock(){unlocked=false;try{sessionStorage.removeItem(SKEY)}catch(e){}askPin()}
+$('lockBtn').addEventListener('click',relock);
+$('outBtn').addEventListener('click',function(){try{sessionStorage.removeItem(SKEY)}catch(e){}signOut(fbAuth).then(function(){location.reload()})});
+document.addEventListener('visibilitychange',function(){if(document.hidden)hiddenAt=Date.now();else if(unlocked&&hiddenAt&&Date.now()-hiddenAt>120000)relock()});
+$('pinBtn').addEventListener('click',function(){unlocked=false;pin='';mode='change';drawDots();drawPad();lkMsg('Choose a new 4-digit PIN');$('lkRetry').textContent='Cancel';$('lkRetry').style.display='block';showLock();unlocked=true});
+
+/* ---------- tabs ---------- */
+var tab='orders';
+function go(t){tab=t;['orders','partners','today'].forEach(function(x){$('s-'+x).classList.toggle('on',x===t)});
+ document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+ if(t==='orders')renderOrders();if(t==='partners')renderPartners();if(t==='today')renderToday();updDot();window.scrollTo(0,0)}
+$('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.t)});
+function sheet(h){$('sheetBody').innerHTML=h;$('sheet').classList.add('on')}
+function closeSheet(){$('sheet').classList.remove('on')}
+$('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSheet()});
+function confirmTap(b,txt){if(b.dataset.arm)return true;b.dataset.arm=1;var old=b.textContent;b.textContent=txt;setTimeout(function(){b.dataset.arm='';b.textContent=old},3000);return false}
+
+/* ---------- orders ---------- */
+var filt='active';
+function pickup(i){return i<=0?0:(i<200?30:0)}
+function updDot(){var n=S.orders.filter(function(o){return o.status==='new'}).length;$('dot').textContent=n?n:''}
+function renderChips(){var c=[['active','Active'],['new','New'],['picked','Picked up'],['tailor','With partner'],['ready','Ready'],['delivered','Delivered'],['all','All']];
+ $('fChips').innerHTML=c.map(function(x){return '<button data-f="'+x[0]+'" class="'+(filt===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')}
+$('fChips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.f;renderOrders()});
+function tagFor(o){if(o.status==='delivered')return '<span class="tag g">Delivered'+(o.delivered?(o.delivered<=o.readyBy?' · on time':' · late'):'')+'</span>';
+ if(Date.now()>o.readyBy&&o.status!=='new')return '<span class="tag r">Overdue</span>';return '<span class="tag">'+STATL[o.status]+'</span>'}
+function pName(id){var p=S.partners.filter(function(x){return x.id===id})[0];return p?p.name:''}
+function find(id){return S.orders.filter(function(o){return o.id===id})[0]}
+function renderOrders(){renderChips();updDot();
+ var l=S.orders.filter(function(o){return filt==='all'||(filt==='active'?o.status!=='delivered':o.status===filt)});
+ if(!l.length){$('oList').innerHTML='<div class="empty">'+scene('sc-rider',320,240)+'No orders here yet.<br>When a customer sends an order on WhatsApp, tap "Paste order from WhatsApp".</div>';return}
+ $('oList').innerHTML=l.map(function(o){var pn=pName(o.partner);
+  return '<div class="card"><div class="oc"><div class="av">'+gIcon(o.items[0]?o.items[0].k:'shirt')+'</div><div><div class="oh"><div><b>'+esc(o.id)+' · '+esc(o.name||'Walk-in')+'</b><div class="meta">'+fmtD(o.created)+', '+fmtT(o.created)+' · '+(o.type==='alt'?'Alteration':'Ironing')+'</div></div>'+tagFor(o)+'</div>'
+  +'<div class="meta">'+o.items.map(function(i){return i.q+'× '+esc(i.n)}).join(', ')+'</div>'
+  +'<div class="meta">'+esc(addrLine(o))+(o.phone?' · '+esc(o.phone):'')+'</div>'
+  +'<div class="meta"><b>'+rs(o.total)+'</b> · ready by '+fmtT(o.readyBy)+(pn?' · '+esc(pn):'')+'</div>'
+  +(o.note?'<div class="meta">“'+esc(o.note)+'”</div>':'')+prog(o.status)
+  +'<div class="act">'+(NEXT[o.status]?'<button class="btn sm" data-a="adv" data-id="'+esc(o.id)+'">'+NEXT[o.status]+'</button>':'')
+  +'<button class="btn sm alt" data-a="edit" data-id="'+esc(o.id)+'">Details</button>'
+  +(o.phone?'<button class="btn sm alt" data-a="wa" data-id="'+esc(o.id)+'">WhatsApp</button>':'')+'</div></div></div></div>'}).join('')}
+$('oList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var o=find(b.dataset.id);if(!o)return;
+ if(b.dataset.a==='adv'){var i=STAT.indexOf(o.status);if(o.status==='picked'&&!o.partner){openOrder(o,true);return}
+  o.status=STAT[i+1];if(o.status==='delivered')o.delivered=Date.now();save();renderOrders();toast(o.id+' → '+STATL[o.status])}
+ if(b.dataset.a==='edit')openOrder(o);
+ if(b.dataset.a==='wa'){var n=o.phone.replace(/\D/g,'');if(n.length===10)n='91'+n;
+  var a=document.createElement('a');a.href='https://wa.me/'+n+'?text='+encodeURIComponent('Hi '+(o.name||'')+', your Turant order '+o.id+' ('+STATL[o.status].toLowerCase()+'). Ready by about '+fmtT(o.readyBy)+'.');a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}});
+function openOrder(o,needPartner){
+ var opts='<option value="">— none —</option>'+S.partners.map(function(p){return '<option value="'+esc(p.id)+'"'+(p.id===o.partner?' selected':'')+'>'+esc(p.name)+' ('+(p.kind==='press'?'press':'tailor')+')</option>'}).join('');
+ var sug=o.partnerPay||Math.round((o.itemsTotal||o.total)*S.set.share/100);
+ sheet('<h2 style="margin-top:0">'+esc(o.id)+' · '+esc(o.name||'Walk-in')+'</h2>'+(needPartner?'<div class="ready">Pick the partner for this job first.</div>':'')
+ +'<label for="eP">Partner</label><select id="eP">'+opts+'</select>'
+ +'<div class="two"><div><label for="ePay">Partner paid ₹</label><input id="ePay" type="number" inputmode="numeric" value="'+sug+'"></div><div><label for="eBon">Bonus ₹</label><input id="eBon" type="number" inputmode="numeric" value="'+(o.bonus||S.set.bonus)+'"></div></div>'
+ +'<div class="two"><div><label for="eTot">Order total ₹</label><input id="eTot" type="number" inputmode="numeric" value="'+o.total+'"></div><div><label for="eSt">Status</label><select id="eSt">'+STAT.map(function(s){return '<option value="'+s+'"'+(s===o.status?' selected':'')+'>'+STATL[s]+'</option>'}).join('')+'</select></div></div>'
+ +'<p class="note" id="eMargin"></p><button class="btn" id="eSave">Save</button><div style="height:8px"></div><button class="btn alt" id="eDel" style="color:var(--bad)">Delete order</button>');
+ function m(){var t=+$('eTot').value||0,p=+$('ePay').value||0,b=$('eSt').value==='new'?0:(+$('eBon').value||0);$('eMargin').innerHTML='You keep <b class="'+(t-p-b<0?'neg':'pos')+'">'+rs(t-p-b)+'</b> on this order (total − partner − bonus).'}
+ ['eTot','ePay','eBon','eSt'].forEach(function(i){$(i).addEventListener('input',m)});m();
+ $('eSave').onclick=function(){o.partner=$('eP').value;o.partnerPay=o.partner?(+$('ePay').value||0):0;o.bonus=o.partner?(+$('eBon').value||0):0;o.total=+$('eTot').value||0;
+  var ns=$('eSt').value;if(ns==='delivered'&&o.status!=='delivered')o.delivered=Date.now();if(ns!=='delivered')o.delivered=0;if(needPartner&&o.partner&&ns==='picked')ns='tailor';o.status=ns;save();closeSheet();renderOrders();toast('Saved')};
+ $('eDel').onclick=function(){if(!confirmTap($('eDel'),'Tap again to delete'))return;S.orders=S.orders.filter(function(x){return x.id!==o.id});save();closeSheet();renderOrders();toast('Deleted')}}
+
+function mkOrder(d){var it=d.items,t=it.some(function(l){return l.s==='alt'})?'alt':'iron';
+ return {id:d.id,created:d.created||Date.now(),name:d.name||'',phone:d.phone||'',soc:d.soc||'',tower:d.tower||'',flat:d.flat||'',note:d.note||'',items:it,itemsTotal:d.itemsTotal,pick:d.pick||0,total:d.total,readyBy:d.readyBy||Date.now()+2700000,type:t,status:'new',partner:'',partnerPay:0,bonus:0,src:d.src||'manual',delivered:0}}
+function itemsFromCode(l){return l.map(function(x){var r=(RATES[x[0]]||[]).filter(function(y){return y.k===x[2]})[0];var p=r?(x[0]==='alt'?r.p:(x[1]==='express'?r.x:r.d)):0;return {s:x[0],sp:x[1],k:x[2],n:r?r.n:x[2],q:x[3],p:p}})}
+$('importBtn').addEventListener('click',function(){
+ sheet('<h2 style="margin-top:0">Paste order from WhatsApp</h2><p class="note">Copy the customer\'s whole WhatsApp message (including the line starting with "Order code") and paste it here.</p><textarea id="imT" style="min-height:150px" placeholder="Paste here"></textarea><div style="height:10px"></div><button class="btn" id="imGo">Add order</button>');
+ $('imGo').onclick=function(){var m=/TO1\.([A-Za-z0-9+\/=_-]+)/.exec($('imT').value);if(!m){toast('No order code found in that text');return}
+  try{var d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!d.i||!d.l||!d.l.length)throw 0;
+   if(S.orders.some(function(o){return o.id===d.i})){toast('That order is already here');closeSheet();return}
+   var it=itemsFromCode(d.l),sum=it.reduce(function(a,x){return a+x.q*x.p},0);
+   var o=mkOrder({id:d.i,created:d.c,name:d.n,phone:d.p,soc:d.a&&d.a[0],tower:d.a&&d.a[1],flat:d.a&&d.a[2],note:d.m,items:it,itemsTotal:sum,pick:d.k,total:d.t,readyBy:d.r,src:'whatsapp'});
+   S.orders.unshift(o);save();closeSheet();go('orders');toast('Order '+o.id+' added')}catch(e){toast('That code could not be read')}}});
+$('addOrderBtn').addEventListener('click',function(){
+ var opts=Object.keys(RATES).reduce(function(a,s){return a.concat(RATES[s].map(function(r){return {v:s+'|'+r.k,l:(s==='alt'?'Alt: ':'Iron: ')+r.n,p:s==='alt'?r.p:r.d}}))},[]);
+ sheet('<h2 style="margin-top:0">Add an order</h2><label for="aN">Name</label><input id="aN"><div class="two"><div><label for="aP">Phone</label><input id="aP" type="tel" inputmode="tel"></div><div><label for="aF">Flat no.</label><input id="aF"></div></div>'
+ +'<div class="two"><div><label for="aT2">Tower</label><input id="aT2"></div><div><label for="aS">Society</label><input id="aS"></div></div><div class="two"><div><label for="aI">Service</label><select id="aI">'+opts.map(function(o){return '<option value="'+o.v+'" data-p="'+o.p+'">'+o.l+'</option>'}).join('')+'</select></div><div><label for="aQ">Quantity</label><input id="aQ" type="number" inputmode="numeric" value="1" min="1"></div></div>'
+ +'<label for="aT">Order total ₹ (pickup included)</label><input id="aT" type="number" inputmode="numeric"><div style="height:12px"></div><button class="btn" id="aSave">Add order</button>');
+ function suggest(){var p=+$('aI').selectedOptions[0].dataset.p,q=+$('aQ').value||1,it=p*q;$('aT').value=it+pickup(it)}
+ $('aI').addEventListener('change',suggest);$('aQ').addEventListener('input',suggest);suggest();
+ $('aSave').onclick=function(){var v=$('aI').value.split('|'),r=RATES[v[0]].filter(function(x){return x.k===v[1]})[0],q=Math.max(1,+$('aQ').value||1),p=v[0]==='alt'?r.p:r.d,it=p*q;
+  var o=mkOrder({id:'M'+Date.now().toString(36).slice(-5).toUpperCase(),name:$('aN').value.trim(),phone:$('aP').value.trim(),soc:$('aS').value.trim(),tower:$('aT2').value.trim(),flat:$('aF').value.trim(),items:[{s:v[0],sp:'daily',k:v[1],n:r.n,q:q,p:p}],itemsTotal:it,pick:pickup(it),total:+$('aT').value||it+pickup(it)});
+  S.orders.unshift(o);save();closeSheet();renderOrders();toast('Order '+o.id+' added')}});
+
+/* ---------- partners ---------- */
+function pStats(p){var js=S.orders.filter(function(o){return o.partner===p.id&&o.status!=='new'}),dn=js.filter(function(o){return o.status==='delivered'});
+ return {jobs:js.length,done:dn.length,ontime:dn.filter(function(o){return o.delivered<=o.readyBy}).length,paid:js.reduce(function(a,o){return a+o.partnerPay},0),bonus:js.reduce(function(a,o){return a+o.bonus},0)}}
+function renderPartners(){
+ if(!S.partners.length)$('pList').innerHTML='<div class="empty">'+scene('sc-tailor',400,300)+'No partners yet.<br>Add the tailors and ironing shops you sign up in week 1.</div>';
+ else $('pList').innerHTML=S.partners.map(function(p){var s=pStats(p);return '<div class="card"><div class="oc"><div class="av">'+(p.kind==='press'?gi('g-shirt','#9DB7CC'):gi('g-blouse','#FF5A1F'))+'</div><div><div class="oh"><div><b>'+esc(p.name)+'</b><div class="meta">'+(p.kind==='press'?'Ironing partner':'Tailor')+(p.phone?' · '+esc(p.phone):'')+(p.area?' · '+esc(p.area):'')+'</div></div><span class="tag '+(p.signed?'g':'k')+'">'+(p.signed?'Signed':'Talking')+'</span></div>'
+  +'<div class="meta">'+s.jobs+' jobs · '+s.done+' delivered'+(s.done?' · '+Math.round(s.ontime/s.done*100)+'% on time':'')+'</div><div class="meta">Paid '+rs(s.paid)+' · bonus '+rs(s.bonus)+'</div>'
+  +'<div class="act"><button class="btn sm alt" data-a="pe" data-id="'+esc(p.id)+'">Edit</button>'+(p.phone?'<button class="btn sm alt" data-a="pw" data-id="'+esc(p.id)+'">WhatsApp</button>':'')+'</div></div></div></div>'}).join('');
+ $('setBonus').value=S.set.bonus;$('setShare').value=S.set.share;$('setPool').value=S.set.pool;$('setTarget').value=S.set.target;$('setCost').value=S.set.cost}
+function partnerSheet(p){var n=!p;p=p||{id:'p'+Date.now().toString(36),name:'',kind:'tailor',phone:'',area:'',signed:false};
+ sheet('<h2 style="margin-top:0">'+(n?'Add a partner':'Edit partner')+'</h2><label for="pN">Name / shop</label><input id="pN" value="'+esc(p.name)+'"><div class="two"><div><label for="pK">Type</label><select id="pK"><option value="tailor"'+(p.kind==='tailor'?' selected':'')+'>Tailor</option><option value="press"'+(p.kind==='press'?' selected':'')+'>Ironing / steam press</option></select></div><div><label for="pSg">Status</label><select id="pSg"><option value="0"'+(!p.signed?' selected':'')+'>Talking</option><option value="1"'+(p.signed?' selected':'')+'>Signed</option></select></div></div>'
+ +'<label for="pPh">Phone</label><input id="pPh" type="tel" inputmode="tel" value="'+esc(p.phone)+'"><label for="pA">Where (market / society)</label><input id="pA" value="'+esc(p.area)+'"><div style="height:12px"></div><button class="btn" id="pSave">Save</button>'+(n?'':'<div style="height:8px"></div><button class="btn alt" id="pDel" style="color:var(--bad)">Delete partner</button>'));
+ $('pSave').onclick=function(){var nm=$('pN').value.trim();if(!nm){toast('Add a name');return}p.name=nm;p.kind=$('pK').value;p.signed=$('pSg').value==='1';p.phone=$('pPh').value.trim();p.area=$('pA').value.trim();if(n)S.partners.push(p);save();closeSheet();renderPartners();toast('Saved')};
+ if(!n)$('pDel').onclick=function(){if(!confirmTap($('pDel'),'Tap again to delete'))return;S.partners=S.partners.filter(function(x){return x.id!==p.id});S.orders.forEach(function(o){if(o.partner===p.id)o.partner=''});save();closeSheet();renderPartners()}}
+$('addPartnerBtn').addEventListener('click',function(){partnerSheet()});
+$('pList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=S.partners.filter(function(x){return x.id===b.dataset.id})[0];if(!p)return;
+ if(b.dataset.a==='pe')partnerSheet(p);if(b.dataset.a==='pw'){var n=p.phone.replace(/\D/g,'');if(n.length===10)n='91'+n;var a=document.createElement('a');a.href='https://wa.me/'+n;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}});
+var sv;[['setBonus','bonus'],['setShare','share'],['setPool','pool'],['setTarget','target'],['setCost','cost']].forEach(function(x){$(x[0]).addEventListener('input',function(){S.set[x[1]]=Math.max(0,+$(x[0]).value||0);clearTimeout(sv);sv=setTimeout(save,500)})});
+
+/* ---------- today ---------- */
+function renderToday(){
+ var now=Date.now(),tk=dayKey(now),all=S.orders,td=all.filter(function(o){return dayKey(o.created)===tk});
+ var rev=td.reduce(function(a,o){return a+o.total},0),marg=td.reduce(function(a,o){return a+(o.partner?o.total-o.partnerPay-o.bonus:0)},0),costed=td.filter(function(o){return o.partner}).length;
+ $('todaySub').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ $('kpis').innerHTML='<div class="kpi hl"><small>Orders today</small><b>'+td.length+' <span style="font:500 14px var(--m);color:#cfc7bd">of '+S.set.target+' target</span></b></div>'
+  +'<div class="kpi"><small>Billed</small><b>'+rs(rev)+'</b></div><div class="kpi"><small>You keep</small><b class="'+(marg<0?'neg':'')+'">'+rs(marg)+'</b></div>'
+  +'<div class="kpi"><small>Active now</small><b>'+all.filter(function(o){return o.status!=='delivered'}).length+'</b></div><div class="kpi"><small>Avg per order</small><b>'+(costed?rs(marg/costed):'—')+'</b></div>';
+ $('tBar').style.width=Math.min(100,td.length/S.set.target*100)+'%';$('tBarTxt').textContent=td.length+' of '+S.set.target+' orders'+(td.length>=S.set.target?' · target hit':'');
+ var wk=all.filter(function(o){return now-o.created<7*864e5}),ds=all.filter(function(o){return o.status==='delivered'}),ont=ds.filter(function(o){return o.delivered<=o.readyBy}).length;
+ var homes={};all.forEach(function(o){var k=(o.phone||'').replace(/\D/g,'').slice(-10)||o.name;if(k)homes[k]=(homes[k]||0)+1});var hh=Object.keys(homes),rep=hh.filter(function(k){return homes[k]>1}).length;
+ var sg=S.partners.filter(function(p){return p.signed}),tl=sg.filter(function(p){return p.kind==='tailor'}).length,pr=sg.filter(function(p){return p.kind==='press'}).length;
+ var oc=all.filter(function(o){return o.partner}),avgm=oc.length?oc.reduce(function(a,o){return a+o.total-o.partnerPay-o.bonus},0)/oc.length:0;
+ function g(t,v,ok){return '<div class="gate"><span>'+t+'</span><b class="'+(ok?'pos':'')+'">'+v+(ok?' ✓':'')+'</b></div>'}
+ $('gates').innerHTML=g('Signed tailors (need 3) · ironing partner (need 1)',tl+' · '+pr,tl>=3&&pr>=1)+g('On-time deliveries (need 90% over 20+ jobs)',ds.length?Math.round(ont/ds.length*100)+'% of '+ds.length:'—',ds.length>=20&&ont/ds.length>=.9)
+  +g('Households served (need 25)',hh.length,hh.length>=25)+g('Orders per day, last 7 days (need '+S.set.target+')',(wk.length/7).toFixed(1),wk.length/7>=S.set.target)
+  +g('Repeat households (need 30%)',hh.length?Math.round(rep/hh.length*100)+'%':'—',hh.length>=5&&rep/hh.length>=.3)+g('Margin per order (need ₹70+)',oc.length?rs(avgm):'—',oc.length>=5&&avgm>=70);
+ var used=oc.reduce(function(a,o){return a+o.bonus},0);$('pBar').style.width=(S.set.pool?Math.min(100,used/S.set.pool*100):0)+'%';$('pBarTxt').textContent=rs(used)+' of '+rs(S.set.pool)+' used · '+rs(Math.max(0,S.set.pool-used))+' left';
+ var perDay=S.set.cost/26,m=oc.length&&avgm>0?avgm:80;$('beTxt').textContent='Running cost '+rs(S.set.cost)+' a month is about '+rs(perDay)+' a day. At '+rs(m)+' kept per order'+(oc.length?' (your actual average)':' (plan estimate)')+', you break even at about '+Math.ceil(perDay/m)+' orders a day.'}
+$('clearBtn').addEventListener('click',function(){var b=$('clearBtn');if(!confirmTap(b,'Tap again to clear all orders for both phones'))return;S.orders=[];save();renderToday();updDot();toast('Orders cleared')});
+
+/* ---------- boot ---------- */
+var NAMES={'swatikakaria01@gmail.com':'Swati','robbin.tyagii@gmail.com':'Robin'};
+function blocked(msg){$('login').style.display='none';$('pad').style.display='none';$('dots').style.display='none';$('lkRetry').style.display='block';$('lkRetry').textContent='Sign out';lkMsg(msg,true);showLock();$('lkRetry').onclick=function(){signOut(fbAuth).then(function(){location.reload()})}}
+function showLogin(msg,bad){$('pad').style.display='none';$('dots').style.display='none';$('login').style.display='block';$('lkRetry').style.display='none';lkMsg(msg||'Sign in with your founder email',bad);showLock()}
+$('login').addEventListener('submit',function(e){e.preventDefault();var em=$('lgE').value.trim().toLowerCase(),pw=$('lgP').value;if(!em||!pw)return;
+ if(ALLOWED.indexOf(em)<0){lkMsg('This area is for the Turant founders only.',true);return}
+ $('lgGo').disabled=true;lkMsg('Signing in…');
+ signInWithEmailAndPassword(fbAuth,em,pw).catch(function(err){$('lgGo').disabled=false;var c=err&&err.code||'';lkMsg(c.indexOf('network')>=0?'No internet. Try again.':'Wrong email or password.',true)})});
+var started=false,knownIds=null;
+function start(user){if(started)return;started=true;var em=(user.email||'').toLowerCase();
+ if(ALLOWED.indexOf(em)<0){started=false;blocked('This area is for the Turant founders only.');return}
+ var nm=NAMES[em];$('who').textContent=nm?('Hi '+nm+(nm==='Robin'?'':', Founder of Turant')):'Founder dashboard';
+ $('login').style.display='none';lkMsg('Connecting…');db=fdb;
+ connect(function(ok){
+  if(!ok){setSync('Offline',true);$('lkRetry').style.display='block';$('lkRetry').textContent='Try again';lkMsg('Could not reach the shared data. Check your connection.',true);return}
+  var prev='';try{prev=sessionStorage.getItem(SKEY)||''}catch(e){}
+  if(S.set.pinHash&&prev===S.set.pinHash){unlocked=true;hideLock();go(tab)}else askPin()})}
+function boot(){cacheRead();showLock();$('pad').style.display='none';$('dots').style.display='none';lkMsg('Checking sign-in…');
+ onAuthStateChanged(fbAuth,function(user){if(user&&!user.isAnonymous)start(user);else{started=false;showLogin()}})}
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+boot();
+})();
+</script>
+</body>
+</html>

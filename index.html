@@ -344,6 +344,19 @@ a.btn{display:block}a.btn.sm{display:inline-block}
 <div class="sheet" id="sheet"><div id="sheetBody"></div></div>
 <div class="toast" id="toast"></div>
 
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyAaL2i9vuDrb9h4RcyY0i1Ui46s97K6cDg",authDomain:"turant-d3098.firebaseapp.com",projectId:"turant-d3098",storageBucket:"turant-d3098.firebasestorage.app",messagingSenderId:"896620233528",appId:"1:896620233528:web:210cc329ade8f3491637cd"};
+try{
+ const app=initializeApp(cfg),auth=getAuth(app),fs=getFirestore(app);
+ window.turantSend=async function(o){
+  if(!auth.currentUser)await signInAnonymously(auth);
+  await setDoc(doc(fs,'orders',o.id),o);
+ };
+}catch(e){}
+</script>
 <script>
 (function(){
 'use strict';
@@ -423,10 +436,15 @@ $('placeBtn').addEventListener('click',function(){var c=calc();if(!c.ls.length)r
  if(tag){var ex=S.addrs.filter(function(a){return a.label===tag&&tag!=='Other'})[0];var same=S.addrs.filter(function(a){return a.soc===o.soc&&a.tower===o.tower&&a.flat===o.flat})[0];
   if(!same){if(ex){ex.soc=o.soc;ex.tower=o.tower;ex.flat=o.flat}else S.addrs.push({id:'a'+Date.now().toString(36),label:tag,soc:o.soc,tower:o.tower,flat:o.flat})}}
  S.orders.unshift(o);S.orders=S.orders.slice(0,40);save();qty={};$('cNote').value='';renderRates();renderChips();
- sheet('<div style="text-align:center">'+scene('sc-rider',320,240).replace('<svg ','<svg style="max-width:220px" ')+'<h2 style="margin:4px 0 6px">Almost done, '+esc(o.name.split(' ')[0])+'!</h2><p class="sub">Order <b>'+o.id+'</b> · '+rs(o.total)+' · ready by about '+fmtT(o.readyBy)+'</p></div>'
-  +'<a class="btn" id="waGo" href="'+waHref(o)+'" target="_blank" rel="noopener" style="text-decoration:none">Send on WhatsApp</a>'
-  +'<p class="note" style="text-align:center">Tap send in WhatsApp so we can confirm your pickup. Not sent yet.</p><button class="btn alt" id="closeS">Close</button>');
- $('closeS').onclick=closeSheet});
+ var rec={id:o.id,created:o.created,name:o.name,phone:o.phone,soc:o.soc,tower:o.tower,flat:o.flat,note:o.note,items:o.items,itemsTotal:o.itemsTotal,pick:o.pick,total:o.total,readyBy:o.readyBy,
+  type:o.items.some(function(l){return l.s==='alt'})?'alt':'iron',status:'new',partner:'',partnerPay:0,bonus:0,src:'app',delivered:0};
+ sheet('<div style="text-align:center">'+scene('sc-rider',320,240).replace('<svg ','<svg style="max-width:220px" ')+'<h2 style="margin:4px 0 6px" id="sendHead">Sending your order…</h2><p class="sub">Order <b>'+o.id+'</b> · '+rs(o.total)+' · ready by about '+fmtT(o.readyBy)+'</p><p class="note" id="sendState">One moment</p></div>'
+  +'<a class="btn alt" id="waGo" href="'+waHref(o)+'" target="_blank" rel="noopener" style="text-decoration:none">Also message us on WhatsApp</a><div style="height:8px"></div><button class="btn" id="closeS">Done</button>');
+ $('closeS').onclick=closeSheet;
+ var p=window.turantSend?window.turantSend(rec):Promise.reject(new Error('no'));
+ var t=setTimeout(function(){if($('sendState')&&$('sendHead').textContent.indexOf('Sending')===0){$('sendState').textContent='Taking longer than usual. Message us on WhatsApp below so we do not miss it.'}},9000);
+ p.then(function(){clearTimeout(t);if($('sendHead')){$('sendHead').textContent='Order sent, '+esc(o.name.split(' ')[0])+'!';$('sendState').textContent='Turant has your order. We will call to confirm the pickup.'}o.sent=true;save()})
+  .catch(function(){clearTimeout(t);if($('sendHead')){$('sendHead').textContent='Could not send yet';$('sendState').textContent='Check your internet, or tap the WhatsApp button below to send your order to us.'}})});
 
 /* ---- my orders ---- */
 function renderOrders(){
