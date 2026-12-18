@@ -462,7 +462,10 @@ function drawPay(){var has=!!PAY.upi;$('payUpiBtn').style.display=has?'':'none';
 $('payPick').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;payM=b.dataset.m;drawPay()});
 
 /* ---- placing the order ---- */
-function rid(){return 'T'+Date.now().toString(36).slice(-4).toUpperCase()+Math.floor(Math.random()*36).toString(36).toUpperCase()}
+function rid(name,ls){var n=String(name||'').trim().split(/\s+/)[0].replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,8)||'CUST';
+ var a=ls.some(function(l){return l.s==='alt'}),i=ls.some(function(l){return l.s==='iron'}),cat=a&&i?'BOTH':(a?'ALTER':'IRON'),L='ABCDEFGHJKLMNPQRSTUVWXYZ',id,t=0;
+ do{id=n+'-'+cat+'-'+L[Math.floor(Math.random()*L.length)]+L[Math.floor(Math.random()*L.length)]+('0'+Math.floor(Math.random()*100)).slice(-2)}while(S.orders.some(function(o){return o.id===id})&&++t<20);
+ return id}
 function encode(o){var j=JSON.stringify({i:o.id,n:o.name,p:o.phone,a:[o.soc,o.tower,o.flat],l:o.items.map(function(x){return [x.s,x.sp,x.k,x.q]}),t:o.total,k:o.pick,r:o.readyBy,c:o.created,m:o.note});
  try{return 'TO1.'+btoa(unescape(encodeURIComponent(j)))}catch(e){return ''}}
 function message(o){var t=['*Turant order '+o.id+'*'];o.items.forEach(function(l){t.push(l.q+' x '+l.n+(l.s==='iron'?(l.sp==='express'?' (express)':' (daily)'):'')+' - '+rs(l.q*l.p))});
@@ -470,7 +473,7 @@ function message(o){var t=['*Turant order '+o.id+'*'];o.items.forEach(function(l
  t.push('Name: '+o.name);t.push('Phone: '+o.phone);t.push('Address: '+addrLine(o)+', Sector 137, Noida');if(o.note)t.push('Note: '+o.note);t.push('Payment: '+(o.pay==='upi'?'paying now by UPI':'on delivery'));return t.join('\n')}
 function waHref(o){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message(o))}
 $('placeBtn').addEventListener('click',function(){var c=calc();if(!c.ls.length)return;
- var o={id:rid(),created:Date.now(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),soc:$('cSoc').value.trim(),tower:$('cTower').value.trim(),flat:$('cFlat').value.trim(),note:$('cNote').value.trim(),
+ var o={id:rid($('cName').value,c.ls),created:Date.now(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),soc:$('cSoc').value.trim(),tower:$('cTower').value.trim(),flat:$('cFlat').value.trim(),note:$('cNote').value.trim(),
   items:c.ls.map(function(l){return {s:l.s,sp:l.sp,k:l.k,n:l.n,q:l.q,p:l.p}}),itemsTotal:c.items,pick:c.pk,total:c.tot,readyBy:readyBy(c.ls).ts,pay:(payM==='upi'&&PAY.upi)?'upi':'cod',paid:false};
  S.name=o.name;S.phone=o.phone;
  if(tag){var ex=S.addrs.filter(function(a){return a.label===tag&&tag!=='Other'})[0];var same=S.addrs.filter(function(a){return a.soc===o.soc&&a.tower===o.tower&&a.flat===o.flat})[0];
