@@ -294,6 +294,10 @@ a.btn{display:block}a.btn.sm{display:inline-block}
 .promo .pt{position:relative;z-index:2;padding:16px 18px;max-width:82%}
 .promo b{display:block;font:800 20px/1.1 var(--d);letter-spacing:-.01em;margin-bottom:4px}
 .promo span{font-size:14px;opacity:.96}
+.payseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 4px}
+.payseg button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 12px;text-align:left;display:grid;gap:2px}
+.payseg button b{font:700 15px var(--b)}.payseg button small{color:var(--mut);font-size:12.5px}
+.payseg button.on{border-color:var(--or);background:var(--tint)}
 </style>
 
 <header><div class="logo">turant<b>.</b></div><div class="pill">45 min · Sector 137</div></header>
@@ -326,9 +330,12 @@ a.btn{display:block}a.btn.sm{display:inline-block}
     <label>Save this address as</label>
     <div class="chips tagpick" id="tagPick" style="padding-bottom:0"><button data-t="Home" class="on">🏠 Home</button><button data-t="Work">💼 Work</button><button data-t="Other">📍 Other</button><button data-t="">Skip</button></div>
     <label for="cNote">Note for the tailor (optional)</label><textarea id="cNote" placeholder="e.g. blouse needs 1 inch loose at the sides"></textarea>
+    <label>How would you like to pay?</label>
+    <div class="payseg" id="payPick"><button type="button" data-m="cod" class="on"><b>Pay on delivery</b><small>Cash or UPI to our rider</small></button><button type="button" data-m="upi" id="payUpiBtn" style="display:none"><b>Pay now by UPI</b><small>Opens your UPI app</small></button></div>
+    <p class="note" id="payNote" style="margin-top:4px">Pay when your clothes are back, by cash or UPI.</p>
     <div style="height:12px"></div>
     <button class="btn" id="placeBtn" disabled>Place order</button>
-    <p class="note">Next you'll send the order to Turant on WhatsApp. We confirm your pickup time there.</p>
+    <p class="note">We confirm your pickup time by phone or WhatsApp right after you order.</p>
   </div>
 </section>
 
@@ -386,7 +393,7 @@ var DEF={hero:{h1:'Outfit emergency? Fixed in 45.',sub:'We pick up, a partner ta
  pickup:{fee:30,freeAbove:200},
  alt:[{k:'hem',n:'Hem and length',p:99,i:'Trouser, kurta, dress'},{k:'waist',n:'Waist and fit',p:129,i:'Take in or let out'},{k:'blouse',n:'Blouse fitting',p:149,i:'Sides, sleeves, back'},{k:'blazer',n:'Blazer and coat',p:249,i:'Sleeves, shoulders, fit'}],
  iron:[{k:'shirt',n:'Shirt, trouser, kurta, tee',d:14,x:27},{k:'saree',n:'Saree',d:30,x:55},{k:'heavy',n:'Blazer, coat, heavy dress',d:35,x:60}]};
-var RATES={alt:DEF.alt,iron:DEF.iron},PK=DEF.pickup,C={},GK={},booted=false;
+var RATES={alt:DEF.alt,iron:DEF.iron},PK=DEF.pickup,C={},GK={},booted=false,PAY={upi:'',name:'Turant'},payM='cod';
 var def={name:'',phone:'',addrs:[],orders:[]};
 var S=load();
 function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);return Object.assign({},def,d)}}catch(e){}return mem||JSON.parse(JSON.stringify(def))}
@@ -442,36 +449,48 @@ $('addrChips').addEventListener('click',function(e){var b=e.target.closest('butt
  else{$('cSoc').value='';$('cTower').value='';$('cFlat').value='';tag='Home';[].forEach.call($('tagPick').children,function(c){c.classList.toggle('on',c.dataset.t==='Home')})}
  renderChips();calc()});
 
+/* ---- payment ---- */
+function upiLink(o){return 'upi://pay?pa='+encodeURIComponent(PAY.upi).replace('%40','@')+'&pn='+encodeURIComponent(PAY.name||'Turant')+'&am='+o.total+'.00&cu=INR&tn='+encodeURIComponent('Turant '+o.id)}
+function payArea(o){var a=$('payArea');if(!a)return;
+ if(o.pay==='upi'&&PAY.upi){a.innerHTML='<div style="height:10px"></div><a class="btn" id="upiGo" href="'+esc(upiLink(o))+'" style="text-decoration:none">Pay '+rs(o.total)+' with UPI</a><p class="note" style="margin:8px 0 0">Or pay to <b>'+esc(PAY.upi)+'</b> and use <b>'+o.id+'</b> as the note. <button type="button" id="upiCopy" style="border:0;background:none;color:var(--dor);font-weight:700;padding:0">Copy UPI ID</button></p>';
+  var cb=$('upiCopy');if(cb)cb.onclick=function(){try{navigator.clipboard.writeText(PAY.upi).then(function(){toast('UPI ID copied')},function(){toast(PAY.upi)})}catch(e){toast(PAY.upi)}}}
+ else a.innerHTML='<p class="note" style="margin:10px 0 0">Pay on delivery, by cash or UPI, when your clothes are back.</p>'}
+function drawPay(){var has=!!PAY.upi;$('payUpiBtn').style.display=has?'':'none';if(!has&&payM==='upi')payM='cod';
+ [].forEach.call($('payPick').children,function(c){c.classList.toggle('on',c.dataset.m===payM)});
+ $('payPick').style.display=has?'grid':'none';
+ $('payNote').textContent=has&&payM==='upi'?'You will get a UPI pay button right after you order.':'Pay when your clothes are back, by cash or UPI.'}
+$('payPick').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;payM=b.dataset.m;drawPay()});
+
 /* ---- placing the order ---- */
 function rid(){return 'T'+Date.now().toString(36).slice(-4).toUpperCase()+Math.floor(Math.random()*36).toString(36).toUpperCase()}
 function encode(o){var j=JSON.stringify({i:o.id,n:o.name,p:o.phone,a:[o.soc,o.tower,o.flat],l:o.items.map(function(x){return [x.s,x.sp,x.k,x.q]}),t:o.total,k:o.pick,r:o.readyBy,c:o.created,m:o.note});
  try{return 'TO1.'+btoa(unescape(encodeURIComponent(j)))}catch(e){return ''}}
 function message(o){var t=['*Turant order '+o.id+'*'];o.items.forEach(function(l){t.push(l.q+' x '+l.n+(l.s==='iron'?(l.sp==='express'?' (express)':' (daily)'):'')+' - '+rs(l.q*l.p))});
  t.push('Pickup & return: '+(o.pick?rs(o.pick):'free'));t.push('*Total: '+rs(o.total)+'*');t.push('Ready by about '+fmtT(o.readyBy));
- t.push('Name: '+o.name);t.push('Phone: '+o.phone);t.push('Address: '+addrLine(o)+', Sector 137, Noida');if(o.note)t.push('Note: '+o.note);t.push('');t.push('Order code: '+encode(o));return t.join('\n')}
+ t.push('Name: '+o.name);t.push('Phone: '+o.phone);t.push('Address: '+addrLine(o)+', Sector 137, Noida');if(o.note)t.push('Note: '+o.note);t.push('Payment: '+(o.pay==='upi'?'paying now by UPI':'on delivery'));t.push('');t.push('Order code: '+encode(o));return t.join('\n')}
 function waHref(o){return 'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message(o))}
 $('placeBtn').addEventListener('click',function(){var c=calc();if(!c.ls.length)return;
  var o={id:rid(),created:Date.now(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),soc:$('cSoc').value.trim(),tower:$('cTower').value.trim(),flat:$('cFlat').value.trim(),note:$('cNote').value.trim(),
-  items:c.ls.map(function(l){return {s:l.s,sp:l.sp,k:l.k,n:l.n,q:l.q,p:l.p}}),itemsTotal:c.items,pick:c.pk,total:c.tot,readyBy:readyBy(c.ls).ts};
+  items:c.ls.map(function(l){return {s:l.s,sp:l.sp,k:l.k,n:l.n,q:l.q,p:l.p}}),itemsTotal:c.items,pick:c.pk,total:c.tot,readyBy:readyBy(c.ls).ts,pay:(payM==='upi'&&PAY.upi)?'upi':'cod',paid:false};
  S.name=o.name;S.phone=o.phone;
  if(tag){var ex=S.addrs.filter(function(a){return a.label===tag&&tag!=='Other'})[0];var same=S.addrs.filter(function(a){return a.soc===o.soc&&a.tower===o.tower&&a.flat===o.flat})[0];
   if(!same){if(ex){ex.soc=o.soc;ex.tower=o.tower;ex.flat=o.flat}else S.addrs.push({id:'a'+Date.now().toString(36),label:tag,soc:o.soc,tower:o.tower,flat:o.flat})}}
  S.orders.unshift(o);S.orders=S.orders.slice(0,40);save();qty={};$('cNote').value='';renderRates();renderChips();
  var rec={id:o.id,created:o.created,name:o.name,phone:o.phone,soc:o.soc,tower:o.tower,flat:o.flat,note:o.note,items:o.items,itemsTotal:o.itemsTotal,pick:o.pick,total:o.total,readyBy:o.readyBy,
-  type:o.items.some(function(l){return l.s==='alt'})?'alt':'iron',status:'new',partner:'',partnerPay:0,bonus:0,src:'app',delivered:0};
- sheet('<div style="text-align:center">'+scene('sc-rider',320,240).replace('<svg ','<svg style="max-width:220px" ')+'<h2 style="margin:4px 0 6px" id="sendHead">Sending your order…</h2><p class="sub">Order <b>'+o.id+'</b> · '+rs(o.total)+' · ready by about '+fmtT(o.readyBy)+'</p><p class="note" id="sendState">One moment</p></div>'
+  type:o.items.some(function(l){return l.s==='alt'})?'alt':'iron',status:'new',partner:'',partnerPay:0,bonus:0,src:'app',delivered:0,pay:o.pay,paid:false};
+ sheet('<div style="text-align:center">'+scene('sc-rider',320,240).replace('<svg ','<svg style="max-width:220px" ')+'<h2 style="margin:4px 0 6px" id="sendHead">Sending your order…</h2><p class="sub">Order <b>'+o.id+'</b> · '+rs(o.total)+' · ready by about '+fmtT(o.readyBy)+'</p><p class="note" id="sendState">One moment</p><div id="payArea"></div></div>'
   +'<a class="btn alt" id="waGo" href="'+waHref(o)+'" target="_blank" rel="noopener" style="text-decoration:none">Also message us on WhatsApp</a><div style="height:8px"></div><button class="btn" id="closeS">Done</button>');
  $('closeS').onclick=closeSheet;
  var p=window.turantSend?window.turantSend(rec):Promise.reject(new Error('no'));
  var t=setTimeout(function(){if($('sendState')&&$('sendHead').textContent.indexOf('Sending')===0){$('sendState').textContent='Taking longer than usual. Message us on WhatsApp below so we do not miss it.'}},9000);
- p.then(function(){clearTimeout(t);if($('sendHead')){$('sendHead').textContent='Order sent, '+esc(o.name.split(' ')[0])+'!';$('sendState').textContent='Turant has your order. We will call to confirm the pickup.'}o.sent=true;save()})
+ p.then(function(){clearTimeout(t);if($('sendHead')){$('sendHead').textContent='Order sent, '+esc(o.name.split(' ')[0])+'!';$('sendState').textContent='Turant has your order. We will call to confirm the pickup.';payArea(o)}o.sent=true;save()})
   .catch(function(){clearTimeout(t);if($('sendHead')){$('sendHead').textContent='Could not send yet';$('sendState').textContent='Check your internet, or tap the WhatsApp button below to send your order to us.'}})});
 
 /* ---- my orders ---- */
 function renderOrders(){
  if(!S.orders.length){$('oList').innerHTML='<div class="empty">'+scene('sc-rider',320,240)+'No orders yet.<br>Your first one is 45 minutes away.</div>';return}
  $('oList').innerHTML=S.orders.map(function(o){return '<div class="card"><div class="oc"><div class="av">'+gIcon(o.items[0]?o.items[0].k:'shirt')+'</div><div><div class="oh"><div><b>'+o.id+'</b><div class="meta">'+fmtD(o.created)+', '+fmtT(o.created)+'</div></div><b>'+rs(o.total)+'</b></div>'
-  +'<div class="meta">'+o.items.map(function(i){return i.q+'× '+esc(i.n)}).join(', ')+'</div><div class="meta">'+esc(addrLine(o))+'</div>'
+  +'<div class="meta">'+o.items.map(function(i){return i.q+'× '+esc(i.n)}).join(', ')+'</div><div class="meta">'+esc(addrLine(o))+'</div><div class="meta">'+(o.pay==='upi'?'Paying by UPI':'Pay on delivery')+'</div>'
   +'<div class="act"><button class="btn sm" data-a="again" data-id="'+o.id+'">Order again</button><a class="btn sm alt" style="text-decoration:none" href="'+waHref(o)+'" target="_blank" rel="noopener">Send on WhatsApp</a></div></div></div></div>'}).join('')}
 $('oList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.dataset.a!=='again')return;var o=S.orders.filter(function(x){return x.id===b.dataset.id})[0];if(!o)return;
  qty={};o.items.forEach(function(l){qty[l.s==='alt'?'alt|'+l.k:'iron|'+l.sp+'|'+l.k]=l.q});svc=o.items[0]&&o.items[0].s||'alt';
@@ -516,7 +535,8 @@ window.applyContent=function(c,cached){
   var a=cleanList(c.alt,false),i=cleanList(c.iron,true);
   RATES={alt:a||DEF.alt,iron:i||DEF.iron};
   PK=c.pickup?{fee:cnum(c.pickup.fee,DEF.pickup.fee),freeAbove:cnum(c.pickup.freeAbove,DEF.pickup.freeAbove)}:DEF.pickup;
-  C=c;drawTop();
+  var pu=c.pay&&typeof c.pay.upi==='string'?c.pay.upi.trim():'';PAY={upi:/^[A-Za-z0-9._-]{2,64}@[A-Za-z][A-Za-z0-9]{1,30}$/.test(pu)?pu:'',name:ctext(c.pay&&c.pay.name||'Turant',40)};
+  C=c;drawTop();drawPay();
   if(!cached){try{localStorage.setItem(CKEY,JSON.stringify(c))}catch(e){}}
   if(booted)renderRates();
  }catch(e){}
@@ -526,7 +546,7 @@ try{var cc=localStorage.getItem(CKEY);if(cc)window.applyContent(JSON.parse(cc),t
 /* boot */
 $('cName').value=S.name||'';$('cPhone').value=S.phone||'';
 var h=S.addrs.filter(function(a){return a.label==='Home'})[0]||S.addrs[0];if(h){usingAddr=h.id;$('cSoc').value=h.soc;$('cTower').value=h.tower;$('cFlat').value=h.flat;tag=''; [].forEach.call($('tagPick').children,function(c){c.classList.toggle('on',c.dataset.t==='')})}
-renderChips();renderRates();booted=true;
+renderChips();renderRates();drawPay();booted=true;
 if(window.__pendingContent)window.applyContent(window.__pendingContent);
 try{if(!(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&/iPhone|iPad/.test(navigator.userAgent))$('installTip').style.display='block'}catch(e){}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
