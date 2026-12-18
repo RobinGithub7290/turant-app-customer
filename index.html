@@ -304,7 +304,7 @@ a.btn{display:block}a.btn.sm{display:inline-block}
 <main>
 
 <section class="screen on" id="s-book">
-  <div id="notice"></div><div id="promo"></div>
+  <div id="pendingBox"></div><div id="notice"></div><div id="promo"></div>
   <div class="hero"><div class="badge"><div>45<small>minutes</small></div></div><div class="ht"><h1 id="heroH">Outfit emergency? Fixed in 45.</h1><p id="heroP">We pick up, a partner tailor fixes it first, and we bring it back.</p></div>
   <div class="scene"><svg viewBox="0 18 480 132" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <use href="#g-shirt" x="150" y="8" width="70" height="70" style="--g:#9DB7CC"/><use href="#g-blouse" x="215" y="0" width="76" height="76" style="--g:#FFF"/><use href="#g-kurta" x="288" y="8" width="70" height="70" style="--g:#F6EFE6"/>
@@ -458,9 +458,21 @@ $('addrChips').addEventListener('click',function(e){var b=e.target.closest('butt
 /* ---- payment ---- */
 function upiLink(o){return 'upi://pay?pa='+encodeURIComponent(PAY.upi).replace('%40','@')+'&pn='+encodeURIComponent(PAY.name||'Turant')+'&am='+o.total+'.00&cu=INR&tn='+encodeURIComponent('Turant '+o.id)}
 function payArea(o){var a=$('payArea');if(!a)return;
- if(o.pay==='upi'&&PAY.upi){a.innerHTML='<div style="height:10px"></div><a class="btn" id="upiGo" href="'+esc(upiLink(o))+'" style="text-decoration:none">Pay '+rs(o.total)+' with UPI</a><p class="note" style="margin:8px 0 0">Or pay to <b>'+esc(PAY.upi)+'</b> and use <b>'+o.id+'</b> as the note. <button type="button" id="upiCopy" style="border:0;background:none;color:var(--dor);font-weight:700;padding:0">Copy UPI ID</button></p>';
-  var cb=$('upiCopy');if(cb)cb.onclick=function(){try{navigator.clipboard.writeText(PAY.upi).then(function(){toast('UPI ID copied')},function(){toast(PAY.upi)})}catch(e){toast(PAY.upi)}}}
- else a.innerHTML='<p class="note" style="margin:10px 0 0">Pay on delivery, by cash or UPI, when your clothes are back.</p>'}
+ a.innerHTML=o.pay==='upi'?'<p class="note" style="margin:10px 0 0">Thank you! We will check your payment and start right away.</p>':'<p class="note" style="margin:10px 0 0">Pay on delivery, by cash or UPI, when your clothes are back.</p>'}
+function paySheet(o){
+ sheet('<h2 style="margin-top:0">Pay '+rs(o.total)+' to place your order</h2><p class="sub" style="margin-top:0">Order <b>'+esc(o.id)+'</b>. Pay first, then confirm below. We start only after you pay.</p>'
+  +'<a class="btn" id="upiGo" href="'+esc(upiLink(o))+'" style="text-decoration:none">Pay '+rs(o.total)+' with UPI</a>'
+  +'<p class="note" style="margin:8px 0 0">Or pay to <b>'+esc(PAY.upi)+'</b> and add <b>'+esc(o.id)+'</b> as the note. <button type="button" id="upiCopy" style="border:0;background:none;color:var(--dor);font-weight:700;padding:0">Copy UPI ID</button></p>'
+  +'<label for="upiRef">UPI reference number</label><input id="upiRef" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="12-digit number">'
+  +'<p class="note" style="margin:4px 0 12px">After paying, find the 12-digit reference (UTR) in your payment app, under the payment details. Enter it here.</p>'
+  +'<button class="btn" id="upiDone" disabled>I have paid. Place my order</button><div style="height:8px"></div><button class="btn alt" id="upiCancel">Cancel</button>');
+ var cb=$('upiCopy');if(cb)cb.onclick=function(){try{navigator.clipboard.writeText(PAY.upi).then(function(){toast('UPI ID copied')},function(){toast(PAY.upi)})}catch(e){toast(PAY.upi)}};
+ $('upiRef').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,12);$('upiDone').disabled=this.value.length!==12});
+ $('upiDone').onclick=function(){var v=$('upiRef').value;if(!/^\d{12}$/.test(v))return;o.payRef=v;tag='';commitOrder(o)};
+ $('upiCancel').onclick=function(){S.pending=null;save();drawPending();closeSheet()}}
+function drawPending(){var p=S.pending,b=$('pendingBox');
+ if(p&&Date.now()-p.created<7200000){b.innerHTML='<div class="notice warn" style="align-items:center;justify-content:space-between"><span>Order '+esc(p.id)+' is waiting for your payment.</span><button type="button" id="pendGo" class="btn sm" style="width:auto;margin-left:10px;flex:none">Finish</button></div>';$('pendGo').onclick=function(){paySheet(p)}}
+ else{if(p){S.pending=null;save()}b.innerHTML=''}}
 function drawPay(){var has=!!PAY.upi;$('payUpiBtn').style.display=has?'':'none';if(!has&&payM==='upi')payM='cod';
  [].forEach.call($('payPick').children,function(c){c.classList.toggle('on',c.dataset.m===payM)});
  $('payPick').style.gridTemplateColumns=has?'1fr 1fr':'1fr';
@@ -484,11 +496,15 @@ function placeOrder(c,seq){
  var o={id:rid($('cName').value,c.ls,seq),created:Date.now(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),soc:$('cSoc').value.trim(),tower:$('cTower').value.trim(),flat:$('cFlat').value.trim(),note:$('cNote').value.trim(),
   items:c.ls.map(function(l){return {s:l.s,sp:l.sp,k:l.k,n:l.n,q:l.q,p:l.p}}),itemsTotal:c.items,pick:c.pk,total:c.tot,readyBy:readyBy(c.ls).ts,pay:(payM==='upi'&&PAY.upi)?'upi':'cod',paid:false};
  S.name=o.name;S.phone=o.phone;
+ if(o.pay==='upi'){S.pending=o;save();paySheet(o);return}
+ commitOrder(o)}
+function commitOrder(o){
+ S.pending=null;drawPending();
  if(tag){var ex=S.addrs.filter(function(a){return a.label===tag&&tag!=='Other'})[0];var same=S.addrs.filter(function(a){return a.soc===o.soc&&a.tower===o.tower&&a.flat===o.flat})[0];
   if(!same){if(ex){ex.soc=o.soc;ex.tower=o.tower;ex.flat=o.flat}else S.addrs.push({id:'a'+Date.now().toString(36),label:tag,soc:o.soc,tower:o.tower,flat:o.flat})}}
  S.orders.unshift(o);S.orders=S.orders.slice(0,40);save();qty={};$('cNote').value='';renderRates();renderChips();
  var rec={id:o.id,created:o.created,name:o.name,phone:o.phone,soc:o.soc,tower:o.tower,flat:o.flat,note:o.note,items:o.items,itemsTotal:o.itemsTotal,pick:o.pick,total:o.total,readyBy:o.readyBy,
-  type:o.items.some(function(l){return l.s==='alt'})?'alt':'iron',status:'new',partner:'',partnerPay:0,bonus:0,src:'app',delivered:0,pay:o.pay,paid:false};
+  type:o.items.some(function(l){return l.s==='alt'})?'alt':'iron',status:'new',partner:'',partnerPay:0,bonus:0,src:'app',delivered:0,pay:o.pay,paid:false,payRef:o.payRef||'',payClaimed:!!o.payRef};
  sheet('<div style="text-align:center">'+scene('sc-rider',320,240).replace('<svg ','<svg style="max-width:220px" ')+'<h2 style="margin:4px 0 6px" id="sendHead">Sending your order…</h2><p class="sub">Order <b>'+o.id+'</b> · '+rs(o.total)+' · ready by about '+fmtT(o.readyBy)+'</p><p class="note" id="sendState">One moment</p><div id="payArea"></div></div>'
   +'<a class="btn alt" id="waGo" href="'+waHref(o)+'" target="_blank" rel="noopener" style="text-decoration:none">Also message us on WhatsApp</a><div style="height:8px"></div><button class="btn" id="closeS">Done</button>');
  $('closeS').onclick=closeSheet;
@@ -560,7 +576,7 @@ try{var cc=localStorage.getItem(CKEY);if(cc)window.applyContent(JSON.parse(cc),t
 /* boot */
 $('cName').value=S.name||'';$('cPhone').value=S.phone||'';
 var h=S.addrs.filter(function(a){return a.label==='Home'})[0]||S.addrs[0];if(h){usingAddr=h.id;$('cSoc').value=h.soc;$('cTower').value=h.tower;$('cFlat').value=h.flat;tag=''; [].forEach.call($('tagPick').children,function(c){c.classList.toggle('on',c.dataset.t==='')})}
-renderChips();renderRates();drawPay();booted=true;
+renderChips();renderRates();drawPay();drawPending();booted=true;
 if(window.__pendingContent)window.applyContent(window.__pendingContent);
 try{if(!(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&/iPhone|iPad/.test(navigator.userAgent))$('installTip').style.display='block'}catch(e){}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}

@@ -557,7 +557,7 @@ function updDot(){var n=S.orders.filter(function(o){return o.status==='new'}).le
 function renderChips(){var c=[['active','Active'],['new','New'],['picked','Picked up'],['tailor','With partner'],['ready','Ready'],['delivered','Delivered'],['all','All']];
  $('fChips').innerHTML=c.map(function(x){return '<button data-f="'+x[0]+'" class="'+(filt===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')}
 $('fChips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filt=b.dataset.f;renderOrders()});
-function payTag(o){if(o.paid)return '<span class="tag g">Paid ✓</span>';return '<span class="tag">'+(o.pay==='upi'?'UPI · verify':'Collect on delivery')+'</span>'}
+function payTag(o){if(o.paid)return '<span class="tag g">Paid ✓</span>';return '<span class="tag">'+(o.pay==='upi'?'UPI'+(o.payRef?' · ref '+esc(o.payRef):'')+' · verify':'Collect on delivery')+'</span>'}
 function tagFor(o){if(o.status==='delivered')return '<span class="tag g">Delivered'+(o.delivered?(o.delivered<=o.readyBy?' · on time':' · late'):'')+'</span>';
  if(Date.now()>o.readyBy&&o.status!=='new')return '<span class="tag r">Overdue</span>';return '<span class="tag">'+STATL[o.status]+'</span>'}
 function pName(id){var p=S.partners.filter(function(x){return x.id===id})[0];return p?p.name:''}
