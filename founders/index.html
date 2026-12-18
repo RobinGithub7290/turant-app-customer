@@ -343,10 +343,10 @@ body.islocked main,body.islocked nav,body.islocked header{visibility:hidden}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,doc as fdoc,collection as fcoll,setDoc,deleteDoc,onSnapshot as fsnap} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {initializeFirestore,memoryLocalCache,doc as fdoc,collection as fcoll,setDoc,deleteDoc,onSnapshot as fsnap} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyAaL2i9vuDrb9h4RcyY0i1Ui46s97K6cDg",authDomain:"turant-d3098.firebaseapp.com",projectId:"turant-d3098",storageBucket:"turant-d3098.firebasestorage.app",messagingSenderId:"896620233528",appId:"1:896620233528:web:210cc329ade8f3491637cd"};
 const fbApp=initializeApp(cfg),fbAuth=getAuth(fbApp);
-let fs;try{fs=initializeFirestore(fbApp,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){fs=initializeFirestore(fbApp,{})}
+let fs;try{fs=initializeFirestore(fbApp,{localCache:memoryLocalCache(),experimentalAutoDetectLongPolling:true})}catch(e){fs=initializeFirestore(fbApp,{})}
 const fdb={
  doc:function(path){var r=fdoc(fs,path);return {set:function(v){return setDoc(r,v)},delete:function(){return deleteDoc(r)},onSnapshot:function(cb,err){return fsnap(r,function(sn){cb({exists:sn.exists(),data:function(){return sn.data()},metadata:sn.metadata})},err)}}},
  collection:function(name){var r=fcoll(fs,name);return {onSnapshot:function(cb,err){return fsnap(r,function(sn){cb({docs:sn.docs.map(function(d){return {id:d.id,data:function(){return d.data()}}}),metadata:sn.metadata})},err)}}}
@@ -404,7 +404,7 @@ function connect(done){
    if(sn.exists){var d=sn.data();S.set=Object.assign({},defSet,plain(d));sent.s=JSON.stringify(S.set)}got.s=true;cacheWrite();chk();refresh()},onErr);
  db.collection('orders').onSnapshot(function(sn){if(sn.metadata&&sn.metadata.fromCache&&!got.o&&!sn.docs.length)return;var _n=rowsOf(sn).map(plain).sort(function(a,b){return b.created-a.created});if(knownIds){var fresh=_n.filter(function(o){return !knownIds[o.id]&&o.status==='new'});if(fresh.length&&unlocked){toast('New order from '+(fresh[0].name||'a customer'));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}}knownIds={};_n.forEach(function(o){knownIds[o.id]=1});S.orders=_n;sent.o={};S.orders.forEach(function(o){sent.o[o.id]=JSON.stringify(o)});got.o=true;cacheWrite();chk();refresh()},onErr);
  db.collection('partners').onSnapshot(function(sn){if(sn.metadata&&sn.metadata.fromCache&&!got.p&&!sn.docs.length)return;S.partners=rowsOf(sn).map(plain);sent.p={};S.partners.forEach(function(p){sent.p[p.id]=JSON.stringify(p)});got.p=true;cacheWrite();chk();refresh()},onErr);
- setTimeout(function(){if(!fin)done(false)},12000)}
+ setTimeout(function(){if(!fin)done(false)},20000)}
 
 /* ---------- PIN + access ---------- */
 var unlocked=false,pin='',mode='enter',first='',hiddenAt=0;
@@ -566,7 +566,7 @@ function start(user){if(started)return;started=true;var em=(user.email||'').toLo
  var nm=NAMES[em];$('who').textContent=nm?('Hi '+nm+(nm==='Robin'?'':', Founder of Turant')):'Founder dashboard';
  $('login').style.display='none';lkMsg('Connecting…');db=fdb;
  connect(function(ok){
-  if(!ok){setSync('Offline',true);$('lkRetry').style.display='block';$('lkRetry').textContent='Try again';started=false;lkMsg(window.__fbErr==='permission-denied'?'The database refused access. Check the Firestore rules are published, and that you signed in with a founder email.':'Could not reach the shared data. Check your connection.',true);return}
+  if(!ok){setSync('Offline',true);$('lkRetry').style.display='block';$('lkRetry').textContent='Try again';started=false;lkMsg(window.__fbErr==='permission-denied'?'The database refused access. Check the Firestore rules are published, and that you signed in with a founder email.':'Could not reach the shared data. Open this link in Safari (not inside WhatsApp) and check your connection.'+(window.__fbErr?' ('+window.__fbErr+')':''),true);return}
   var prev='';try{prev=sessionStorage.getItem(SKEY)||''}catch(e){}
   if(S.set.pinHash&&prev===S.set.pinHash){unlocked=true;hideLock();go(tab)}else askPin()})}
 function boot(){cacheRead();showLock();$('pad').style.display='none';$('dots').style.display='none';lkMsg('Checking sign-in…');
