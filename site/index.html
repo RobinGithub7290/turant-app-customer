@@ -276,6 +276,17 @@ footer p{font-size:.92rem}
 .c-promo .pt{position:relative;z-index:2;padding:22px 26px;max-width:min(560px,86%)}
 .c-promo b{display:block;font-family:var(--display,inherit);font-weight:800;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:6px}
 .c-promo span{font-size:1rem;opacity:.96}
+.appbox{background:var(--tint);border:1.5px solid #FFD3BC;border-radius:26px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:center}
+.appbox h2{font-size:clamp(2rem,4.4vw,3.4rem);margin:8px 0 12px}
+.appbox p{color:var(--mute);margin:0 0 18px;max-width:46ch}
+.appbtns{display:flex;flex-wrap:wrap;gap:12px}
+.appbtns .btn svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.appsteps{background:#fff;border-radius:20px;padding:22px 24px;display:grid;gap:14px}
+.appsteps h3{font:700 1.1rem/1.2 var(--display);letter-spacing:-.02em;margin:0}
+.appsteps ol{margin:0;padding-left:1.2em;color:var(--mute);display:grid;gap:6px;font-size:.97rem}
+.appsteps ol b{color:var(--ink)}
+.appsteps hr{border:0;border-top:1.5px dashed var(--line);margin:2px 0}
+@media (max-width:980px){.appbox{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -443,6 +454,7 @@ footer p{font-size:.92rem}
       <li><a href="#pricing">Prices</a></li>
       <li><a href="#tailors">For tailors</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#app">Get the app</a></li>
     </ul>
     <a class="btn btn-primary wa-link" href="https://wa.me/?text=Hi%20Turant!%20I%27d%20like%20to%20book%20a%20pickup." target="_blank" rel="noopener">Book on WhatsApp</a>
   </div>
@@ -458,6 +470,7 @@ footer p{font-size:.92rem}
     <div class="cta-row">
       <a class="btn btn-primary wa-link" href="https://wa.me/?text=Hi%20Turant!%20I%27d%20like%20to%20book%20a%20pickup." target="_blank" rel="noopener">Book on WhatsApp &nearr;</a>
       <a class="btn btn-ghost" href="#pricing">See prices</a>
+      <a class="btn btn-ghost" href="#app">Get the app</a>
     </div>
     <p class="fine">Every price is on this page. We confirm your total on WhatsApp before anyone leaves your door.</p>
   </div>
@@ -806,6 +819,29 @@ footer p{font-size:.92rem}
         <summary>Can I send ironing and alterations together?</summary>
         <p>Yes. One pickup carries both, and the alteration comes back in about 45 minutes while daily ironing follows within 4 to 5 hours.</p>
       </details>
+    </div>
+  </div>
+</section>
+
+<section id="app" style="padding-top:0">
+  <div class="wrap">
+    <div class="appbox">
+      <div>
+        <p class="mono">Get the app</p>
+        <h2>Order in a few taps. Save your address once.</h2>
+        <p>The Turant app remembers your Home and Work address, shows every price up front, and reorders in one tap. Free, and it takes under a minute to set up.</p>
+        <div class="appbtns">
+          <a class="btn btn-primary" href="https://github.com/RobinGithub7290/turant-app-customer/releases/latest/download/Turant.apk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Android</a>
+          <a class="btn btn-ghost" href="https://robingithub7290.github.io/turant-app-customer/" target="_blank" rel="noopener">Open on iPhone</a>
+        </div>
+      </div>
+      <div class="appsteps">
+        <h3>Android</h3>
+        <ol><li>Tap <b>Download for Android</b>.</li><li>Open the file and tap <b>Install</b>. If your phone asks, allow installs from your browser.</li></ol>
+        <hr>
+        <h3>iPhone</h3>
+        <ol><li>Tap <b>Open on iPhone</b> in Safari.</li><li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</li></ol>
+      </div>
     </div>
   </div>
 </section>
