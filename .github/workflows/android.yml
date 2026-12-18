@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html','manifest.webmanifest','icon-*.png','assets/**','capacitor.config.json','package.json','.github/workflows/android.yml']
+    paths: ['offline.html','icon-*.png','assets/**','capacitor.config.json','package.json','.github/workflows/android.yml']
 permissions:
   contents: write
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - name: Collect web files
         run: |
           mkdir -p www
-          cp index.html manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png www/
+          cp index.html offline.html manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png www/
       - name: Add Android project
         run: npx cap add android
       - name: Icons
