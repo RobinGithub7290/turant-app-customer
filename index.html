@@ -462,9 +462,8 @@ function payArea(o){var a=$('payArea');if(!a)return;
 function paySheet(o){
  sheet('<h2 style="margin-top:0">Pay '+rs(o.total)+' to place your order</h2><p class="sub" style="margin-top:0">Order <b>'+esc(o.id)+'</b>. Pay first, then tap the second button. We start only after you pay.</p>'
   +'<a class="btn" id="upiGo" href="'+esc(upiLink(o))+'" style="text-decoration:none">Pay '+rs(o.total)+' with UPI</a>'
-  +'<p class="note" style="margin:8px 0 0">Or pay to <b>'+esc(PAY.upi)+'</b> and add <b>'+esc(o.id)+'</b> as the note. <button type="button" id="upiCopy" style="border:0;background:none;color:var(--dor);font-weight:700;padding:0">Copy UPI ID</button></p>'
+  +'<p class="note" style="margin:8px 0 0">The amount and order code are filled in for you. Just approve the payment in your UPI app.</p>'
   +'<div style="height:14px"></div><button class="btn alt" id="upiDone" style="border-color:var(--or);color:var(--dor)">Payment done. Place my order</button><div style="height:8px"></div><button class="btn alt" id="upiCancel">Cancel</button>');
- var cb=$('upiCopy');if(cb)cb.onclick=function(){try{navigator.clipboard.writeText(PAY.upi).then(function(){toast('UPI ID copied')},function(){toast(PAY.upi)})}catch(e){toast(PAY.upi)}};
  $('upiDone').onclick=function(){tag='';commitOrder(o)};
  $('upiCancel').onclick=function(){S.pending=null;save();drawPending();closeSheet()}}
 function drawPending(){var p=S.pending,b=$('pendingBox');
