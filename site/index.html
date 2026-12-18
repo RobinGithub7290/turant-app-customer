@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turant alterations and ironing</title>
+<meta name="claude:search" content="Website for Turant, a hyperlocal express alteration and ironing service in Sector 137, Noida. White and orange editorial landing page with a 45-minute clock hero, a live rate card that prices an order and shows a ready-by time, a how-it-works sequence, founder story, partner-tailor invitation and FAQ. Resembles a premium logistics or fashion-service landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Plan: white paper, one loud orange, dashed "stitch lines" as the recurring detail.
+   Layout idea: big grotesque headline + a 45-minute dial and swing tag, then calm, readable sections. */
+:root{
+  --paper:#fff; --wash:#FAF6F1; --ink:#16120E; --mute:#645D54; --line:#E9E2D9;
+  --orange:#FF5A1F; --orange-deep:#D63D08; --tint:#FFEDE3;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Instrument Sans',system-ui,sans-serif;
+  --mono:'DM Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+p{max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mono{font:500 12px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:.55em;padding:.95em 1.45em;border-radius:999px;border:1.5px solid transparent;font:600 1rem/1 var(--body);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn-primary{background:var(--orange-deep);color:#fff}
+.btn-primary:hover{background:var(--ink)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.stitch{border:0;border-top:2px dashed var(--orange);opacity:.8}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font:800 1.7rem/1 var(--display);letter-spacing:-.05em;text-decoration:none;position:relative;padding-bottom:7px}
+.logo::after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:2.5px dashed var(--orange)}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0}
+.nav ul a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--mute)}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{padding:.75em 1.2em;font-size:.92rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(36px,6vw,84px);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(3rem,7vw,6.6rem);letter-spacing:-.05em;line-height:.9;margin:18px 0 26px}
+.hero h1 .o{color:var(--orange)}
+.lede{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--mute);max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 16px}
+.fine{font-size:.9rem;color:var(--mute)}
+.hero-art{position:relative;padding:20px 0 40px}
+@property --sweep{syntax:'<angle>';inherits:false;initial-value:270deg}
+.clock{position:relative;aspect-ratio:1;width:min(100%,430px);margin-inline:auto}
+.clock::before,.clock::after{content:"";position:absolute;inset:0;border-radius:50%}
+.clock::before{background:repeating-conic-gradient(from -1deg,var(--ink) 0 .7deg,transparent .7deg 6deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 86%,#000 86.5% 97%,transparent 97.5%);mask:radial-gradient(circle closest-side,transparent 0 86%,#000 86.5% 97%,transparent 97.5%)}
+.clock::after{inset:6%;background:conic-gradient(from 0deg,var(--orange) 0 var(--sweep),var(--tint) var(--sweep) 360deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 80%,#000 80.5% 100%);mask:radial-gradient(circle closest-side,transparent 0 80%,#000 80.5% 100%);animation:sweep 1.8s cubic-bezier(.2,.7,.2,1) .25s both}
+@keyframes sweep{from{--sweep:0deg}to{--sweep:270deg}}
+.clock-face{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.clock-face b{font:800 clamp(5rem,13vw,9.5rem)/.85 var(--display);letter-spacing:-.07em}
+.clock-face span{font:500 12px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.tag{position:absolute;right:0;bottom:0;width:min(220px,52%);background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:34px 16px 16px;transform:rotate(7deg);transform-origin:50% -60px;box-shadow:0 22px 40px -20px rgba(22,18,14,.4);animation:swing 2.4s ease-out .4s both}
+@keyframes swing{0%{transform:rotate(-8deg)}35%{transform:rotate(12deg)}70%{transform:rotate(5deg)}100%{transform:rotate(7deg)}}
+.tag::before{content:"";position:absolute;top:11px;left:50%;width:14px;height:14px;margin-left:-7px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper)}
+.tag::after{content:"";position:absolute;bottom:100%;left:50%;height:56px;border-left:2px solid var(--ink);transform:rotate(-8deg);transform-origin:bottom}
+.tag .mono{color:var(--ink)}
+.tag hr{margin:10px 0;border:0;border-top:2px dashed var(--orange)}
+.tag p{font:500 13px/1.5 var(--mono);color:var(--ink)}
+.tag strong{display:block;font:800 1.9rem/1 var(--display);letter-spacing:-.04em;color:var(--orange-deep);margin-top:4px}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+.facts div{padding:26px 22px 26px 0}
+.facts div+div{padding-left:22px;border-left:2px dashed var(--line)}
+.facts b{display:block;font:700 clamp(2rem,4vw,3rem)/1 var(--display);letter-spacing:-.04em}
+.facts span{display:block;margin-top:8px;color:var(--mute);font-size:.95rem}
+
+/* marquee */
+.marquee{background:var(--orange);color:var(--ink);overflow:hidden;margin-top:clamp(40px,6vw,72px);border-block:1.5px solid var(--ink)}
+.track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.track span{font:700 clamp(1.1rem,2.2vw,1.6rem)/1 var(--display);letter-spacing:-.02em;text-transform:uppercase;padding:18px 0;white-space:nowrap}
+.track span::after{content:"\2726";margin:0 26px;font-size:.8em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(56px,8vw,112px) 0}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,52px)}
+.sec-head h2{font-size:clamp(2.2rem,5.2vw,4.4rem)}
+.sec-head p{color:var(--mute);font-size:1.1rem}
+
+/* services 40:60 */
+.svc{display:grid;grid-template-columns:2fr 3fr;gap:20px}
+.panel{border-radius:22px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:18px;min-height:440px}
+.panel h3{font-size:clamp(1.9rem,3.2vw,2.8rem)}
+.panel .big{font:800 clamp(3.4rem,7vw,6rem)/.9 var(--display);letter-spacing:-.06em}
+.panel ul{list-style:none;padding:0;display:grid;gap:10px;margin-top:auto}
+.panel li{display:flex;gap:10px;align-items:baseline;padding-top:10px;border-top:2px dashed currentColor;opacity:.95}
+.panel-alt{background:var(--orange-deep);color:#fff}
+.panel-alt li{border-color:rgba(255,255,255,.45)}
+.panel-iron{background:var(--wash);border:1.5px solid var(--line)}
+.panel-iron .big em{font-style:normal;color:var(--orange)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tier{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.tier.hot{border-color:var(--orange);background:var(--tint)}
+.tier b{display:block;font:700 1.6rem/1.05 var(--display);letter-spacing:-.03em;margin:8px 0 4px}
+.tier span{color:var(--mute);font-size:.95rem}
+.pilot{display:inline-block;margin-top:4px;padding:3px 9px;border:1px solid rgba(255,255,255,.7);border-radius:999px;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+/* how */
+.how-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);align-items:start}
+.how-left{position:sticky;top:96px;display:grid;gap:22px}
+.how-left h2{font-size:clamp(2.2rem,5vw,4.2rem)}
+.how-left p{color:var(--mute)}
+.bar{display:flex;gap:4px;margin-top:8px}
+.bar span{display:block;border-radius:10px;padding:12px 12px 10px;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.bar span b{display:block;font:700 1.8rem/1 var(--display);letter-spacing:-.04em;text-transform:none;margin-top:6px}
+.bar .s1{background:var(--tint);color:var(--ink)}
+.bar .s2{background:var(--orange);color:var(--ink)}
+.bar .s3{background:var(--ink);color:#fff}
+.cards{display:block}
+.card{position:sticky;top:calc(96px + var(--i)*24px);background:var(--orange-deep);color:#fff;border-radius:20px;padding:28px;min-height:250px;margin-bottom:34px;transform:rotate(var(--r));box-shadow:0 20px 44px -26px rgba(22,18,14,.6);display:grid;gap:12px;align-content:start}
+.card:last-child{margin-bottom:0}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card .n{font:500 13px/1 var(--mono);letter-spacing:.08em}
+.card .when{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border:1px solid rgba(255,255,255,.7);border-radius:999px}
+.card h3{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-top:10px}
+.card p{max-width:42ch;color:#fff;opacity:.95}
+.card svg{width:52px;height:52px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:8px}
+
+/* pricing */
+.pricing{background:var(--wash);border-block:1.5px solid var(--line)}
+.order{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
+.group{margin-bottom:34px}
+.group-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.group-head h3{font-size:1.9rem}
+.speed{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.speed label{cursor:pointer}
+.speed input{position:absolute;opacity:0;pointer-events:none}
+.speed span{display:inline-block;padding:.6em 1.1em;border:1.5px solid var(--ink);border-radius:999px;font-weight:600;font-size:.92rem;background:#fff}
+.speed input:checked+span{background:var(--ink);color:#fff}
+.speed input:focus-visible+span{outline:3px solid var(--orange);outline-offset:3px}
+.row{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px 18px;align-items:center;padding:16px 14px;margin-inline:-14px;border-bottom:1.5px dashed #CFC6BA;border-radius:12px;transition:background .2s}
+.row:hover{background:#fff}
+.row b{display:block;font:600 1.12rem/1.25 var(--body)}
+.row small{display:block;color:var(--mute);font-size:.92rem;margin-top:2px}
+.price{font:700 1.5rem/1 var(--display);letter-spacing:-.03em;min-width:3.4ch;text-align:right}
+.price i{font:500 11px/1 var(--mono);font-style:normal;color:var(--mute);letter-spacing:.05em;display:block;text-align:right;margin-top:5px;text-transform:uppercase}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.stepper button{width:40px;height:40px;border:0;background:transparent;font:500 1.3rem/1 var(--body);cursor:pointer;color:var(--ink)}
+.stepper button:hover{background:var(--orange);}
+.stepper output{min-width:2ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.summary{position:sticky;top:92px;background:var(--ink);color:#fff;border-radius:22px;padding:26px;display:grid;gap:16px}
+.summary .mono{color:#CFC6BA}
+.summary ul{list-style:none;padding:0;display:grid;gap:8px;font-size:.98rem}
+.summary li{display:flex;justify-content:space-between;gap:12px}
+.summary li span:last-child{font-variant-numeric:tabular-nums}
+.sum-row{display:flex;justify-content:space-between;gap:12px;font-size:.98rem;padding-top:12px;border-top:2px dashed rgba(255,255,255,.3)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:700 1.1rem/1 var(--body)}
+.total b{font:800 3rem/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.nudge{color:#FFD2BE;font-size:.92rem;min-height:1.4em}
+.ready{display:grid;gap:6px;background:rgba(255,255,255,.08);border-radius:14px;padding:14px;font-size:.95rem}
+.ready b{color:var(--orange)}
+.summary .btn{justify-content:center;background:var(--orange);color:var(--ink)}
+.summary .btn:hover{background:#fff}
+.summary small{color:#CFC6BA;font-size:.85rem}
+
+/* story */
+.story{background:var(--ink);color:#fff}
+.story-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px)}
+.story h2{font-size:clamp(2.4rem,6vw,5.2rem)}
+.story h2 .o{color:var(--orange)}
+.story .body{display:grid;gap:20px;font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.5;color:#EDE6DC}
+.story .sign{font:500 13px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#CFC6BA;padding-top:18px;border-top:2px dashed rgba(255,255,255,.3)}
+.story .sign b{color:var(--orange)}
+
+/* tailors */
+.tailors-box{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,72px);background:var(--tint);border-radius:28px;padding:clamp(26px,5vw,64px);align-items:center}
+.tailors-box h2{font-size:clamp(2.1rem,4.6vw,3.8rem);margin:14px 0 18px}
+.tailors-box p{color:#4A433B}
+.tailors-box ol{list-style:none;padding:0;display:grid;gap:0;counter-reset:t}
+.tailors-box li{counter-increment:t;padding:18px 0 18px 54px;border-bottom:2px dashed var(--orange);position:relative}
+.tailors-box li:first-child{border-top:2px dashed var(--orange)}
+.tailors-box li::before{content:"0" counter(t);position:absolute;left:0;top:19px;font:500 13px/1 var(--mono);color:var(--orange-deep);letter-spacing:.08em}
+.tailors-box li b{display:block;font:700 1.25rem/1.2 var(--display);letter-spacing:-.02em}
+.tailors-box li span{color:#4A433B;font-size:.98rem}
+
+/* faq */
+.faq{max-width:860px}
+details{border-bottom:1.5px solid var(--line);padding:6px 0}
+details:first-of-type{border-top:1.5px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:700 clamp(1.25rem,2.4vw,1.7rem)/1.2 var(--display);letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 1.8rem/1 var(--body);color:var(--orange-deep);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 20px;max-width:64ch}
+
+/* cta + footer */
+.cta{background:var(--orange-deep);color:#fff;text-align:left}
+.cta .wrap{display:grid;gap:26px}
+.cta h2{font-size:clamp(3rem,9vw,8rem);letter-spacing:-.05em;line-height:.9}
+.cta p{color:#fff;opacity:.95;font-size:1.15rem}
+.cta .row2{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+footer{background:var(--ink);color:#CFC6BA;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .logo{color:#fff}
+footer p{font-size:.92rem}
+
+/* illustrations */
+.scene{position:relative;background:var(--tint);border:1.5px solid var(--ink);border-radius:26px;padding:12px 12px 14px}
+.scene>svg{display:block;width:100%;height:auto}
+.clock.mini{position:absolute;top:-40px;right:-18px;width:112px;background:#fff;border-radius:50%;box-shadow:0 14px 30px -14px rgba(22,18,14,.5)}
+.clock.mini .clock-face b{font-size:2.5rem}
+.clock.mini .clock-face span{margin-top:2px;font-size:10px}
+.win{background:var(--tint);border-radius:18px;padding:8px;height:230px;display:grid;place-items:center}
+.win svg{display:block;width:100%;height:100%}
+.panel-alt .win{border:1.5px solid rgba(255,255,255,.6)}
+.how-left .win{height:210px}
+.story-art{width:min(100%,260px);margin-top:28px;display:block}
+.tcol{display:grid;gap:22px}
+.tcol .win{background:#fff}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--tint);display:grid;place-items:center;padding:6px}
+.ic svg{width:100%;height:100%;display:block}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gal{margin:0}
+.gal .pic{border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#D9D2C7}
+.gal svg{display:block;width:100%;height:100%}
+.gal figcaption{padding:14px 2px 0;display:grid;gap:4px}
+.gal figcaption b{font:700 1.3rem/1.2 var(--display);letter-spacing:-.02em}
+.gal figcaption span{color:var(--mute);font-size:.95rem}
+/* small ambient motion: steam rises, the needle stitches, the wheel turns */
+.steam circle{transform-box:fill-box;transform-origin:center;animation:rise 3.4s ease-in-out infinite}
+.steam circle:nth-child(2){animation-delay:.6s}.steam circle:nth-child(3){animation-delay:1.2s}.steam circle:nth-child(4){animation-delay:1.8s}.steam circle:nth-child(5){animation-delay:2.4s}
+@keyframes rise{0%{transform:translateY(10px) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-26px) scale(1.2);opacity:0}}
+.wheel{transform-origin:376px 124px;animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.needle{animation:stitch .45s ease-in-out infinite alternate}
+@keyframes stitch{to{transform:translateY(7px)}}
+
+@media (max-width:980px){
+  .hero,.svc,.how-grid,.order,.story-grid,.tailors-box{grid-template-columns:1fr}
+  .how-left,.summary{position:static}
+  .card{position:relative;top:0;transform:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(3){border-left:0;padding-left:0}
+  .facts div:nth-child(n+3){border-top:2px dashed var(--line)}
+  .nav ul{display:none}
+  .gallery{grid-template-columns:1fr;max-width:460px}
+  .clock.mini{right:6px;top:-46px}
+  .hero-art{padding-top:34px}
+  .panel{min-height:0}
+}
+@media (max-width:560px){
+  .tiers{grid-template-columns:1fr}
+  .row{grid-template-columns:auto 1fr auto}
+  .row .stepper{grid-column:1 / -1;justify-self:start}
+  .hero-art{padding-bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.c-notice{margin:0 0 14px;border-radius:14px;padding:11px 16px;font-weight:600;font-size:.95rem;display:flex;gap:10px;align-items:flex-start;background:#FFEDE3;color:#B93403;border:1px solid #FFD3BC}
+.c-notice.warn{background:#FFF4D6;color:#7A4B00;border-color:#F5D88A}
+.c-notice:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:currentColor;margin-top:.45em}
+.c-promo{position:relative;border-radius:22px;overflow:hidden;margin:0 0 18px;color:#fff;min-height:110px;background:linear-gradient(135deg,#FF8A3D,#F2600C);box-shadow:0 12px 28px rgba(214,61,8,.16)}
+.c-promo.dark{background:linear-gradient(135deg,#3A332D,#16120E)}.c-promo.green{background:linear-gradient(135deg,#2FB574,#14783F)}.c-promo.plum{background:linear-gradient(135deg,#8E4DD6,#5A2A9A)}
+.c-promo .pimg{position:absolute;inset:0;background-size:cover;background-position:center}
+.c-promo.hasimg:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.1));z-index:1}
+.c-promo .pt{position:relative;z-index:2;padding:22px 26px;max-width:min(560px,86%)}
+.c-promo b{display:block;font-family:var(--display,inherit);font-weight:800;font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:6px}
+.c-promo span{font-size:1rem;opacity:.96}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<!-- garment icons: 100x100, fill from --g -->
+<symbol id="g-shirt" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M33 14 L16 24 L6 50 L20 57 L28 47 V88 H72 V47 L80 57 L94 50 L84 24 L67 14 Q50 30 33 14 Z" style="fill:var(--g,#9DB7CC)"/>
+    <path d="M33 14 L50 36 L67 14" fill="#fff"/>
+    <path d="M50 36 V88" fill="none"/>
+  </g>
+  <g fill="#16120E"><circle cx="50" cy="50" r="1.9"/><circle cx="50" cy="64" r="1.9"/><circle cx="50" cy="78" r="1.9"/></g>
+</symbol>
+<symbol id="g-blouse" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 16 Q40 38 50 38 Q60 38 70 16 L87 27 L81 49 L71 45 L73 84 Q50 90 27 84 L29 45 L19 49 L13 27 Z" style="fill:var(--g,#FF5A1F)"/>
+    <path d="M37 58 L43 68 M63 58 L57 68" fill="none"/>
+    <path d="M28 76 Q50 82 72 76" fill="none" stroke="#FFD27A" stroke-width="4"/>
+  </g>
+</symbol>
+<symbol id="g-blazer" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34 12 L16 22 L8 62 L22 64 L24 92 H76 L78 64 L92 62 L84 22 L66 12 L50 46 Z" style="fill:var(--g,#3A332D)"/>
+    <path d="M34 12 L50 46 L40 58 L28 40 Z M66 12 L50 46 L60 58 L72 40 Z" fill="#F6EFE6"/>
+    <path d="M50 46 V92" fill="none" stroke="#F6EFE6" stroke-width="2"/>
+  </g>
+  <g fill="#F6EFE6" stroke="#16120E" stroke-width="1.5"><circle cx="47" cy="68" r="2.6"/><circle cx="47" cy="80" r="2.6"/></g>
+</symbol>
+<symbol id="g-kurta" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M34 10 Q50 26 66 10 L84 22 L80 46 L71 42 L75 94 H25 L29 42 L20 46 L16 22 Z" style="fill:var(--g,#F6EFE6)"/>
+    <path d="M50 26 V58" fill="none"/>
+    <path d="M25 94 V78 M75 94 V78" fill="none"/>
+    <path d="M30 70 H70" fill="none" stroke="#FF5A1F" stroke-width="5"/>
+  </g>
+</symbol>
+<symbol id="g-trouser" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 8 H70 L77 92 H54 L50 42 L46 92 H23 Z" style="fill:var(--g,#3C3A38)"/>
+    <path d="M30 18 H70" fill="none" stroke="#F6EFE6" stroke-width="2.5"/>
+    <path d="M50 18 V42" fill="none" stroke="#F6EFE6" stroke-width="2"/>
+  </g>
+</symbol>
+<symbol id="g-saree" viewBox="0 0 100 100">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M20 10 H80 V84 Q72 95 64 84 Q56 95 48 84 Q40 95 32 84 Q26 90 20 84 Z" style="fill:var(--g,#D63D08)"/>
+    <path d="M20 68 H80" fill="none" stroke="#FFD27A" stroke-width="7"/>
+    <path d="M36 14 V62 M50 14 V62 M64 14 V62" fill="none" stroke-width="2" opacity=".45"/>
+  </g>
+</symbol>
+
+<!-- scene: tailor at a sewing machine -->
+<symbol id="sc-tailor" viewBox="0 0 400 300">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="200" cy="292" rx="184" ry="6" fill="#16120E" opacity=".1" stroke="none"/>
+    <!-- dress form -->
+    <path d="M70 150 V276" stroke-width="5" fill="none"/>
+    <ellipse cx="70" cy="284" rx="26" ry="6" fill="#16120E"/>
+    <rect x="65" y="56" width="10" height="18" rx="4" fill="#C98B63"/>
+    <path d="M50 90 Q70 78 90 90 Q98 108 92 128 Q88 142 80 152 H60 Q52 142 48 128 Q42 108 50 90 Z" fill="#F6EFE6"/>
+    <path d="M55 92 L62 146 M86 92 L80 144" stroke="#FFD27A" stroke-width="3" fill="none"/>
+    <!-- chair back, legs -->
+    <rect x="100" y="150" width="9" height="84" rx="3" fill="#D63D08"/>
+    <rect x="148" y="214" width="24" height="62" rx="8" fill="#3C3A38"/>
+    <ellipse cx="172" cy="280" rx="22" ry="7" fill="#16120E"/>
+    <!-- tailor -->
+    <path d="M122 134 Q156 120 190 134 L198 214 H114 Z" fill="#FF5A1F"/>
+    <path d="M134 160 H180 L184 214 H130 Z" fill="#16120E"/>
+    <rect x="150" y="112" width="14" height="14" fill="#C98B63"/>
+    <circle cx="158" cy="96" r="22" fill="#C98B63"/>
+    <path d="M135 94 Q134 70 158 72 Q182 72 180 96 Q172 82 158 84 Q144 84 135 94 Z" fill="#16120E"/>
+    <circle cx="170" cy="101" r="6" fill="#fff" stroke-width="2"/>
+    <circle cx="172" cy="101" r="1.6" fill="#16120E" stroke="none"/>
+    <path d="M144 124 Q158 142 172 124" stroke="#FFD27A" stroke-width="6" fill="none"/>
+    <path d="M152 134 V160" stroke="#FFD27A" stroke-width="6" fill="none"/>
+    <!-- table -->
+    <rect x="96" y="196" width="296" height="12" rx="3" fill="#8A5A3C"/>
+    <rect x="106" y="208" width="276" height="10" fill="#6B4B35"/>
+    <rect x="114" y="218" width="10" height="70" fill="#6B4B35"/>
+    <rect x="368" y="218" width="10" height="70" fill="#6B4B35"/>
+    <rect x="236" y="274" width="54" height="9" rx="3" fill="#6B4B35"/>
+    <!-- sewing machine -->
+    <rect x="214" y="172" width="156" height="24" rx="6" fill="#F6EFE6"/>
+    <path d="M236 128 Q236 108 256 108 H350 Q370 108 370 128 V172 H338 V142 H268 V164 H236 Z" fill="#F6EFE6"/>
+    <rect x="276" y="116" width="62" height="10" rx="5" fill="#FF5A1F" stroke="none"/>
+    <g class="needle"><rect x="246" y="146" width="8" height="26" fill="#8D857B" stroke-width="2"/><path d="M250 172 V182" stroke-width="2.5" fill="none"/></g>
+    <g class="wheel"><circle cx="376" cy="124" r="14" fill="#FF5A1F"/><circle cx="376" cy="124" r="3.5" fill="#16120E"/><path d="M376 124 V113" stroke-width="3" fill="none"/></g>
+    <rect x="296" y="94" width="16" height="14" rx="2" fill="#FF5A1F"/>
+    <path d="M304 94 V86 Q276 90 256 112 L252 150" fill="none" stroke-width="1.6"/>
+    <circle cx="354" cy="154" r="6" fill="#fff"/>
+    <!-- fabric -->
+    <path d="M172 198 L206 172 H306 V180 H224 L192 202 Z" fill="#FF5A1F"/>
+    <path d="M214 176 L204 188 M234 176 L224 188" stroke="#FFD27A" stroke-width="2" fill="none"/>
+    <!-- arm and hand -->
+    <path d="M188 140 Q206 152 206 176 L216 184" stroke="#16120E" stroke-width="24" fill="none"/>
+    <path d="M188 140 Q206 152 206 176 L216 184" stroke="#FF5A1F" stroke-width="18" fill="none"/>
+    <circle cx="222" cy="186" r="9" fill="#C98B63"/>
+  </g>
+</symbol>
+
+<!-- scene: ironing a shirt -->
+<symbol id="sc-iron" viewBox="0 0 400 300">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="210" cy="292" rx="170" ry="6" fill="#16120E" opacity=".1" stroke="none"/>
+    <path d="M120 214 L300 286 M300 214 L120 286" stroke-width="6" fill="none"/>
+    <path d="M46 206 H372 V216 H46 Z" fill="#8D857B"/>
+    <path d="M92 168 H310 Q352 168 372 206 H46 Q56 174 92 168 Z" fill="#E7DED3"/>
+    <path d="M150 176 L108 188 L118 200 L150 190 V206 H246 V190 L278 200 L288 188 L246 176 Q198 188 150 176 Z" fill="#9DB7CC"/>
+    <path d="M172 177 L198 192 L224 177" fill="#fff"/>
+    <!-- iron -->
+    <path d="M206 170 Q206 140 236 136 H276 Q290 136 290 152 V170 Z" fill="#D63D08"/>
+    <rect x="198" y="168" width="100" height="10" rx="5" fill="#8D857B"/>
+    <path d="M238 136 Q258 108 280 136" fill="none" stroke-width="7"/>
+    <circle cx="232" cy="154" r="5" fill="#FFD27A"/>
+    <path d="M290 156 Q338 146 350 182 Q352 202 332 208" fill="none"/>
+    <!-- steam -->
+    <g class="steam" fill="#fff" stroke-width="2.5">
+      <circle cx="186" cy="152" r="9"/><circle cx="170" cy="134" r="12"/><circle cx="186" cy="112" r="10"/><circle cx="168" cy="92" r="8"/>
+    </g>
+    <!-- pressed shirt on a hanger -->
+    <path d="M60 8 V44" fill="none"/>
+    <path d="M32 62 L60 44 L88 62 Z" fill="none"/>
+    <use href="#g-shirt" x="20" y="54" width="80" height="80" style="--g:#9DB7CC"/>
+  </g>
+  <g fill="#FF5A1F"><path d="M118 62 L121 70 L129 73 L121 76 L118 84 L115 76 L107 73 L115 70 Z"/><path d="M130 104 L132 109 L137 111 L132 113 L130 118 L128 113 L123 111 L128 109 Z"/></g>
+</symbol>
+
+<!-- scene: delivery rider -->
+<symbol id="sc-rider" viewBox="0 0 320 240">
+  <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="160" cy="226" rx="136" ry="7" fill="#16120E" opacity=".1" stroke="none"/>
+    <rect x="22" y="40" width="82" height="62" rx="8" fill="#F6EFE6"/>
+    <rect x="22" y="40" width="82" height="14" rx="6" fill="#FF5A1F"/>
+    <text x="63" y="90" text-anchor="middle" font-size="34" font-weight="800" fill="#D63D08" stroke="none" style="font-family:var(--display)">T</text>
+    <path d="M58 124 Q58 100 98 100 H140 L152 142 H214 L224 192 H92 Q62 192 58 154 Z" fill="#FF5A1F"/>
+    <path d="M212 146 L204 86 H222 Q242 98 248 132 L254 192 H226 Z" fill="#D63D08"/>
+    <circle cx="248" cy="116" r="8" fill="#FFD27A"/>
+    <path d="M214 86 L220 70 H240" fill="none" stroke-width="5"/>
+    <rect x="96" y="92" width="64" height="12" rx="6" fill="#16120E"/>
+    <circle cx="76" cy="196" r="27" fill="#16120E"/><circle cx="76" cy="196" r="10" fill="#F6EFE6"/>
+    <circle cx="246" cy="196" r="27" fill="#16120E"/><circle cx="246" cy="196" r="10" fill="#F6EFE6"/>
+    <path d="M144 100 L192 120 L186 166" stroke="#3C3A38" stroke-width="16" fill="none"/>
+    <ellipse cx="192" cy="170" rx="15" ry="6" fill="#16120E"/>
+    <path d="M130 102 L148 58 Q166 50 178 64 L172 102 Z" fill="#16120E"/>
+    <path d="M152 58 L144 98" stroke="#FF5A1F" stroke-width="6" fill="none"/>
+    <path d="M170 66 L224 74" stroke="#16120E" stroke-width="11" fill="none"/>
+    <circle cx="228" cy="74" r="6" fill="#C98B63"/>
+    <circle cx="178" cy="42" r="18" fill="#C98B63"/>
+    <path d="M160 42 Q160 18 180 18 Q200 18 200 40 H160 Z" fill="#FF5A1F"/>
+    <rect x="182" y="34" width="20" height="6" rx="3" fill="#16120E"/>
+    <path d="M58 100 L58 116" fill="none"/>
+  </g>
+</symbol>
+</defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Turant home">Turant</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Prices</a></li>
+      <li><a href="#tailors">For tailors</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary wa-link" href="https://wa.me/?text=Hi%20Turant!%20I%27d%20like%20to%20book%20a%20pickup." target="_blank" rel="noopener">Book on WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap" style="padding-top:14px"><div id="cNotice"></div><div id="cPromo"></div></div>
+<div class="wrap hero">
+  <div class="hero-copy">
+    <p class="mono">Sector 137, Noida · Alterations and ironing at your door</p>
+    <h1 id="cH1">Outfit emergency?<br><span class="o">Fixed in 45.</span></h1>
+    <p class="lede">Turant collects your clothes, gets them altered or ironed by a partner tailor or press shop that takes our jobs first, and brings them back to your door. Forty-five minutes, door to door.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary wa-link" href="https://wa.me/?text=Hi%20Turant!%20I%27d%20like%20to%20book%20a%20pickup." target="_blank" rel="noopener">Book on WhatsApp &nearr;</a>
+      <a class="btn btn-ghost" href="#pricing">See prices</a>
+    </div>
+    <p class="fine">Every price is on this page. We confirm your total on WhatsApp before anyone leaves your door.</p>
+  </div>
+  <div class="hero-art">
+    <div class="scene">
+      <svg viewBox="0 0 560 440" role="img" aria-label="Garments on a rail, a tailor at a sewing machine and a steam iron pressing a shirt, with a tag reading 45 minutes">
+        <g stroke="#16120E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+          <path d="M44 0 V34 M544 0 V34" />
+          <path d="M30 34 H558" stroke-width="5"/>
+          <!-- hangers -->
+          <path d="M70 34 V42 M44 58 L70 42 L96 58 Z"/>
+          <path d="M160 34 V42 M134 58 L160 42 L186 58 Z"/>
+          <path d="M250 34 V42 M224 58 L250 42 L276 58 Z"/>
+          <path d="M340 34 V42 M314 58 L340 42 L366 58 Z"/>
+          <path d="M430 34 V42 M404 58 L430 42 L456 58 Z"/>
+        </g>
+        <use href="#g-shirt" x="30" y="52" width="80" height="80" style="--g:#9DB7CC"/>
+        <use href="#g-blouse" x="120" y="52" width="80" height="80" style="--g:#FF5A1F"/>
+        <use href="#g-kurta" x="210" y="52" width="80" height="80" style="--g:#F6EFE6"/>
+        <use href="#g-blazer" x="300" y="52" width="80" height="80" style="--g:#3A332D"/>
+        <use href="#g-saree" x="390" y="52" width="80" height="80" style="--g:#D63D08"/>
+        <path d="M280 170 V350" stroke="#FF5A1F" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+        <g transform="translate(4 150) scale(.69)"><use href="#sc-tailor" width="400" height="300"/></g>
+        <g transform="translate(286 150) scale(.69)"><use href="#sc-iron" width="400" height="300"/></g>
+        <rect x="14" y="376" width="252" height="42" rx="21" fill="#16120E"/>
+        <text x="140" y="402" text-anchor="middle" font-size="15" font-weight="600" fill="#fff" style="font-family:var(--body)">Alterations, back in 45 min</text>
+        <rect x="294" y="376" width="252" height="42" rx="21" fill="#16120E"/>
+        <text x="420" y="402" text-anchor="middle" font-size="15" font-weight="600" fill="#fff" style="font-family:var(--body)">Ironing, 4 to 5 hr or 45 min</text>
+      </svg>
+      <div class="clock mini" aria-hidden="true"><div class="clock-face"><b>45</b><span>min</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap facts">
+  <div><b>45 min</b><span>Alterations, door to door</span></div>
+  <div><b>4 to 5 hr</b><span>Daily ironing, not next day</span></div>
+  <div><b>2.5 km</b><span>Around Sector 137, Noida</span></div>
+  <div><b id="cFrom">From ₹99</b><span id="cFromSub">Alterations, pickup included on ₹200+</span></div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Fixed in 45 minutes</span><span>Ironed by evening</span><span>Picked up at your door</span><span>Prices up front</span>
+    <span>Fixed in 45 minutes</span><span>Ironed by evening</span><span>Picked up at your door</span><span>Prices up front</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">What we do</p>
+      <h2>Two things, done fast.</h2>
+      <p>Everyone wants to feel good in what they wear, and neither a loose hem nor a creased shirt should get in the way. We do alterations and ironing, and we do them quickly.</p>
+    </div>
+    <div class="svc">
+      <article class="panel panel-alt">
+        <p class="mono" style="color:#fff">Alterations</p>
+        <h3>Back at your door in 45.</h3>
+        <div class="win"><svg viewBox="0 0 400 300" role="img" aria-label="A tailor stitching at a sewing machine next to a dress form"><use href="#sc-tailor"/></svg></div>
+        <ul>
+          <li>Hems, lengths, sleeves and waists</li>
+          <li>Blouse fittings, kurtas and dresses</li>
+          <li>Blazers and coats, handled by trusted partner tailors</li>
+          <li>On-the-spot fitting at your door with a handheld machine <span class="pilot">Pilot</span></li>
+        </ul>
+      </article>
+      <article class="panel panel-iron">
+        <p class="mono">Ironing</p>
+        <h3>Your local ironer takes a day. We take an afternoon.</h3>
+        <div class="win"><svg viewBox="0 0 400 300" role="img" aria-label="A steam iron pressing a shirt on an ironing board, with a crisp shirt on a hanger"><use href="#sc-iron"/></svg></div>
+        <div class="tiers">
+          <div class="tier"><span class="mono">Daily</span><b>4 to 5 hours</b><span>Pick up in the morning, wear it by evening.</span></div>
+          <div class="tier hot"><span class="mono">Express</span><b>About 45 minutes</b><span>For the shirt you need before the meeting.</span></div>
+        </div>
+        <ul>
+          <li>Shirts, trousers, kurtas and tees, steam pressed</li>
+          <li>Sarees, dresses and blazers, with a gentler press</li>
+          <li>Ironing and alterations share one pickup</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="craft" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">The craft</p>
+      <h2>Small work, done properly.</h2>
+      <p>Every garment goes to a partner tailor or press shop that knows the job. Hems, collars, cuffs and buttons get a tailor's care, and shirts get real steam.</p>
+    </div>
+    <div class="gallery">
+      <figure class="gal">
+        <div class="pic"><svg viewBox="0 0 360 450" role="img" aria-label="A wooden dress form beside a vintage sewing machine on a draped table" preserveAspectRatio="xMidYMid slice">
+          <rect width="360" height="450" fill="#D9D2C7"/>
+          <rect x="22" width="14" height="310" fill="#CFC7BB"/><rect x="324" width="14" height="310" fill="#CFC7BB"/>
+          <rect y="310" width="360" height="140" fill="#ECE8E1"/>
+          <path d="M0 310 H360" stroke="#C9C1B4" stroke-width="2"/>
+          <path d="M40 410 Q56 366 124 356 L304 336 Q336 366 318 400 Q220 420 124 416 Q80 430 40 410 Z" fill="#F6F1E8"/>
+          <path d="M120 226 H298 L306 340 Q284 358 232 354 Q172 358 112 344 Z" fill="#F2ECE2"/>
+          <path d="M120 226 H298 V240 H120 Z" fill="#F8F4EC"/>
+          <path d="M150 250 Q156 300 146 340 M214 246 Q220 300 232 350 M268 250 Q262 300 280 344" stroke="#E2DBCE" stroke-width="3" fill="none"/>
+          <rect x="156" y="217" width="132" height="9" rx="3" fill="#1B1917"/>
+          <path d="M168 164 Q168 146 186 146 H258 Q276 146 276 164 V217 H246 V172 H196 V217 H168 Z" fill="#1B1917"/>
+          <circle cx="286" cy="160" r="17" fill="none" stroke="#1B1917" stroke-width="4"/><circle cx="286" cy="160" r="3.5" fill="#1B1917"/>
+          <path d="M286 146 V174 M272 160 H300" stroke="#1B1917" stroke-width="2"/>
+          <rect x="181" y="208" width="3" height="10" fill="#1B1917"/>
+          <circle cx="206" cy="157" r="2.5" fill="#C9A25E"/><circle cx="222" cy="157" r="2.5" fill="#C9A25E"/><circle cx="238" cy="157" r="2.5" fill="#C9A25E"/>
+          <path d="M82 154 V350" stroke="#D9A66E" stroke-width="8"/>
+          <path d="M82 336 L56 374 M82 336 L108 374 M82 336 V380" stroke="#D9A66E" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <rect x="76" y="52" width="12" height="20" rx="5" fill="#D9A66E"/>
+          <rect x="75" y="70" width="14" height="14" rx="3" fill="#F3EDE3" stroke="#E3DACB" stroke-width="2"/>
+          <path d="M44 112 Q52 90 82 86 Q112 90 120 112 L114 138 Q110 152 100 164 H64 Q54 152 50 138 Z" fill="#F3EDE3" stroke="#E3DACB" stroke-width="2"/>
+          <path d="M68 90 L72 156 M96 90 L92 154" stroke="#D8B98A" stroke-width="3" fill="none"/>
+        </svg></div>
+        <figcaption><b>Tailor-finished</b><span>A trusted partner tailor takes your job first.</span></figcaption>
+      </figure>
+      <figure class="gal">
+        <div class="pic" style="background:#8C8A87"><svg viewBox="0 0 360 450" role="img" aria-label="A shirt collar, cuffs, buttons and tailor's scissors laid flat" preserveAspectRatio="xMidYMid slice">
+          <rect width="360" height="450" fill="#8C8A87"/>
+          <g transform="rotate(-16 70 320)"><rect x="22" y="250" width="62" height="160" rx="6" fill="#E3DFD6"/><g fill="#F6F2EA" stroke="#B9B4A9" stroke-width="1.5"><circle cx="40" cy="340" r="6"/><circle cx="62" cy="352" r="6"/><circle cx="40" cy="372" r="6"/></g></g>
+          <path d="M96 176 Q180 60 264 176 L238 214 Q180 124 122 214 Z" fill="#E8E4DC" stroke="#BDB8AE" stroke-width="2"/>
+          <ellipse cx="148" cy="270" rx="34" ry="22" fill="none" stroke="#E8E4DC" stroke-width="14"/>
+          <g transform="rotate(8 300 300)"><rect x="262" y="160" width="54" height="240" rx="6" fill="#E3DFD6"/><rect x="298" y="200" width="42" height="200" rx="6" fill="#D6D2C9"/><g fill="#F6F2EA" stroke="#B9B4A9" stroke-width="1.5"><circle cx="288" cy="372" r="6"/><circle cx="316" cy="372" r="6"/></g></g>
+          <path d="M120 414 L188 296 L198 302 L132 420 Z" fill="#C4C8CD"/>
+          <path d="M148 414 L202 304 L210 312 L158 418 Z" fill="#E6E8EB"/>
+          <path d="M198 282 L240 228 M198 282 L284 262" stroke="#D5D8DC" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <ellipse cx="252" cy="206" rx="22" ry="30" transform="rotate(30 252 206)" fill="none" stroke="#D5D8DC" stroke-width="8"/>
+          <ellipse cx="302" cy="262" rx="26" ry="21" transform="rotate(-10 302 262)" fill="none" stroke="#D5D8DC" stroke-width="8"/>
+          <circle cx="198" cy="282" r="8" fill="#9EA3AA" stroke="#6F747B" stroke-width="2"/>
+          <g fill="#F6F2EA" stroke="#B9B4A9" stroke-width="1.5"><circle cx="150" cy="346" r="6"/><circle cx="170" cy="356" r="6"/></g>
+        </svg></div>
+        <figcaption><b>Cut and fitted precisely</b><span>Collars, cuffs, hems and buttons: small work, done right.</span></figcaption>
+      </figure>
+      <figure class="gal">
+        <div class="pic" style="background:#C9CDD2"><svg viewBox="0 0 360 450" role="img" aria-label="A garment steamer freshening a white shirt on a stand" preserveAspectRatio="xMidYMid slice">
+          <rect width="360" height="450" fill="#C9CDD2"/>
+          <rect x="296" y="24" width="8" height="410" fill="#8D949B"/>
+          <rect x="268" y="40" width="56" height="20" rx="7" fill="#1C1B1A"/>
+          <rect x="226" y="72" width="100" height="14" rx="6" fill="#1C1B1A"/>
+          <path d="M236 86 V92 M168 118 L236 92 L304 118 Z" stroke="#1C1B1A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <g transform="translate(120 112) scale(2.3)" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M33 14 L16 24 L6 50 L20 57 L28 47 V88 H72 V47 L80 57 L94 50 L84 24 L67 14 Q50 30 33 14 Z" fill="#fff" stroke="#B8BDC3" stroke-width="1.2"/>
+            <path d="M33 14 L50 36 L67 14" fill="#F1F2F4" stroke="#B8BDC3" stroke-width="1.2"/>
+            <path d="M50 36 V88" fill="none" stroke="#D3D6DA" stroke-width="1.2"/>
+            <g fill="#D3D6DA"><circle cx="50" cy="50" r="1.6"/><circle cx="50" cy="64" r="1.6"/><circle cx="50" cy="78" r="1.6"/></g>
+          </g>
+          <g class="steam" style="filter:blur(4px)" fill="#fff" opacity=".85">
+            <circle cx="92" cy="244" r="24"/><circle cx="66" cy="214" r="19"/><circle cx="104" cy="196" r="24"/><circle cx="74" cy="170" r="17"/><circle cx="110" cy="150" r="20"/>
+          </g>
+          <path d="M40 300 Q36 262 82 252 Q122 246 132 276 Q136 300 112 308 L70 322 Q42 326 40 300 Z" fill="#1C1B1A"/>
+          <ellipse cx="84" cy="286" rx="30" ry="13" transform="rotate(-18 84 286)" fill="#3A3835"/>
+          <path d="M112 312 Q150 352 96 388 Q54 412 60 450" stroke="#1C1B1A" stroke-width="15" stroke-linecap="round" fill="none"/>
+          <ellipse cx="116" cy="316" rx="13" ry="8" transform="rotate(40 116 316)" fill="#D5D8DC" stroke="#9EA3AA" stroke-width="2"/>
+        </svg></div>
+        <figcaption><b>Steam-fresh</b><span>Pressed and steamed, ready to wear.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap how-grid">
+    <div class="how-left">
+      <p class="mono">How it works</p>
+      <h2>The clock starts when we confirm.</h2>
+      <p>Four steps, one trip. A typical alteration splits the 45 minutes like this:</p>
+      <div class="bar" aria-label="Pickup 10 minutes, fixing 20 minutes, return 15 minutes">
+        <span class="s1" style="flex:10">Pickup<b>10</b></span>
+        <span class="s2" style="flex:20">Fixing<b>20</b></span>
+        <span class="s3" style="flex:15">Return<b>15</b></span>
+      </div>
+      <p class="mono">Minutes, typical for hems, take-ins and blouse fittings</p>
+      <div class="win"><svg viewBox="0 0 320 240" role="img" aria-label="A Turant rider on a scooter with a delivery box"><use href="#sc-rider"/></svg></div>
+    </div>
+    <div class="cards">
+      <article class="card" style="--i:0;--r:-1.2deg">
+        <div class="card-top"><span class="n">01</span><span class="when">Minute 0</span></div>
+        <h3>Message us</h3>
+        <p>Send a photo and what needs doing on WhatsApp. We confirm the price and the ready time before anyone leaves.</p>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v24H20l-10 8v-8H6z"/></svg>
+      </article>
+      <article class="card" style="--i:1;--r:.8deg">
+        <div class="card-top"><span class="n">02</span><span class="when">Within 10 minutes</span></div>
+        <h3>We collect</h3>
+        <p>A Turant rider comes to your door and tags your garment with your order number.</p>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h18l16 16-14 14L8 22z"/><circle cx="17" cy="17" r="3"/></svg>
+      </article>
+      <article class="card" style="--i:2;--r:-.6deg">
+        <div class="card-top"><span class="n">03</span><span class="when">About 20 minutes</span></div>
+        <h3>A partner fixes it first</h3>
+        <p>Our partner tailor or press shop takes your job ahead of the queue, because that is the deal we make with them.</p>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="34" r="5"/><circle cx="34" cy="34" r="5"/><path d="M17 30L36 8M31 30L12 8"/></svg>
+      </article>
+      <article class="card" style="--i:3;--r:1deg">
+        <div class="card-top"><span class="n">04</span><span class="when">By minute 45</span></div>
+        <h3>Back at your door</h3>
+        <p>Delivered fixed or pressed and ready to wear. If something is not right, tell us on WhatsApp and we make it right.</p>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22L24 8l16 14v18H8z"/><path d="M20 40V28h8v12"/></svg>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Rate card</p>
+      <h2>Prices you can read before you book.</h2>
+      <p id="cPkText">Add what you need and see the total and the ready time straight away. Pickup and return cost ₹30, and they are free on orders of ₹200 or more.</p>
+    </div>
+    <div class="order">
+      <div class="rows">
+        <div class="group" id="g-alt">
+          <div class="group-head"><h3>Alterations</h3><span class="mono">Back in about 45 minutes</span></div>
+          <div id="rowsAlt">
+          <div class="row" data-id="a1" data-kind="alt" data-price="99" data-name="Hem and length">
+            <div><b>Hem and length</b><small>Trousers, skirts, kurtas, sleeves</small></div>
+            <div class="price">₹99</div>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="Remove one hem and length">&minus;</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Add one hem and length">+</button></div>
+          </div>
+          <div class="row" data-id="a2" data-kind="alt" data-price="129" data-name="Waist and fit">
+            <div><b>Waist and fit</b><small>Take in or let out shirts, trousers, dresses</small></div>
+            <div class="price">₹129</div>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="Remove one waist and fit">&minus;</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Add one waist and fit">+</button></div>
+          </div>
+          <div class="row" data-id="a3" data-kind="alt" data-price="149" data-name="Blouse fitting">
+            <div><b>Blouse fitting</b><small>Darts, sleeves, hooks, back and neck</small></div>
+            <div class="price">₹149</div>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="Remove one blouse fitting">&minus;</button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="Add one blouse fitting">+</button></div>
+          </div>
+          <div class="row" data-id="a4" data-kind="alt" data-price="249" data-name="Blazer and coat">
+            <div><b>Blazer and coat</b><small>Sleeves, shoulders, waist. Time confirmed before pickup</small></div>
+            <div class="price">₹249</div>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="Remove one blazer or coat">&minus;</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Add one blazer or coat">+</button></div>
+          </div>
+          </div>
+        </div>
+
+        <div class="group" id="g-iron">
+          <div class="group-head"><h3>Ironing</h3><span class="mono">Price per piece</span></div>
+          <div class="speed" role="radiogroup" aria-label="Ironing speed">
+            <label><input type="radio" name="speed" value="std" checked><span>Daily · 4 to 5 hours</span></label>
+            <label><input type="radio" name="speed" value="exp"><span>Express · about 45 min</span></label>
+          </div>
+          <div id="rowsIron">
+          <div class="row" data-id="i1" data-kind="iron" data-std="14" data-exp="27" data-name="Shirt, trouser, kurta or tee">
+            <div><b>Shirt, trouser, kurta or tee</b><small>Steam pressed, folded or on a hanger</small></div>
+            <div class="price"><span class="pv">₹14</span><i>each</i></div>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="Remove one shirt, trouser, kurta or tee">&minus;</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Add one shirt, trouser, kurta or tee">+</button></div>
+          </div>
+          <div class="row" data-id="i2" data-kind="iron" data-std="30" data-exp="55" data-name="Saree">
+            <div><b>Saree</b><small>Pressed and rolled or pleated</small></div>
+            <div class="price"><span class="pv">₹30</span><i>each</i></div>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="Remove one saree">&minus;</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Add one saree">+</button></div>
+          </div>
+          <div class="row" data-id="i3" data-kind="iron" data-std="35" data-exp="60" data-name="Blazer, coat or heavy dress">
+            <div><b>Blazer, coat or heavy dress</b><small>Gentler press for thicker fabric</small></div>
+            <div class="price"><span class="pv">₹35</span><i>each</i></div>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="Remove one blazer, coat or heavy dress">&minus;</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Add one blazer, coat or heavy dress">+</button></div>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary" aria-label="Your order">
+        <p class="mono">Your order</p>
+        <ul id="lines"><li><span>Blouse fitting × 1</span><span>₹149</span></li></ul>
+        <div class="sum-row"><span>Pickup and return</span><span id="pickup">₹30</span></div>
+        <div class="total"><span>Total</span><b id="total">₹179</b></div>
+        <p class="nudge" id="nudge">Add ₹21 more and pickup is free.</p>
+        <div class="ready" id="ready"><span>Alterations back by <b>soon</b></span></div>
+        <a class="btn" id="wa" href="https://wa.me/?text=Hi%20Turant!" target="_blank" rel="noopener">Send this order on WhatsApp &nearr;</a>
+        <small>This is an estimate. We confirm your final total and ready time on WhatsApp before pickup. The clock starts at that confirmation.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div>
+      <h2>It started with <span class="o">a blouse.</span></h2>
+      <svg class="story-art" viewBox="0 0 220 250" role="img" aria-label="An orange blouse on a hanger">
+        <g stroke="#EDE6DC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M110 74 V44 a11 11 0 1 0 -11 -11"/><path d="M36 112 L110 74 L184 112 Z"/></g>
+        <use href="#g-blouse" x="20" y="64" width="180" height="180" style="--g:#FF5A1F"/>
+        <path d="M190 40 L194 52 L206 56 L194 60 L190 72 L186 60 L174 56 L186 52 Z" fill="#FF5A1F"/>
+        <path d="M24 70 L27 77 L34 80 L27 83 L24 90 L21 83 L14 80 L21 77 Z" fill="#FF5A1F"/>
+      </svg>
+    </div>
+    <div class="body">
+      <p>Before a family function, a blouse we had planned the whole outfit around turned out to be too tight. The tailor round the corner said two hours. We did not have two hours, and a little of the evening's mood went with it.</p>
+      <p>That is when we thought: if someone could fix this in half an hour, nobody would have to switch outfits at the last minute. Ironing is the same story. It comes back tomorrow, when you needed it this morning.</p>
+      <p>Turant is that someone. We are starting in our own Sector 137 neighbourhood, with tailors we meet in person and one promise we intend to keep: forty-five minutes, door to door.</p>
+      <p class="sign"><b>Turant</b> means "right away". Founded in Sector 137, Noida.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tailors">
+  <div class="wrap">
+    <div class="tailors-box">
+      <div>
+        <p class="mono" style="color:var(--orange-deep)">For tailors and press shops</p>
+        <h2>Run a shop nearby? Let's work together.</h2>
+        <p>We are meeting tailors and press shops in person before launch. You keep your craft and your customers. We bring you steady jobs and take care of the running around.</p>
+        <p style="margin-top:22px"><a class="btn btn-primary wa-link" href="https://wa.me/?text=Hi%20Turant!%20I%20run%20a%20tailoring%20or%20press%20shop%20nearby%20and%20would%20like%20to%20talk." target="_blank" rel="noopener">Message us on WhatsApp &nearr;</a></p>
+      </div>
+      <div class="tcol">
+      <div class="win"><svg viewBox="0 0 400 300" role="img" aria-label="A tailor at work at a sewing machine"><use href="#sc-tailor"/></svg></div>
+      <ol>
+        <li><b>Jobs come to your door</b><span>Our rider collects and returns every garment. You just work.</span></li>
+        <li><b>Paid for priority</b><span>Jobs you take first come with a fair fee or steady volume, agreed with you face to face.</span></li>
+        <li><b>You stay the master</b><span>Your standards and your name stay yours. We only send work.</span></li>
+      </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="mono">Questions</p>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is 45 minutes real?</summary>
+        <p>For simple alterations such as hems, take-ins and blouse fittings, yes: about 10 minutes to collect, 20 to fix and 15 to return. For heavier work like a blazer, we tell you the time on WhatsApp before pickup.</p>
+      </details>
+      <details>
+        <summary>Will Turant cost more than my local tailor?</summary>
+        <p>Our alteration prices sit close to what local tailors charge, and you are also getting pickup, return and a 45-minute clock. Pickup is free on orders of ₹200 or more. Ironing costs more than the roadside ironer, because ours is back in hours, not tomorrow. Every price is on this page.</p>
+      </details>
+      <details>
+        <summary>Where do you pick up from?</summary>
+        <p>Sector 137, Noida, and nearby societies within about 2.5 km. If you are just outside, message us and we will tell you.</p>
+      </details>
+      <details>
+        <summary>What if the fit is not right?</summary>
+        <p>Tell us on WhatsApp. We take it back and make it right.</p>
+      </details>
+      <details>
+        <summary>Can I send ironing and alterations together?</summary>
+        <p>Yes. One pickup carries both, and the alteration comes back in about 45 minutes while daily ironing follows within 4 to 5 hours.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Running late? Message us.</h2>
+    <p>Send a photo and what needs fixing. We reply with your price and ready time.</p>
+    <div class="row2">
+      <a class="btn btn-light wa-link" href="https://wa.me/?text=Hi%20Turant!%20I%27d%20like%20to%20book%20a%20pickup." target="_blank" rel="noopener">Book on WhatsApp &nearr;</a>
+      <span class="mono" style="color:#fff">Sector 137, Noida · within 2.5 km</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Turant</span>
+    <p>Express alterations and ironing, Sector 137, Noida. &copy; 2026 Turant.</p>
+  </div>
+</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {initializeFirestore,memoryLocalCache,doc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyAaL2i9vuDrb9h4RcyY0i1Ui46s97K6cDg",authDomain:"turant-d3098.firebaseapp.com",projectId:"turant-d3098",storageBucket:"turant-d3098.firebasestorage.app",messagingSenderId:"896620233528",appId:"1:896620233528:web:210cc329ade8f3491637cd"};
+try{
+ const app=initializeApp(cfg);
+ let fs;try{fs=initializeFirestore(app,{localCache:memoryLocalCache(),experimentalAutoDetectLongPolling:true})}catch(e){fs=initializeFirestore(app,{})}
+ onSnapshot(doc(fs,'content','site'),function(sn){if(!sn.exists())return;if(window.applyContent)window.applyContent(sn.data());else window.__pendingContent=sn.data()},function(){});
+}catch(e){}
+</script>
+<script>
+(function(){
+  var DEF={hero:{h1a:'Outfit emergency?',h1b:'Fixed in 45.'},pickup:{fee:30,freeAbove:200},
+   alt:[{k:'hem',n:'Hem and length',i:'Trousers, skirts, kurtas, sleeves',p:99,g:'trouser'},{k:'waist',n:'Waist and fit',i:'Take in or let out shirts, trousers, dresses',p:129,g:'shirt'},{k:'blouse',n:'Blouse fitting',i:'Darts, sleeves, hooks, back and neck',p:149,g:'blouse'},{k:'blazer',n:'Blazer and coat',i:'Sleeves, shoulders, waist. Time confirmed before pickup',p:249,g:'blazer'}],
+   iron:[{k:'shirt',n:'Shirt, trouser, kurta or tee',i:'Steam pressed, folded or on a hanger',d:14,x:27,g:'shirt'},{k:'saree',n:'Saree',i:'Pressed and rolled or pleated',d:30,x:55,g:'saree'},{k:'heavy',n:'Blazer, coat or heavy dress',i:'Gentler press for thicker fabric',d:35,x:60,g:'blazer'}]};
+  var CK='turant.content.v1', C={}, LIST={alt:DEF.alt,iron:DEF.iron}, PK=DEF.pickup;
+  var GL={trouser:['g-trouser','#3C3A38'],shirt:['g-shirt','#9DB7CC'],blouse:['g-blouse','#FF5A1F'],blazer:['g-blazer','#3A332D'],saree:['g-saree','#D63D08']};
+  var qty={'alt|blouse':1}, speed='std';
+  var linesEl=document.getElementById('lines'), pickupEl=document.getElementById('pickup'),
+      totalEl=document.getElementById('total'), nudgeEl=document.getElementById('nudge'),
+      readyEl=document.getElementById('ready'), waEl=document.getElementById('wa');
+  var inr=function(n){return '₹'+n.toLocaleString('en-IN');};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var at=function(mins){
+    var d=new Date(Date.now()+mins*60000);
+    d.setMinutes(Math.ceil(d.getMinutes()/5)*5,0,0);
+    return d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
+  };
+  function icon(r){var g=GL[r.g]||GL.shirt;return '<span class="ic"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#'+g[0]+'" style="--g:'+g[1]+'"/></svg></span>';}
+  function rowHtml(r,kind){
+    var n=qty[kind+'|'+r.k]||0, nm=esc(r.n);
+    var price=kind==='alt'?'<div class="price">'+inr(r.p)+'</div>':'<div class="price"><span class="pv">'+inr(speed==='exp'?r.x:r.d)+'</span><i>each</i></div>';
+    return '<div class="row" data-id="'+esc(r.k)+'" data-kind="'+kind+'" data-name="'+nm+'">'+icon(r)+'<div><b>'+nm+'</b><small>'+esc(r.i)+'</small></div>'+price+
+      '<div class="stepper"><button type="button" data-d="-1" aria-label="Remove one '+nm+'">&minus;</button><output aria-live="polite">'+n+'</output><button type="button" data-d="1" aria-label="Add one '+nm+'">+</button></div></div>';
+  }
+  function renderRows(){
+    document.getElementById('rowsAlt').innerHTML=LIST.alt.map(function(r){return rowHtml(r,'alt');}).join('');
+    document.getElementById('rowsIron').innerHTML=LIST.iron.map(function(r){return rowHtml(r,'iron');}).join('');
+    update();
+  }
+  function unit(r,kind){return kind==='alt'?r.p:(speed==='exp'?r.x:r.d);}
+  function update(){
+    var sub=0, altN=0, ironN=0, items=[], text=[];
+    ['alt','iron'].forEach(function(kind){
+      LIST[kind].forEach(function(r){
+        var n=qty[kind+'|'+r.k]||0; if(!n) return;
+        var p=unit(r,kind); sub+=n*p; items.push([r.n+' × '+n, n*p]); text.push('- '+r.n+' x'+n);
+        if(kind==='alt') altN+=n; else ironN+=n;
+      });
+    });
+    var pickup = sub===0 ? 0 : (sub>=PK.freeAbove ? 0 : PK.fee);
+    linesEl.innerHTML = items.length
+      ? items.map(function(i){return '<li><span>'+esc(i[0])+'</span><span>'+inr(i[1])+'</span></li>';}).join('')
+      : '<li><span>Nothing added yet</span><span>₹0</span></li>';
+    pickupEl.textContent = sub===0 ? '₹0' : (pickup===0 ? 'Free' : inr(pickup));
+    totalEl.textContent = inr(sub+pickup);
+    nudgeEl.textContent = (sub>0 && sub<PK.freeAbove) ? 'Add '+inr(PK.freeAbove-sub)+' more and pickup is free.' : (sub>=PK.freeAbove ? 'Pickup and return are free on this order.' : 'Add items to see your price.');
+    var ready=[];
+    if(altN>0) ready.push('<span>Alterations back by <b>'+at(45)+'</b></span>');
+    if(ironN>0) ready.push(speed==='exp' ? '<span>Ironing back by <b>'+at(45)+'</b></span>' : '<span>Ironing back in <b>4 to 5 hours</b> (by '+at(300)+')</span>');
+    readyEl.innerHTML = ready.length ? ready.join('') : '<span>Pick something to see your ready time.</span>';
+    var msg='Hi Turant! I would like to book:\n'+(text.length?text.join('\n'):'- (tell me what you need)')+
+      (ironN>0?'\nIroning speed: '+(speed==='exp'?'Express':'Daily'):'')+
+      '\nEstimate: '+inr(sub+pickup)+(pickup===0&&sub>0?' (pickup free)':' (incl. pickup)')+'\nSociety and tower: ';
+    waEl.href='https://wa.me/?text='+encodeURIComponent(msg);
+  }
+  document.querySelector('.rows').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-d]'); if(!b) return;
+    var row=b.closest('.row'); if(!row) return;
+    var key=row.dataset.kind+'|'+row.dataset.id;
+    qty[key]=Math.max(0,Math.min(20,(qty[key]||0)+(+b.dataset.d)));
+    row.querySelector('output').textContent=qty[key];
+    update();
+  });
+  document.querySelectorAll('input[name=speed]').forEach(function(i){
+    i.addEventListener('change',function(){speed=i.value;renderRows();});
+  });
+
+  /* ---- live content from the founders ---- */
+  function num(v,d){v=+v;return isFinite(v)&&v>=0&&v<100000?Math.round(v):d;}
+  function txt(v,n){return String(v==null?'':v).slice(0,n);}
+  function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function imgOK(u){return typeof u==='string'&&u.length<900000&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)||/^https:\/\/[^\s"'()<>]+$/.test(u));}
+  function clean(list,iron){
+    if(!Array.isArray(list)) return null; var out=[];
+    list.forEach(function(r){ if(!r||r.off||!r.n) return;
+      var o={k:txt(r.k||r.n,24).replace(/[^A-Za-z0-9_-]/g,'')||('x'+out.length),n:txt(r.n,60),i:txt(r.i,90),g:GL[r.g]?r.g:'shirt'};
+      if(iron){o.d=num(r.d,0);o.x=num(r.x,o.d);}else o.p=num(r.p,0);
+      out.push(o);});
+    return out.length?out:null;
+  }
+  function drawTop(){
+    var n=C.notice,p=C.promo;
+    document.getElementById('cNotice').innerHTML=(n&&n.on&&n.text)?'<div class="c-notice'+(n.level==='warn'?' warn':'')+'" role="status">'+esc(txt(n.text,160))+'</div>':'';
+    var on=p&&p.on&&(p.title||p.text)&&(!p.start||today()>=p.start)&&(!p.end||today()<=p.end), box=document.getElementById('cPromo');
+    if(on){
+      var col=['dark','green','plum'].indexOf(p.color)>-1?p.color:'', img=imgOK(p.img);
+      box.innerHTML='<div class="c-promo '+col+(img?' hasimg':'')+'">'+(img?'<div class="pimg"></div>':'')+'<div class="pt">'+(p.title?'<b>'+esc(txt(p.title,60))+'</b>':'')+(p.text?'<span>'+esc(txt(p.text,140))+'</span>':'')+'</div></div>';
+      if(img){var e=box.querySelector('.pimg'); if(e) e.style.backgroundImage='url("'+p.img+'")';}
+    } else box.innerHTML='';
+    var h=C.hero||{}, a=txt(h.h1a,40).trim(), b=txt(h.h1b,40).trim();
+    if(a||b){var el=document.getElementById('cH1'); el.textContent=''; if(a){el.appendChild(document.createTextNode(a)); el.appendChild(document.createElement('br'));}
+      var sp=document.createElement('span'); sp.className='o'; sp.textContent=b; el.appendChild(sp);}
+    var min=Math.min.apply(null,LIST.alt.map(function(r){return r.p;}));
+    document.getElementById('cFrom').textContent='From '+inr(isFinite(min)?min:99);
+    document.getElementById('cFromSub').textContent='Alterations, pickup included on '+inr(PK.freeAbove)+'+';
+    document.getElementById('cPkText').textContent='Add what you need and see the total and the ready time straight away. Pickup and return cost '+inr(PK.fee)+', and they are free on orders of '+inr(PK.freeAbove)+' or more.';
+  }
+  window.applyContent=function(c,cached){
+    if(!c||typeof c!=='object') return;
+    try{
+      LIST={alt:clean(c.alt,false)||DEF.alt,iron:clean(c.iron,true)||DEF.iron};
+      PK=c.pickup?{fee:num(c.pickup.fee,DEF.pickup.fee),freeAbove:num(c.pickup.freeAbove,DEF.pickup.freeAbove)}:DEF.pickup;
+      C=c; drawTop(); renderRows();
+      if(!cached){try{localStorage.setItem(CK,JSON.stringify(c));}catch(e){}}
+    }catch(e){}
+  };
+  renderRows();
+  try{var cc=localStorage.getItem(CK); if(cc) window.applyContent(JSON.parse(cc),true);}catch(e){}
+  if(window.__pendingContent) window.applyContent(window.__pendingContent);
+})();
+</script>
+</body>
+</html>

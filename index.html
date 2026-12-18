@@ -282,13 +282,26 @@ nav button .dot:empty{display:none}
 a.btn{display:block}a.btn.sm{display:inline-block}
 .mini{font:500 12px var(--m);color:var(--mut)}
 .neg{color:var(--bad)}.pos{color:var(--ok)}
+.notice{margin:0 0 12px;border-radius:14px;padding:10px 13px;font:600 14px/1.35 var(--b);display:flex;gap:9px;align-items:flex-start;background:var(--tint);color:var(--dor);border:1px solid #FFD3BC}
+.notice.warn{background:#FFF4D6;color:#7A4B00;border-color:#F5D88A}
+.notice:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:currentColor;margin-top:5px}
+.promo{position:relative;border-radius:20px;overflow:hidden;margin:0 0 14px;color:#fff;min-height:96px;background:linear-gradient(135deg,#FF8A3D,#F2600C);box-shadow:0 10px 24px rgba(214,61,8,.18)}
+.promo.dark{background:linear-gradient(135deg,#3A332D,#16120E)}
+.promo.green{background:linear-gradient(135deg,#2FB574,#14783F)}
+.promo.plum{background:linear-gradient(135deg,#8E4DD6,#5A2A9A)}
+.promo .pimg{position:absolute;inset:0;background-size:cover;background-position:center}
+.promo.hasimg:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.12));z-index:1}
+.promo .pt{position:relative;z-index:2;padding:16px 18px;max-width:82%}
+.promo b{display:block;font:800 20px/1.1 var(--d);letter-spacing:-.01em;margin-bottom:4px}
+.promo span{font-size:14px;opacity:.96}
 </style>
 
 <header><div class="logo">turant<b>.</b></div><div class="pill">45 min · Sector 137</div></header>
 <main>
 
 <section class="screen on" id="s-book">
-  <div class="hero"><div class="badge"><div>45<small>minutes</small></div></div><div class="ht"><h1>Outfit emergency? Fixed in 45.</h1><p>We pick up, a partner tailor fixes it first, and we bring it back.</p></div>
+  <div id="notice"></div><div id="promo"></div>
+  <div class="hero"><div class="badge"><div>45<small>minutes</small></div></div><div class="ht"><h1 id="heroH">Outfit emergency? Fixed in 45.</h1><p id="heroP">We pick up, a partner tailor fixes it first, and we bring it back.</p></div>
   <div class="scene"><svg viewBox="0 18 480 132" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <use href="#g-shirt" x="150" y="8" width="70" height="70" style="--g:#9DB7CC"/><use href="#g-blouse" x="215" y="0" width="76" height="76" style="--g:#FFF"/><use href="#g-kurta" x="288" y="8" width="70" height="70" style="--g:#F6EFE6"/>
     <g transform="translate(0 20) scale(.43)"><use href="#sc-tailor" width="400" height="300"/></g><g transform="translate(300 20) scale(.43)"><use href="#sc-iron" width="400" height="300"/></g></svg></div></div>
@@ -298,7 +311,7 @@ a.btn{display:block}a.btn.sm{display:inline-block}
   <div class="card" id="rates"></div>
   <div class="card">
     <div class="tot"><span>Items</span><span id="tItems" class="pr">₹0</span></div>
-    <div class="tot"><span>Pickup &amp; return <span class="mini">(free from ₹200)</span></span><span id="tPick" class="pr">₹0</span></div>
+    <div class="tot"><span>Pickup &amp; return <span class="mini" id="pkNote">(free from ₹200)</span></span><span id="tPick" class="pr">₹0</span></div>
     <div class="tot" style="border-top:1px dashed var(--line);margin-top:6px;padding-top:10px"><span>Total</span><b id="tTot">₹0</b></div>
     <div class="ready" id="ready">Add items to see your ready-by time</div>
   </div>
@@ -347,14 +360,20 @@ a.btn{display:block}a.btn.sm{display:inline-block}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,setDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {initializeFirestore,memoryLocalCache,doc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyAaL2i9vuDrb9h4RcyY0i1Ui46s97K6cDg",authDomain:"turant-d3098.firebaseapp.com",projectId:"turant-d3098",storageBucket:"turant-d3098.firebasestorage.app",messagingSenderId:"896620233528",appId:"1:896620233528:web:210cc329ade8f3491637cd"};
 try{
- const app=initializeApp(cfg),auth=getAuth(app),fs=getFirestore(app);
+ const app=initializeApp(cfg),auth=getAuth(app);
+ let fs;try{fs=initializeFirestore(app,{localCache:memoryLocalCache(),experimentalAutoDetectLongPolling:true})}catch(e){fs=initializeFirestore(app,{})}
  window.turantSend=async function(o){
   if(!auth.currentUser)await signInAnonymously(auth);
   await setDoc(doc(fs,'orders',o.id),o);
  };
+ /* live prices, banners and notices set by the founders */
+ onSnapshot(doc(fs,'content','site'),function(sn){
+  if(!sn.exists())return;
+  if(window.applyContent)window.applyContent(sn.data());else window.__pendingContent=sn.data();
+ },function(){});
 }catch(e){}
 </script>
 <script>
@@ -363,10 +382,11 @@ try{
 /* Turant's WhatsApp number, digits only with country code, e.g. 919876543210 */
 var WA_NUMBER='';
 var KEY='turant.customer.v1',mem=null;
-var RATES={
+var DEF={hero:{h1:'Outfit emergency? Fixed in 45.',sub:'We pick up, a partner tailor fixes it first, and we bring it back.'},
+ pickup:{fee:30,freeAbove:200},
  alt:[{k:'hem',n:'Hem and length',p:99,i:'Trouser, kurta, dress'},{k:'waist',n:'Waist and fit',p:129,i:'Take in or let out'},{k:'blouse',n:'Blouse fitting',p:149,i:'Sides, sleeves, back'},{k:'blazer',n:'Blazer and coat',p:249,i:'Sleeves, shoulders, fit'}],
- iron:[{k:'shirt',n:'Shirt, trouser, kurta, tee',d:14,x:27},{k:'saree',n:'Saree',d:30,x:55},{k:'heavy',n:'Blazer, coat, heavy dress',d:35,x:60}]
-};
+ iron:[{k:'shirt',n:'Shirt, trouser, kurta, tee',d:14,x:27},{k:'saree',n:'Saree',d:30,x:55},{k:'heavy',n:'Blazer, coat, heavy dress',d:35,x:60}]};
+var RATES={alt:DEF.alt,iron:DEF.iron},PK=DEF.pickup,C={},GK={},booted=false;
 var def={name:'',phone:'',addrs:[],orders:[]};
 var S=load();
 function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);return Object.assign({},def,d)}}catch(e){}return mem||JSON.parse(JSON.stringify(def))}
@@ -380,7 +400,8 @@ function fmtD(ts){var d=new Date(ts),t=new Date();return d.toDateString()===t.to
 function gi(id,c){return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#'+id+'" style="--g:'+c+'"/></svg>'}
 function scene(id,w,h){return '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><use href="#'+id+'"/></svg>'}
 var GI={hem:['g-trouser','#9DB7CC'],waist:['g-shirt','#F6EFE6'],blouse:['g-blouse','#FF5A1F'],blazer:['g-blazer','#3A332D'],shirt:['g-shirt','#9DB7CC'],saree:['g-saree','#D63D08'],heavy:['g-blazer','#3A332D']};
-function gIcon(k){var g=GI[k]||GI.shirt;return gi(g[0],g[1])}
+var GL={trouser:['g-trouser','#9DB7CC'],shirt:['g-shirt','#9DB7CC'],blouse:['g-blouse','#FF5A1F'],blazer:['g-blazer','#3A332D'],saree:['g-saree','#D63D08']};
+function gIcon(k){var g=(GK[k]&&GL[GK[k]])||GI[k]||GI.shirt;return gi(g[0],g[1])}
 function sheet(h){$('sheetBody').innerHTML=h;$('sheet').classList.add('on')}
 function closeSheet(){$('sheet').classList.remove('on')}
 $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSheet()});
@@ -399,7 +420,7 @@ function renderRates(){banner();var h='';RATES[svc].forEach(function(r){var p=sv
  $('rates').innerHTML=h;calc()}
 function lines(){var out=[];Object.keys(qty).forEach(function(k){var q=qty[k];if(!q)return;var p=k.split('|'),s=p[0],sp=s==='alt'?'daily':p[1],key=p[p.length-1];
   var r=RATES[s].filter(function(x){return x.k===key})[0];if(!r)return;out.push({s:s,sp:sp,k:key,n:r.n,q:q,p:s==='alt'?r.p:(sp==='express'?r.x:r.d)})});return out}
-function pickup(i){return i<=0?0:(i<200?30:0)}
+function pickup(i){return i<=0?0:(i<PK.freeAbove?PK.fee:0)}
 function readyBy(ls){var m=0;ls.forEach(function(l){var t=l.s==='alt'?45:(l.sp==='express'?45:270);if(t>m)m=t});return {ts:Date.now()+m*60000,mins:m}}
 function calc(){var ls=lines(),it=ls.reduce(function(a,l){return a+l.q*l.p},0),pk=pickup(it),tot=it+pk;
  $('tItems').textContent=rs(it);$('tPick').textContent=pk?rs(pk):'Free';$('tTot').textContent=rs(tot);
@@ -470,10 +491,43 @@ $('aList').addEventListener('click',function(e){var b=e.target.closest('button')
  if(b.dataset.a==='e')addrSheet(a);if(b.dataset.a==='d'){S.addrs=S.addrs.filter(function(x){return x.id!==a.id});if(usingAddr===a.id)usingAddr='';save();renderAddrs();renderChips()}});
 ['mName','mPhone'].forEach(function(i){$(i).addEventListener('input',function(){S.name=$('mName').value;S.phone=$('mPhone').value;save()})});
 
+
+/* ---- live content from the founders (prices, banners, notices) ---- */
+var CKEY='turant.content.v1';
+function cnum(v,d){v=+v;return isFinite(v)&&v>=0&&v<100000?Math.round(v):d}
+function ctext(v,n){return String(v==null?'':v).slice(0,n)}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function imgOK(u){return typeof u==='string'&&u.length<900000&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)||/^https:\/\/[^\s"'()<>]+$/.test(u))}
+function cleanList(list,iron){if(!Array.isArray(list))return null;var out=[];list.forEach(function(r){if(!r||r.off||!r.n)return;var o={k:ctext(r.k||r.n,24).replace(/[^A-Za-z0-9_-]/g,'')||('x'+out.length),n:ctext(r.n,60),i:ctext(r.i,90)};
+ if(iron){o.d=cnum(r.d,0);o.x=cnum(r.x,o.d)}else o.p=cnum(r.p,0);if(r.g&&GL[r.g])GK[o.k]=r.g;out.push(o)});return out.length?out:null}
+function drawTop(){var n=C.notice,p=C.promo,h='';
+ $('notice').innerHTML=(n&&n.on&&n.text)?'<div class="notice'+(n.level==='warn'?' warn':'')+'" role="status">'+esc(ctext(n.text,160))+'</div>':'';
+ var on=p&&p.on&&(p.title||p.text)&&(!p.start||today()>=p.start)&&(!p.end||today()<=p.end);
+ if(on){var col=['dark','green','plum'].indexOf(p.color)>-1?p.color:'',img=imgOK(p.img);
+  $('promo').innerHTML='<div class="promo '+col+(img?' hasimg':'')+'">'+(img?'<div class="pimg"></div>':'')+'<div class="pt">'+(p.title?'<b>'+esc(ctext(p.title,60))+'</b>':'')+(p.text?'<span>'+esc(ctext(p.text,140))+'</span>':'')+'</div></div>';
+  if(img){var e=$('promo').querySelector('.pimg');if(e)e.style.backgroundImage='url("'+p.img+'")'}
+ }else $('promo').innerHTML='';
+ var hh=C.hero||{},t=((hh.h1a||'')+' '+(hh.h1b||'')).trim();
+ $('heroH').textContent=t?ctext(t,80):DEF.hero.h1;$('heroP').textContent=hh.sub?ctext(hh.sub,140):DEF.hero.sub;
+ $('pkNote').textContent='(free from '+rs(PK.freeAbove)+')'}
+window.applyContent=function(c,cached){
+ if(!c||typeof c!=='object')return;
+ try{
+  var a=cleanList(c.alt,false),i=cleanList(c.iron,true);
+  RATES={alt:a||DEF.alt,iron:i||DEF.iron};
+  PK=c.pickup?{fee:cnum(c.pickup.fee,DEF.pickup.fee),freeAbove:cnum(c.pickup.freeAbove,DEF.pickup.freeAbove)}:DEF.pickup;
+  C=c;drawTop();
+  if(!cached){try{localStorage.setItem(CKEY,JSON.stringify(c))}catch(e){}}
+  if(booted)renderRates();
+ }catch(e){}
+};
+try{var cc=localStorage.getItem(CKEY);if(cc)window.applyContent(JSON.parse(cc),true)}catch(e){}
+
 /* boot */
 $('cName').value=S.name||'';$('cPhone').value=S.phone||'';
 var h=S.addrs.filter(function(a){return a.label==='Home'})[0]||S.addrs[0];if(h){usingAddr=h.id;$('cSoc').value=h.soc;$('cTower').value=h.tower;$('cFlat').value=h.flat;tag=''; [].forEach.call($('tagPick').children,function(c){c.classList.toggle('on',c.dataset.t==='')})}
-renderChips();renderRates();
+renderChips();renderRates();booted=true;
+if(window.__pendingContent)window.applyContent(window.__pendingContent);
 try{if(!(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&/iPhone|iPad/.test(navigator.userAgent))$('installTip').style.display='block'}catch(e){}
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
 setInterval(function(){if(tab==='book')calc()},60000);

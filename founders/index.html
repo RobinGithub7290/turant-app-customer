@@ -231,7 +231,7 @@ textarea{min-height:64px;resize:vertical}
 .gate{display:flex;justify-content:space-between;padding:9px 0;border-top:1px dashed var(--line);font-size:15px}
 .gate:first-of-type{border-top:0}.gate b{white-space:nowrap;margin-left:10px}
 .empty{text-align:center;color:var(--mut);padding:30px 10px;border:1.5px dashed var(--line);border-radius:var(--r)}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
 nav button{border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11px var(--b);color:var(--mut)}
 nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--dor)}
@@ -285,6 +285,18 @@ nav button .dot:empty{display:none}
 body.islocked main,body.islocked nav,body.islocked header{visibility:hidden}
 .mini{font:500 12px var(--m);color:var(--mut)}
 .neg{color:var(--bad)}.pos{color:var(--ok)}
+.promo{position:relative;border-radius:20px;overflow:hidden;margin:0 0 12px;color:#fff;min-height:96px;background:linear-gradient(135deg,#FF8A3D,#F2600C)}
+.promo.dark{background:linear-gradient(135deg,#3A332D,#16120E)}.promo.green{background:linear-gradient(135deg,#2FB574,#14783F)}.promo.plum{background:linear-gradient(135deg,#8E4DD6,#5A2A9A)}
+.promo .pimg{position:absolute;inset:0;background-size:cover;background-position:center}
+.promo.hasimg:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.66),rgba(0,0,0,.12));z-index:1}
+.promo .pt{position:relative;z-index:2;padding:16px 18px;max-width:82%}.promo b{display:block;font:800 20px/1.1 var(--d);margin-bottom:4px}.promo span{font-size:14px;opacity:.96}
+.two>div{min-width:0}input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:46px}
+.cmsrow{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}.cmsrow:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.sw{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-weight:600}.sw input{width:22px;height:22px;flex:none}
+.cmsbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.badge2{font:500 11px var(--m);text-transform:uppercase;letter-spacing:.05em;padding:6px 10px;border-radius:99px;background:var(--tint);color:var(--dor)}
+.badge2.ok{background:#E3F4EA;color:var(--ok)}
+.colors{display:flex;gap:10px;margin:2px 0 6px}.colors button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.colors button.on{box-shadow:0 0 0 2px var(--ink)}
 </style>
 
 <header><div class="logo" style="font-size:20px">Founders Dashboard</div><div style="display:flex;gap:8px;align-items:center"><span class="pill" id="sync">Connecting</span><button class="pill" id="lockBtn" style="border:0">Lock</button></div></header>
@@ -321,10 +333,18 @@ body.islocked main,body.islocked nav,body.islocked header{visibility:hidden}
   <div class="card"><b>Break-even check</b><p class="meta" id="beTxt" style="margin-bottom:0"></p></div>
   <button class="btn alt" id="clearBtn" style="color:var(--bad)">Clear all orders</button>
 </section>
+<section class="screen" id="s-content">
+  <h1>Edit content</h1><p class="sub">Prices, banners and notices. Publish and the customer app and website update within seconds.</p>
+  <div class="cmsbar"><span class="badge2" id="cmsState">Loading…</span><span class="mini" id="cmsWhen"></span></div>
+  <div id="cmsBody"></div>
+  <button class="btn" id="cmsPublish">Publish changes</button>
+  <p class="note" style="text-align:center">Customers see changes the next time they open the app or website.</p>
+</section>
 </main>
 <nav id="nav">
   <button data-t="orders" class="on"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Orders<span class="dot" id="dot"></span></button>
   <button data-t="partners"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 5.2a3 3 0 010 5.6M18 14.5c1.9.8 3 2.7 3 5.5"/></svg>Partners</button>
+  <button data-t="content"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Content</button>
   <button data-t="today"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Today</button>
 </nav>
 
@@ -404,7 +424,88 @@ function connect(done){
    if(sn.exists){var d=sn.data();S.set=Object.assign({},defSet,plain(d));sent.s=JSON.stringify(S.set)}got.s=true;cacheWrite();chk();refresh()},onErr);
  db.collection('orders').onSnapshot(function(sn){if(sn.metadata&&sn.metadata.fromCache&&!got.o&&!sn.docs.length)return;var _n=rowsOf(sn).map(plain).sort(function(a,b){return b.created-a.created});if(knownIds){var fresh=_n.filter(function(o){return !knownIds[o.id]&&o.status==='new'});if(fresh.length&&unlocked){toast('New order from '+(fresh[0].name||'a customer'));try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}}knownIds={};_n.forEach(function(o){knownIds[o.id]=1});S.orders=_n;sent.o={};S.orders.forEach(function(o){sent.o[o.id]=JSON.stringify(o)});got.o=true;cacheWrite();chk();refresh()},onErr);
  db.collection('partners').onSnapshot(function(sn){if(sn.metadata&&sn.metadata.fromCache&&!got.p&&!sn.docs.length)return;S.partners=rowsOf(sn).map(plain);sent.p={};S.partners.forEach(function(p){sent.p[p.id]=JSON.stringify(p)});got.p=true;cacheWrite();chk();refresh()},onErr);
+ subContent();
  setTimeout(function(){if(!fin)done(false)},20000)}
+
+
+/* ---------- content editor (CMS) ---------- */
+var DEF_C={v:1,hero:{h1a:'Outfit emergency?',h1b:'Fixed in 45.',sub:'We pick up, a partner tailor fixes it first, and we bring it back.'},
+ pickup:{fee:30,freeAbove:200},
+ promo:{on:false,title:'',text:'',color:'orange',start:'',end:'',img:''},
+ notice:{on:false,text:'',level:'info'},
+ alt:[{k:'hem',n:'Hem and length',i:'Trousers, skirts, kurtas, sleeves',p:99,g:'trouser'},{k:'waist',n:'Waist and fit',i:'Take in or let out shirts, trousers, dresses',p:129,g:'shirt'},{k:'blouse',n:'Blouse fitting',i:'Darts, sleeves, hooks, back and neck',p:149,g:'blouse'},{k:'blazer',n:'Blazer and coat',i:'Sleeves, shoulders, waist',p:249,g:'blazer'}],
+ iron:[{k:'shirt',n:'Shirt, trouser, kurta or tee',i:'Steam pressed, folded or on a hanger',d:14,x:27,g:'shirt'},{k:'saree',n:'Saree',i:'Pressed and rolled or pleated',d:30,x:55,g:'saree'},{k:'heavy',n:'Blazer, coat or heavy dress',i:'Gentler press for thicker fabric',d:35,x:60,g:'blazer'}]};
+var K=plain(DEF_C),cmsDirty=false,cmsLoaded=false,cmsErr='',cmsAt=0;
+function merge(d){var o=plain(DEF_C);if(!d)return o;['hero','pickup','promo','notice'].forEach(function(k){o[k]=Object.assign(o[k],d[k]||{})});
+ if(Array.isArray(d.alt)&&d.alt.length)o.alt=plain(d.alt);if(Array.isArray(d.iron)&&d.iron.length)o.iron=plain(d.iron);return o}
+function subContent(){if(!db)return;db.doc('content/site').onSnapshot(function(sn){cmsLoaded=true;cmsErr='';if(sn.exists){var d=sn.data();cmsAt=d.updated||0;if(!cmsDirty)K=merge(plain(d))}cmsState();if(tab==='content'&&!cmsDirty&&!busyCms())drawCms()},function(e){cmsErr=(e&&e.code)||'error';cmsState()})}
+function busyCms(){var a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('s-content').contains(a)}
+function cmsState(){var b=$('cmsState');if(cmsErr==='permission-denied'){b.textContent='Rules not published yet';b.className='badge2';$('cmsWhen').textContent='';return}
+ if(cmsErr){b.textContent='Cannot reach content';b.className='badge2';return}
+ if(cmsDirty){b.textContent='Unpublished changes';b.className='badge2'}else{b.textContent=cmsAt?'Live':'Using defaults';b.className='badge2 ok'}
+ $('cmsWhen').textContent=cmsAt?('Last published '+fmtD(cmsAt)+', '+fmtT(cmsAt)):''}
+function setDirty(v){cmsDirty=v;cmsState()}
+function setPath(o,path,v){var ks=path.split('.');for(var i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=v}
+var GLY=[['shirt','Shirt'],['trouser','Trouser'],['blouse','Blouse'],['blazer','Blazer'],['saree','Saree']];
+function glyOpts(g){return GLY.map(function(x){return '<option value="'+x[0]+'"'+(g===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')}
+function fld(label,path,val,extra){return '<label>'+label+'</label><input data-p="'+path+'" value="'+esc(val)+'" '+(extra||'')+'>'}
+function numf(label,path,val){return '<label>'+label+'</label><input data-p="'+path+'" data-num="1" type="number" inputmode="numeric" min="0" value="'+esc(val)+'">'}
+function promoPrev(){var p=K.promo,col=['dark','green','plum'].indexOf(p.color)>-1?p.color:'';
+ if(!(p.title||p.text))return '<p class="note">Add a title or text to see the banner.</p>';
+ return '<div class="promo '+col+(p.img?' hasimg':'')+'">'+(p.img?'<div class="pimg" style="background-image:url(\''+p.img+'\')"></div>':'')+'<div class="pt">'+(p.title?'<b>'+esc(p.title)+'</b>':'')+(p.text?'<span>'+esc(p.text)+'</span>':'')+'</div></div>'}
+function drawCms(){var h='',p=K.promo,n=K.notice;
+ h+='<div class="card"><b>Promo banner</b><p class="note" style="margin:2px 0 8px">Shows at the top of the customer app and website.</p>'
+  +'<label class="sw"><input type="checkbox" data-p="promo.on" '+(p.on?'checked':'')+'>Show the banner</label>'
+  +'<div id="pPrev">'+promoPrev()+'</div>'
+  +fld('Title','promo.title',p.title,'maxlength="60" placeholder="Wedding season offer"')+fld('Text','promo.text',p.text,'maxlength="140" placeholder="10% off blouse fitting till 31 Jan"')
+  +'<label>Colour</label><div class="colors" id="pCols">'+[['orange','#F2600C'],['dark','#2A231D'],['green','#1E9E5A'],['plum','#6B34B0']].map(function(c){return '<button type="button" data-col="'+c[0]+'" class="'+((p.color||'orange')===c[0]?'on':'')+'" style="background:'+c[1]+'" aria-label="'+c[0]+'"></button>'}).join('')+'</div>'
+  +'<div class="two"><div><label>Starts</label><input type="date" data-p="promo.start" value="'+esc(p.start)+'"></div><div><label>Ends</label><input type="date" data-p="promo.end" value="'+esc(p.end)+'"></div></div>'
+  +'<label>Photo (optional)</label><div class="act" style="margin:0"><button type="button" class="btn sm alt" id="pImgBtn">'+(p.img?'Change photo':'Choose photo')+'</button>'+(p.img?'<button type="button" class="btn sm alt" id="pImgDel">Remove</button>':'')+'</div><input type="file" id="pImg" accept="image/*" style="display:none"></div>';
+ h+='<div class="card"><b>Notice bar</b><p class="note" style="margin:2px 0 8px">A short line above everything, for example "Closed today for Diwali".</p>'
+  +'<label class="sw"><input type="checkbox" data-p="notice.on" '+(n.on?'checked':'')+'>Show the notice</label>'+fld('Text','notice.text',n.text,'maxlength="160"')
+  +'<label>Style</label><select data-p="notice.level"><option value="info"'+(n.level!=='warn'?' selected':'')+'>Normal</option><option value="warn"'+(n.level==='warn'?' selected':'')+'>Important (amber)</option></select></div>';
+ h+='<div class="card"><b>Headline</b>'+fld('First line','hero.h1a',K.hero.h1a,'maxlength="40"')+fld('Highlighted line','hero.h1b',K.hero.h1b,'maxlength="40"')+fld('Sub line (app)','hero.sub',K.hero.sub,'maxlength="140"')+'</div>';
+ h+='<div class="card"><b>Pickup and return</b><div class="two">'+numf('Fee ₹','pickup.fee',K.pickup.fee)+numf('Free from ₹','pickup.freeAbove',K.pickup.freeAbove)+'</div></div>';
+ h+='<div class="card"><b>Alterations</b>'+K.alt.map(function(r,i){return '<div class="cmsrow">'+fld('Name','alt.'+i+'.n',r.n,'maxlength="60"')+fld('Short description','alt.'+i+'.i',r.i||'','maxlength="90"')
+  +'<div class="two">'+numf('Price ₹','alt.'+i+'.p',r.p)+'<div><label>Icon</label><select data-p="alt.'+i+'.g">'+glyOpts(r.g||'shirt')+'</select></div></div>'
+  +'<div class="act" style="margin:8px 0 0"><label class="sw" style="margin:0"><input type="checkbox" data-p="alt.'+i+'.off" '+(r.off?'checked':'')+'>Hide</label><button type="button" class="btn sm alt" data-del="alt.'+i+'" style="margin-left:auto">Remove</button></div></div>'}).join('')
+  +'<button type="button" class="btn sm alt" id="addAlt" style="margin-top:12px">+ Add item</button></div>';
+ h+='<div class="card"><b>Ironing</b>'+K.iron.map(function(r,i){return '<div class="cmsrow">'+fld('Name','iron.'+i+'.n',r.n,'maxlength="60"')+fld('Short description','iron.'+i+'.i',r.i||'','maxlength="90"')
+  +'<div class="two">'+numf('Daily ₹','iron.'+i+'.d',r.d)+numf('Express ₹','iron.'+i+'.x',r.x)+'</div><div class="two"><div><label>Icon</label><select data-p="iron.'+i+'.g">'+glyOpts(r.g||'shirt')+'</select></div><div></div></div>'
+  +'<div class="act" style="margin:8px 0 0"><label class="sw" style="margin:0"><input type="checkbox" data-p="iron.'+i+'.off" '+(r.off?'checked':'')+'>Hide</label><button type="button" class="btn sm alt" data-del="iron.'+i+'" style="margin-left:auto">Remove</button></div></div>'}).join('')
+  +'<button type="button" class="btn sm alt" id="addIron" style="margin-top:12px">+ Add item</button></div>';
+ $('cmsBody').innerHTML=h;cmsState()}
+function cmsOpen(){if(!busyCms())drawCms()}
+$('cmsBody').addEventListener('input',function(e){var t=e.target,p=t.dataset.p;if(!p)return;
+ var v=t.type==='checkbox'?t.checked:(t.dataset.num?(t.value===''?'':+t.value):t.value);setPath(K,p,v);setDirty(true);if(/^promo\./.test(p))$('pPrev').innerHTML=promoPrev()});
+$('cmsBody').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.col){K.promo.color=b.dataset.col;setDirty(true);drawCms();return}
+ if(b.dataset.del){if(!confirmTap(b,'Tap again to remove'))return;var ks=b.dataset.del.split('.');K[ks[0]].splice(+ks[1],1);setDirty(true);drawCms();return}
+ if(b.id==='addAlt'){K.alt.push({k:'n'+Date.now().toString(36),n:'New item',i:'',p:100,g:'shirt'});setDirty(true);drawCms();return}
+ if(b.id==='addIron'){K.iron.push({k:'n'+Date.now().toString(36),n:'New item',i:'',d:20,x:40,g:'shirt'});setDirty(true);drawCms();return}
+ if(b.id==='pImgBtn'){$('pImg').click();return}
+ if(b.id==='pImgDel'){K.promo.img='';setDirty(true);drawCms()}});
+$('cmsBody').addEventListener('change',function(e){var t=e.target;
+ if(t.id==='pImg'&&t.files&&t.files[0]){var f=t.files[0],r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+   var W=1000,H=420,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;
+   x.drawImage(im,(W-w)/2,(H-h)/2,w,h);K.promo.img=c.toDataURL('image/jpeg',.72);setDirty(true);drawCms();toast('Photo added. Publish to go live')};
+   im.onerror=function(){toast('Could not read that photo')};im.src=r.result};r.readAsDataURL(f);return}
+ if(t.dataset.p&&(t.type==='checkbox'||t.tagName==='SELECT'))drawCms()});
+function cnum(v){v=+v;return isFinite(v)&&v>=0?Math.round(v):0}
+function cmsClean(){var o=plain(K);
+ ['alt','iron'].forEach(function(l){var seen={};o[l]=o[l].filter(function(r){return r&&String(r.n||'').trim()}).map(function(r,i){var k=String(r.k||'').replace(/[^A-Za-z0-9_-]/g,'')||('n'+i);while(seen[k])k+='x';seen[k]=1;
+  var x={k:k,n:String(r.n).trim().slice(0,60),i:String(r.i||'').trim().slice(0,90),g:r.g||'shirt'};if(l==='alt')x.p=cnum(r.p);else{x.d=cnum(r.d);x.x=cnum(r.x)}if(r.off)x.off=true;return x})});
+ o.pickup={fee:cnum(o.pickup.fee),freeAbove:cnum(o.pickup.freeAbove)};
+ o.promo.title=String(o.promo.title||'').trim().slice(0,60);o.promo.text=String(o.promo.text||'').trim().slice(0,140);o.notice.text=String(o.notice.text||'').trim().slice(0,160);
+ o.hero.h1a=String(o.hero.h1a||'').trim().slice(0,40);o.hero.h1b=String(o.hero.h1b||'').trim().slice(0,40);o.hero.sub=String(o.hero.sub||'').trim().slice(0,140);
+ o.v=1;return o}
+$('cmsPublish').addEventListener('click',function(){if(!db||!synced){toast('Not connected yet');return}
+ var o=cmsClean();if(!o.alt.some(function(r){return !r.off})||!o.iron.some(function(r){return !r.off})){toast('Keep at least one visible item in each list');return}
+ if(o.promo.on&&!(o.promo.title||o.promo.text)){toast('Add a title or text for the banner');return}
+ if(o.notice.on&&!o.notice.text){toast('Add the notice text');return}
+ if(JSON.stringify(o).length>880000){toast('The photo is too large. Choose a smaller one');return}
+ o.updated=Date.now();var b=$('cmsPublish');b.disabled=true;b.textContent='Publishing…';
+ db.doc('content/site').set(o).then(function(){K=merge(o);cmsAt=o.updated;setDirty(false);drawCms();toast('Published. Live now')}).catch(function(e){toast(e&&e.code==='permission-denied'?'Not allowed. Publish the new Firebase rules first':'Could not publish. Check your connection')}).then(function(){b.disabled=false;b.textContent='Publish changes'})});
 
 /* ---------- PIN + access ---------- */
 var unlocked=false,pin='',mode='enter',first='',hiddenAt=0;
@@ -436,9 +537,9 @@ $('pinBtn').addEventListener('click',function(){unlocked=false;pin='';mode='chan
 
 /* ---------- tabs ---------- */
 var tab='orders';
-function go(t){tab=t;['orders','partners','today'].forEach(function(x){$('s-'+x).classList.toggle('on',x===t)});
+function go(t){tab=t;['orders','partners','content','today'].forEach(function(x){$('s-'+x).classList.toggle('on',x===t)});
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
- if(t==='orders')renderOrders();if(t==='partners')renderPartners();if(t==='today')renderToday();updDot();window.scrollTo(0,0)}
+ if(t==='orders')renderOrders();if(t==='partners')renderPartners();if(t==='today')renderToday();if(t==='content')cmsOpen();updDot();window.scrollTo(0,0)}
 $('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.t)});
 function sheet(h){$('sheetBody').innerHTML=h;$('sheet').classList.add('on')}
 function closeSheet(){$('sheet').classList.remove('on')}
