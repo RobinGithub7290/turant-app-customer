@@ -460,15 +460,12 @@ function upiLink(o){return 'upi://pay?pa='+encodeURIComponent(PAY.upi).replace('
 function payArea(o){var a=$('payArea');if(!a)return;
  a.innerHTML=o.pay==='upi'?'<p class="note" style="margin:10px 0 0">Thank you! We will check your payment and start right away.</p>':'<p class="note" style="margin:10px 0 0">Pay on delivery, by cash or UPI, when your clothes are back.</p>'}
 function paySheet(o){
- sheet('<h2 style="margin-top:0">Pay '+rs(o.total)+' to place your order</h2><p class="sub" style="margin-top:0">Order <b>'+esc(o.id)+'</b>. Pay first, then confirm below. We start only after you pay.</p>'
+ sheet('<h2 style="margin-top:0">Pay '+rs(o.total)+' to place your order</h2><p class="sub" style="margin-top:0">Order <b>'+esc(o.id)+'</b>. Pay first, then tap the second button. We start only after you pay.</p>'
   +'<a class="btn" id="upiGo" href="'+esc(upiLink(o))+'" style="text-decoration:none">Pay '+rs(o.total)+' with UPI</a>'
   +'<p class="note" style="margin:8px 0 0">Or pay to <b>'+esc(PAY.upi)+'</b> and add <b>'+esc(o.id)+'</b> as the note. <button type="button" id="upiCopy" style="border:0;background:none;color:var(--dor);font-weight:700;padding:0">Copy UPI ID</button></p>'
-  +'<label for="upiRef">UPI reference number</label><input id="upiRef" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="12-digit number">'
-  +'<p class="note" style="margin:4px 0 12px">After paying, find the 12-digit reference (UTR) in your payment app, under the payment details. Enter it here.</p>'
-  +'<button class="btn" id="upiDone" disabled>I have paid. Place my order</button><div style="height:8px"></div><button class="btn alt" id="upiCancel">Cancel</button>');
+  +'<div style="height:14px"></div><button class="btn alt" id="upiDone" style="border-color:var(--or);color:var(--dor)">Payment done. Place my order</button><div style="height:8px"></div><button class="btn alt" id="upiCancel">Cancel</button>');
  var cb=$('upiCopy');if(cb)cb.onclick=function(){try{navigator.clipboard.writeText(PAY.upi).then(function(){toast('UPI ID copied')},function(){toast(PAY.upi)})}catch(e){toast(PAY.upi)}};
- $('upiRef').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,12);$('upiDone').disabled=this.value.length!==12});
- $('upiDone').onclick=function(){var v=$('upiRef').value;if(!/^\d{12}$/.test(v))return;o.payRef=v;tag='';commitOrder(o)};
+ $('upiDone').onclick=function(){tag='';commitOrder(o)};
  $('upiCancel').onclick=function(){S.pending=null;save();drawPending();closeSheet()}}
 function drawPending(){var p=S.pending,b=$('pendingBox');
  if(p&&Date.now()-p.created<7200000){b.innerHTML='<div class="notice warn" style="align-items:center;justify-content:space-between"><span>Order '+esc(p.id)+' is waiting for your payment.</span><button type="button" id="pendGo" class="btn sm" style="width:auto;margin-left:10px;flex:none">Finish</button></div>';$('pendGo').onclick=function(){paySheet(p)}}
