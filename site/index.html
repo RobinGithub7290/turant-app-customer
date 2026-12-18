@@ -251,7 +251,10 @@ footer p{font-size:.92rem}
   .facts div:nth-child(3){border-left:0;padding-left:0}
   .facts div:nth-child(n+3){border-top:2px dashed var(--line)}
   .nav ul{display:none}
-  .gallery{grid-template-columns:1fr;max-width:460px}
+  .gallery{display:flex;gap:14px;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 calc(-1*clamp(16px,4vw,40px));padding:0 clamp(16px,4vw,40px) 8px;scroll-padding:0 clamp(16px,4vw,40px);scrollbar-width:none}
+  .gallery::-webkit-scrollbar{display:none}
+  .gal{flex:0 0 74%;scroll-snap-align:start}
+  .gal .pic{aspect-ratio:1/1}
   .clock.mini{right:6px;top:-46px}
   .hero-art{padding-top:34px}
   .panel{min-height:0}
